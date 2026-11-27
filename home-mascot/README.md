@@ -1,7 +1,8 @@
-# 홈 마스코트 모션
+# 기상 대기 홈 (알람 켜짐) 마스코트 모션
 
 기상 대기 홈(HOME-01-001) 화면의 꼬끼오 캐릭터가 대기 모션을 하고 입력에 반응하는 프로토타입과 구현 코드예요.
 
+- 프로토타입(아티팩트): https://claude.ai/artifact/V3bsBJGZtphxd8KjFjX6wp
 - Figma 화면: [Kkokkio_01_Exploration · 1406:18474](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio_01_Exploration?node-id=1406-18474)
 - 캐릭터: [Mascot · 1806:7119](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio_01_Exploration?node-id=1806-7119)
 

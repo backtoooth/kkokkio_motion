@@ -1,4 +1,7 @@
 # kkokkio_motion
 꼬끼오 애니메이션 관련 자료
 
-- [home-mascot](home-mascot/) — 홈 화면 마스코트 대기 모션 · 탭/길게 누르기/연타 인터랙션 프로토타입과 구현 코드
+| 폴더 | 화면 | 내용 |
+| --- | --- | --- |
+| [home-mascot](home-mascot/) | HOME-01-001 기상 대기 홈 (알람 켜짐) | 대기 모션 · 탭/길게 누르기/연타 · 시선 추적 · [프로토타입](https://claude.ai/artifact/V3bsBJGZtphxd8KjFjX6wp) |
+| [home-wake-mascot](home-wake-mascot/) | HOME-05-001 기상 홈(인증시간) | 깨우기 루프(외치기·날개 퍼덕·발 구르기) · 탭/길게 누르기/연타/사진 찍기 · [프로토타입](https://claude.ai/artifact/TyGqDA8RkwATKGehRigDMS) |
