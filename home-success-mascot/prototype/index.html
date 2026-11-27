@@ -1,0 +1,666 @@
+<title>HOME-05-001-기상 인증 완료 홈(성공)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&family=Jua&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: 왼쪽 실제 크기 폰 프로토타입(sticky) + 오른쪽 스펙 패널. 좁은 화면에서는 위아래로 쌓음 */
+:root{
+  --bg:#F4F4EE; --panel:#FFFFFF; --line:#E3E2D8; --fg:#161714; --muted:#6B6A62;
+  --accent:#FFED76; --accent-ink:#5A4A00; --chip:#F0EFE6; --code-bg:#1B1C18; --code-fg:#E9E8DF;
+  --f-body:"Pretendard","Pretendard Variable","Noto Sans KR",system-ui,sans-serif;
+  --f-point:"OkDanDan","Jua","Noto Sans KR",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121310; --panel:#1C1D19; --line:#30312B; --fg:#EDEDE6; --muted:#A3A298;
+  --accent:#FFE45C; --accent-ink:#FFE45C; --chip:#272822; --code-bg:#0C0D0A; --code-fg:#E9E8DF; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121310; --panel:#1C1D19; --line:#30312B; --fg:#EDEDE6; --muted:#A3A298;
+  --accent:#FFE45C; --accent-ink:#FFE45C; --chip:#272822; --code-bg:#0C0D0A; --code-fg:#E9E8DF; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--fg)}
+body{font-family:var(--f-body);font-size:14px;line-height:1.6;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+.wrap{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:start}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:28px}}
+
+/* ---------- phone ---------- */
+.stage{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);display:flex;flex-direction:column;align-items:center;gap:12px}
+@media (max-width:860px){.stage{position:static}}
+.phone-box{position:relative}
+.phone{position:absolute;left:0;top:0;width:402px;height:874px;transform-origin:0 0;border-radius:52px;overflow:hidden;background:#f5f5f5;
+  box-shadow:0 0 0 10px #1a1a1a,0 0 0 11px #3a3a3a,0 30px 60px -20px rgba(0,0,0,.35);
+  font-family:var(--f-body);color:#111;-webkit-user-select:none;user-select:none}
+.hint{font-size:12px;color:var(--muted);text-align:center}
+
+.status{position:absolute;inset:0 0 auto 0;height:59px}
+.status .time{position:absolute;left:0;width:146px;top:20px;text-align:center;font-weight:600;font-size:17px;letter-spacing:-.2px}
+.status .island{position:absolute;left:138px;top:11px;width:126px;height:37px;border-radius:20px;background:#000}
+.status .icons{position:absolute;right:30px;top:23px;display:flex;gap:7px;align-items:center}
+.home-ind{position:absolute;left:134px;bottom:8px;width:134px;height:5px;border-radius:3px;background:#000}
+
+.alarm-info{position:absolute;left:18px;top:61px;display:flex;flex-direction:column;gap:1px}
+.group-title{display:flex;align-items:center;gap:4px;padding:8px 0}
+.group-title .ic{width:18px;height:18px;display:grid;place-items:center}
+.group-title p{margin:0;font-family:var(--f-point);font-size:22px;letter-spacing:-1.1px;line-height:20px}
+.alarm-time{margin:0;font-weight:700;white-space:nowrap}
+.alarm-time .ampm{font-size:18px;line-height:24px}.alarm-time .hm{font-size:36px;line-height:47px}
+.days{display:flex;gap:6px;font-size:12px;line-height:16px;margin-top:2px}
+.days span{width:9px;font-weight:700}.days .off{font-weight:400;color:#6b6b6b}
+
+.grid{position:absolute;left:10px;top:184px;width:382px;display:grid;grid-template-columns:1fr 1fr;column-gap:8px;row-gap:8px}
+.card{position:relative;height:138.5px;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:14px 12px}
+.card .face{position:absolute;left:-50%;top:-55.01%;width:200%;height:210.03%;max-width:none}
+.member{position:relative;display:flex;gap:6px;align-items:center}
+.avatar{width:24px;height:24px;border-radius:50%;background:#ddd;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.member p{margin:0;font-weight:600;font-size:14px;line-height:19px}
+.card.empty{justify-content:center;align-items:center;background:#ffed76}
+.card.empty .pat{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
+.invite{position:relative;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.5);box-shadow:0 1px 4px rgba(0,0,0,.13);display:grid;place-items:center;cursor:pointer}
+
+.nav{position:absolute;left:60px;top:774px;width:282px;height:66px;border-radius:9999px;background:rgba(255,255,255,.6);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 4px 10px 3px rgba(0,0,0,.05);
+  display:flex;gap:8px;align-items:center;justify-content:center;padding:4px}
+.nav-item{width:86px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:2px 12px 4px;border-radius:9999px;font-size:11px;line-height:15px;color:#6b6b6b}
+.nav-item.sel{background:#ececec;color:#111;font-weight:600}
+.nav-item img{width:36px;height:36px;display:block}
+
+/* ---------- mascot group ---------- */
+.mascot-group{position:absolute;right:14px;top:64px;display:flex;gap:4px;align-items:flex-start}
+.bubble{display:flex;flex-direction:column;align-items:flex-end;transform-origin:85% 100%}
+.bubble-body{background:#fff;border-radius:9999px;padding:8px 20px;text-align:right;font-size:12px;line-height:16px;white-space:nowrap;color:#111}
+.bubble-body b{font-weight:700;display:block}
+.bubble-body span{display:block}
+.bubble-tail{width:42px;height:8px;display:block}
+.mascot-btn{position:relative;width:72px;height:110px;padding:0;border:0;background:none;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;border-radius:12px}
+.mascot-btn:focus-visible{outline:2px dashed #b89b00;outline-offset:4px}
+.mascot-btn svg{display:block;overflow:visible}
+[data-part="pivots"] circle{fill:#ff2d6f;stroke:#fff;stroke-width:.8}
+
+/* ---------- panel ---------- */
+.panel{display:flex;flex-direction:column;gap:28px;min-width:0}
+.eyebrow{font-size:12px;letter-spacing:.06em;color:var(--muted);font-weight:600}
+h1{font-size:28px;line-height:1.25;margin:4px 0 8px;text-wrap:balance;letter-spacing:-.4px}
+h2{font-size:17px;margin:0 0 12px;letter-spacing:-.2px;text-wrap:balance}
+.lead{margin:0;color:var(--muted);max-width:62ch}
+section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
+.ix{display:grid;gap:0}
+.ix-row{display:grid;grid-template-columns:132px minmax(0,1fr) auto;gap:14px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.ix-row:first-child{border-top:0;padding-top:0}
+.ix-row .trig{font-weight:700}
+.ix-row .trig small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.ix-row .react{color:var(--fg);min-width:0}
+@media (max-width:520px){.ix-row{grid-template-columns:minmax(0,1fr) auto}.ix-row .react{grid-column:1/-1;grid-row:2}}
+.btn{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--chip);color:var(--fg);border-radius:999px;padding:6px 14px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--muted)}
+.btn:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.btn.on{background:var(--accent);border-color:var(--accent);color:#161714}
+.controls{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}
+.seg{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.seg-label{font-size:12px;color:var(--muted);margin-right:4px}
+.tbl-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+th,td{text-align:left;padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600;border-top:0}
+td:first-child{white-space:nowrap;font-weight:600}
+td.v{font-family:var(--f-mono);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.layers{font-family:var(--f-mono);font-size:12px;line-height:1.75;margin:0;overflow-x:auto;white-space:pre;color:var(--fg)}
+.layers i{font-style:normal;color:var(--muted)}
+.note{margin:12px 0 0;color:var(--muted);font-size:13px}
+.note b{color:var(--fg)}
+ul.plain{margin:0;padding-left:18px;display:grid;gap:6px}
+.code-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.code-head h2{margin:0}
+.tabs{display:flex;gap:6px}
+pre.code{margin:0;background:var(--code-bg);color:var(--code-fg);border-radius:12px;padding:16px;font-family:var(--f-mono);font-size:12px;line-height:1.6;max-height:460px;overflow:auto;white-space:pre}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--chip);color:var(--muted);margin-left:6px;vertical-align:1px}
+@media (prefers-reduced-motion: reduce){.bubble{transition:none}}
+
+.tag.fig{background:var(--accent);color:#161714}
+
+/* 배경 그라데이션: Figma Background Glow 1·2 (#83C8F3 → #F9F2C2, 블러) — 위치·방향은 화면 측정 근사치 */
+.glow{position:absolute;border-radius:50%;will-change:transform}
+.glow-top{left:175px;top:38px;width:281px;height:228px;background:linear-gradient(250deg,#83C8F3 12%,#F9F2C2 88%);filter:blur(28px)}
+.glow-bottom{left:-110px;top:610px;width:600px;height:400px;background:linear-gradient(60deg,#83C8F3 12%,#F9F2C2 82%);filter:blur(44px)}
+/* 멤버 카드 상태 */
+.card.done{background:#ddd}
+.card.done .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card.done .fade{position:absolute;left:0;right:0;bottom:0;height:72px;background:linear-gradient(180deg,rgba(0,0,0,0) 49.8%,rgba(0,0,0,.5))}
+.card.done .member p{color:#fff}
+.card .member .time{flex:none;font-weight:400}
+.card.done .member .name,.card.missed .member .name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+</style>
+
+<div class="wrap">
+  <div class="stage">
+    <div class="phone-box" id="phoneBox">
+      <div class="phone" id="phone" aria-label="기상 인증 완료 홈(성공) 프로토타입">
+        <div class="glow glow-bottom" data-glow="bottom" data-base="rotate(-24deg)"></div>
+        <div class="glow glow-top" data-glow="top" data-base=""></div>
+
+        <div class="status">
+          <div class="time">6:54</div>
+          <div class="island"></div>
+          <div class="icons" aria-hidden="true">
+            <svg width="19" height="12" viewBox="0 0 19 12"><rect x="0" y="8" width="3.2" height="4" rx="1" fill="#000"/><rect x="5" y="5.5" width="3.2" height="6.5" rx="1" fill="#000"/><rect x="10" y="3" width="3.2" height="9" rx="1" fill="#000"/><rect x="15" y="0" width="3.2" height="12" rx="1" fill="#000"/></svg>
+            <svg width="17" height="12" viewBox="0 0 17 12"><path d="M8.5 2.2c2.6 0 4.9 1 6.6 2.6l1.3-1.3A11 11 0 0 0 8.5.3 11 11 0 0 0 .6 3.5l1.3 1.3a9.3 9.3 0 0 1 6.6-2.6Zm0 3.7c1.6 0 3 .6 4 1.6l1.4-1.3a7.6 7.6 0 0 0-10.8 0l1.4 1.3c1-1 2.4-1.6 4-1.6Zm0 3.6c.6 0 1.1.2 1.5.6L8.5 11.6 7 10.1c.4-.4.9-.6 1.5-.6Z" fill="#000"/></svg>
+            <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="#000" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2.5" fill="#000"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" fill="#000" opacity=".5"/></svg>
+          </div>
+        </div>
+
+        <div class="alarm-info">
+          <div class="group-title">
+            <span class="ic"><img src="bell.svg" width="15" height="15.75" alt=""></span>
+            <p>갓생살기</p>
+          </div>
+          <div>
+            <p class="alarm-time"><span class="ampm">오전</span><span class="hm"> 7:00</span></p>
+            <div class="days"><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="off">토</span><span class="off">일</span></div>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card done"><img class="photo" src="photo.jpg" alt=""><div class="fade"></div><div class="member"><div class="avatar"><img src="avatar.png" alt=""></div><p class="name">서연</p><p class="time">07:05</p></div></div>
+          <div class="card done"><img class="photo" src="photo.jpg" alt=""><div class="fade"></div><div class="member"><div class="avatar"><img src="avatar.png" alt=""></div><p class="name">서연</p><p class="time">07:05</p></div></div>
+          <div class="card missed"><img class="face" src="card-missed.jpg" alt=""><div class="member"><div class="avatar"><img src="avatar.png" alt=""></div><p class="name">서연</p></div></div>
+          <div class="card empty"><img class="pat" src="empty-pattern.png" alt=""><button class="invite" type="button" aria-label="초대하기"><img src="plus.svg" width="19" height="19" alt=""></button></div>
+          <div class="card done"><img class="photo" src="photo.jpg" alt=""><div class="fade"></div><div class="member"><div class="avatar"><img src="avatar.png" alt=""></div><p class="name">서연</p><p class="time">07:05</p></div></div>
+          <div class="card done"><img class="photo" src="photo.jpg" alt=""><div class="fade"></div><div class="member"><div class="avatar"><img src="avatar.png" alt=""></div><p class="name">서연</p><p class="time">07:05</p></div></div>
+          <div class="card done"><img class="photo" src="photo.jpg" alt=""><div class="fade"></div><div class="member"><div class="avatar"><img src="avatar.png" alt=""></div><p class="name">서연</p><p class="time">07:05</p></div></div>
+          <div class="card missed"><img class="face" src="card-missed.jpg" alt=""><div class="member"><div class="avatar"><img src="avatar.png" alt=""></div><p class="name">서연</p></div></div>
+        </div>
+
+        <!-- Mascot Group (Figma 1733:6058) -->
+        <div class="mascot-group">
+          <div class="bubble" id="bubble" aria-live="polite">
+            <div class="bubble-body" id="bubbleText"><b>5일 연속 성공!</b><span>정말 대단하다꼬!</span></div>
+            <img class="bubble-tail" src="tail.svg" width="42" height="8" alt="">
+          </div>
+          <button class="mascot-btn" id="mascotBtn" type="button" aria-label="꼬끼오 캐릭터. 누르면 반응해요">
+            <svg id="mascotSvg" width="72" height="110" viewBox="0 0 72 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <path id="kks-shape" d="M55.0257 81.5408C56.6631 83.404 58.1558 85.3897 59.4905 87.4804C60.0268 88.3788 60.5095 89.2369 60.6972 90.2559C60.9296 91.3196 60.6972 92.2536 60 93.0581C58.4447 94.7609 55.0927 93.9028 53.0145 92.6291C51.6737 95.0022 49.086 96.5576 46.6324 97.4291C44.5771 98.129 42.4499 98.5968 40.2905 98.8235C37.5859 99.1111 34.8592 99.1246 32.152 98.8637C29.8822 98.7028 27.6449 98.2337 25.5017 97.4693C22.3508 96.2894 19.5352 94.6134 18.0737 91.3821C16.4913 92.2532 14.683 92.627 12.8849 92.4548C11.1821 92.2402 9.98883 90.8726 10.1899 89.1564C10.2972 88.0704 10.8067 87.1453 11.4101 86.2469C12.684 84.3782 14.091 82.6038 15.6201 80.9374C10.8364 78.578 6.82551 74.9023 4.05857 70.3422C1.29164 65.7821 -0.116363 60.527 -4.65661e-10 55.1944C0.0313709 49.7498 1.34254 44.3889 3.82766 39.5444C6.31278 34.6999 9.9022 30.5077 14.3061 27.3061L14.7888 26.8369C15.3068 27.1011 15.8758 27.25 16.4568 27.2731C17.0378 27.2963 17.6169 27.1932 18.1542 26.971C20.5927 25.8691 23.1009 24.9285 25.6626 24.1553C33.305 21.9966 39.1642 22.3453 46.7665 24.4235C48.5095 24.8927 50.3732 25.2011 51.6871 24.1687C62.3598 29.2637 69.8413 38.7832 71.6246 50.5285C73.6492 63.8961 67.5218 76.0838 55.0257 81.5408Z" fill="white"/>
+                <clipPath id="kks-clip-arm-l" clipPathUnits="userSpaceOnUse"><path d="M-4 55.1944L0 55.1944C-0.116363 60.527 1.29164 65.7821 4.05857 70.3422C6.82551 74.9023 10.8364 78.578 15.6201 80.9374L19.8 82.2L18.9 93.2L18.9 110L-4 110Z"/></clipPath>
+                <clipPath id="kks-clip-arm-r" clipPathUnits="userSpaceOnUse"><path d="M76 50.5285L71.6246 50.5285C73.6492 63.8961 67.5218 76.0838 55.0257 81.5408L51.9 83.2L52.6 93.6L52.6 110L76 110Z"/></clipPath>
+                <clipPath id="kks-clip-body" clipPathUnits="userSpaceOnUse"><path clip-rule="evenodd" d="M-20 -30H100V130H-20Z M-4 55.1944L0 55.1944C-0.116363 60.527 1.29164 65.7821 4.05857 70.3422C6.82551 74.9023 10.8364 78.578 15.6201 80.9374L18.0737 91.3821L18.1 110L-4 110Z M76 50.5285L71.6246 50.5285C73.6492 63.8961 67.5218 76.0838 55.0257 81.5408L53.0145 92.6291L53 110L76 110Z"/></clipPath>
+              </defs>
+              <g data-part="lift">
+                <g data-part="body">
+                  <use href="#kks-shape" clip-path="url(#kks-clip-body)"/>
+                  <g data-part="arm-l"><use href="#kks-shape" clip-path="url(#kks-clip-arm-l)"/></g>
+                  <g data-part="arm-r"><use href="#kks-shape" clip-path="url(#kks-clip-arm-r)"/></g>
+                  <g data-part="comb">
+                    <path d="M51.6871 24.1687C50.3732 25.2011 48.5095 24.8927 46.7665 24.4101C39.1642 22.3453 33.305 21.9966 25.6626 24.1553C23.0212 24.9061 20.6212 25.8983 18.1542 26.971C17.6187 27.1912 17.0421 27.2932 16.4636 27.27C15.8851 27.2469 15.3184 27.0991 14.8022 26.8369C13.7746 26.3204 12.9042 25.5379 12.2816 24.571C10.6458 22.2112 11.0212 19.4492 12.952 17.3441C14.3157 15.951 16.0293 14.9507 17.9129 14.448C19.5218 13.9654 21.1039 13.9654 22.7665 13.8045C24.0765 13.6515 25.342 13.2353 26.4871 12.581C27.6322 11.9266 28.6333 11.0476 29.4302 9.99665C31.2402 7.74413 32.648 5.43799 34.7665 3.56089C36.952 1.64358 39.4458 0.141899 42.3419 -0.193296C44.1028 -0.425698 45.7207 -0.153073 47.1955 0.624581C47.9831 1.03056 48.6824 1.58865 49.253 2.26657C49.8235 2.94449 50.2541 3.7288 50.5196 4.57413C50.7852 5.41947 50.8806 6.30907 50.8002 7.19149C50.7198 8.0739 50.4653 8.93164 50.0514 9.71508C50.8385 9.6051 51.6397 9.6553 52.407 9.86266C53.1742 10.07 53.8916 10.4303 54.5162 10.9218C56.152 12.1151 56.8223 14.086 56.7285 16.1508C56.5095 18.7648 55.2778 21.1898 53.2961 22.9084L51.6871 24.1687Z" fill="#F52828"/>
+                  </g>
+                  <path d="M27.3654 83.6056C27.7891 84.0174 28.2926 84.3382 28.8449 84.5481C29.3973 84.7581 29.9867 84.8528 30.577 84.8264C31.1673 84.8 31.746 84.6531 32.2774 84.3948C32.8088 84.1364 33.2817 83.772 33.667 83.324C33.6804 83.4581 33.7341 83.6458 33.962 83.6458C37.314 83.8469 40.5318 84.6246 43.4279 86.2871C44.9028 87.1184 46.2972 88.2983 46.7531 90.0011C47.5575 92.924 43.562 95.0693 40.7196 95.8335C35.2492 97.2816 28.6123 96.9866 23.6246 94.238C22.0745 93.4196 20.874 92.0666 20.2458 90.4302C19.5486 88.4458 21.238 86.5955 23.0078 85.5363C24.1609 84.8391 25.4346 84.4369 26.762 84.0615C27.0302 84.0078 27.2313 83.8559 27.3654 83.6056Z" fill="#EDEBEB"/>
+                  <g data-part="blush">
+                    <path opacity="0.5" d="M41.7654 52.9285L45.3855 51.2257L51.3788 52.6067L53.524 57.3799L51.5933 62.2737C50.6145 62.8771 49.7162 63.4804 48.8313 64.1911L45.3184 65.4246L39.9151 64.1911L38.6011 59.9006L39.1106 56.6961C39.9821 55.4089 41.1754 53.7061 41.7654 52.9151" fill="#FFDCDC"/>
+                  </g>
+                  <g data-part="brow">
+                    <path d="M19.924 44.4279C18.7978 41.7196 22.6324 37.6704 25.1933 35.8469C24.5634 35.528 23.8767 35.3366 23.1726 35.2837C22.4686 35.2307 21.761 35.3174 21.0905 35.5386C17.2827 36.5441 14.6547 39.5743 12.6838 42.9397C12.4156 43.3955 11.7453 43.3017 11.4101 43.1408C10.981 42.9397 10.6994 42.3363 10.9542 41.8536C11.7989 40.2045 12.9385 38.7698 14.2257 37.4291C15.6201 35.9542 17.162 34.8547 18.9989 34.0369C21.4793 32.924 25.2067 32.8168 27.0972 34.6134C35.0615 29.7866 46.4715 31.6235 50.6279 40.1508C50.9363 40.7676 50.5475 41.3575 50.038 41.5453C49.4346 41.7598 48.9654 41.4648 48.657 40.9017C47.5321 38.6636 45.7242 36.8416 43.495 35.6994C38.3732 33.1385 33.238 33.6346 28.2905 36.2894C28.5403 37.2622 28.5958 38.2747 28.454 39.269C28.3121 40.2633 27.9757 41.2199 27.4639 42.0841C26.9521 42.9483 26.275 43.7032 25.4713 44.3055C24.6676 44.9078 23.753 45.3458 22.7799 45.5944C21.6804 45.8626 20.3397 45.4335 19.924 44.4279ZM26.4939 37.4425C24.634 38.7861 23.0802 40.5089 21.9352 42.4972C21.7743 42.8056 21.6268 43.4089 21.9352 43.6637C24.7508 43.2615 26.8156 40.3385 26.4939 37.4425Z" fill="#161714"/>
+                    <path d="M26.4939 37.4425C26.8156 40.3385 24.7508 43.2615 21.9352 43.6637C21.6268 43.3955 21.7743 42.8056 21.9352 42.4972C23.0802 40.5089 24.634 38.7861 26.4939 37.4425Z" fill="white"/>
+                  </g>
+                  <g data-part="blush-l">
+                    <path opacity="0.5" d="M17.4034 52.0704C17.1352 52.3385 17.1754 52.9687 17.3363 53.3039C17.6581 53.9877 18.5162 53.7598 18.9453 53.5721C19.0659 53.5184 19.3743 53.4246 19.4816 53.4648C19.5888 53.505 19.6156 53.733 19.6961 53.867L20.7687 59.2034C20.3128 60.6782 19.8838 62.0592 19.6425 63.5207L14.7352 64.6469L11.6514 63.2525L9.13073 61.2413L7.38771 56.2804L9.27821 51.5475L14.5877 50.3944C15.1642 50.9575 15.7274 51.2123 16.3039 51.6011C16.6659 51.829 16.9341 52.1642 17.4034 52.0704Z" fill="#FFDCDC"/>
+                  </g>
+                  <g data-part="wattle">
+                    <path d="M30.7173 67.9318L30.3151 71.3508C30.1542 73.362 30.3687 75.2927 30.8246 77.2637C31.5262 77.2652 32.213 77.4662 32.8047 77.8432C33.3965 78.2201 33.8689 78.7576 34.1669 79.3928C34.4648 80.0281 34.576 80.7349 34.4875 81.431C34.399 82.127 34.1145 82.7835 33.667 83.324C33.2817 83.772 32.8088 84.1364 32.2774 84.3948C31.746 84.6531 31.1673 84.8 30.577 84.8264C29.9867 84.8528 29.3973 84.7581 28.8449 84.5481C28.2926 84.3382 27.7891 84.0174 27.3654 83.6056C26.9688 83.2134 26.6635 82.7387 26.4712 82.2151C26.279 81.6915 26.2046 81.132 26.2532 80.5764C26.3019 80.0208 26.4724 79.4827 26.7527 79.0005C27.033 78.5183 27.4161 78.1038 27.8749 77.7866C27.2211 74.5052 27.1304 71.1364 27.6067 67.8246L30.7173 67.9318Z" fill="#F52828"/>
+                  </g>
+                  <g data-part="eyes">
+                    <path d="M41.3631 53.0894C41.5374 53.3441 41.2425 53.8939 41.0413 54.095C40.8268 54.3095 40.3978 54.3899 40.0626 54.3497L39.5397 54.0011C38.9452 53.2661 38.1481 52.7219 37.2471 52.4358C36.3461 52.1498 35.381 52.1346 34.4715 52.3922C34.0022 52.5531 33.6 52.6603 33.1709 52.3385C33.0001 52.2211 32.8698 52.0537 32.7978 51.8592C32.7258 51.6648 32.7156 51.4529 32.7687 51.2525C32.9028 50.7564 33.2916 50.5419 33.8145 50.4078C36.724 49.6034 39.7408 50.6089 41.3631 53.0894ZM18.9453 53.5587C18.5162 53.7598 17.6581 53.9877 17.3363 53.2905C17.1754 52.9687 17.1486 52.3385 17.4034 52.0704C18.2028 51.1515 19.2291 50.4581 20.3799 50.0592C22.7933 49.362 26.5743 50.0994 25.5419 51.8156C25.1933 52.3788 24.6168 52.4458 24 52.1911C23.1284 51.8047 22.1505 51.7298 21.2302 51.9788C20.3099 52.2278 19.5032 52.7856 18.9453 53.5587Z" fill="#161714"/>
+                  </g>
+                  <g data-part="beak">
+                    <path d="M24.6436 55.5028C25.6318 54.898 26.7433 54.5229 27.8959 54.4052C29.0485 54.2874 30.2129 54.4301 31.303 54.8227C32.3931 55.2152 33.3811 55.8476 34.1941 56.6731C35.007 57.4986 35.6242 58.4962 36 59.5922C37.1397 63.105 35.0615 66.524 31.5218 67.3687L30.2346 67.6771L27.124 67.771C26.4352 68.6735 25.431 69.2826 24.3123 69.4766C23.1936 69.6705 22.0429 69.4348 21.0905 68.8168C20.1274 68.188 19.4499 67.206 19.2041 66.0823C18.9583 64.9587 19.1639 63.7835 19.7765 62.8101C19.3158 62.4078 18.9496 61.9087 18.7039 61.3486C18.1408 60.0078 18.3955 58.3989 19.2268 57.1654C19.8011 56.3078 20.6525 55.6734 21.6385 55.3683C22.6245 55.0632 23.6853 55.106 24.6436 55.4894M23.8391 65.438C24.2011 65.4246 24.4693 65.1296 24.4156 64.7006L23.9598 60.4101C23.9196 60.0346 23.7721 59.6458 23.4369 59.5788C23.2089 59.5251 22.6458 59.8067 22.6994 60.1553C22.9408 61.6704 23.1017 63.1318 23.1821 64.7542C23.1955 65.1966 23.5844 65.4514 23.8257 65.438" fill="#FDD73C"/>
+                    <path d="M23.1821 64.7676C23.1955 65.2101 23.5844 65.4648 23.8257 65.4514C24.2011 65.438 24.4693 65.143 24.4156 64.714L23.9598 60.4235C23.9196 60.048 23.7721 59.6592 23.4369 59.5922C23.2089 59.5385 22.6458 59.8201 22.6994 60.1687C22.9408 61.6838 23.1017 63.1453 23.1821 64.7676Z" fill="#816B08"/>
+                  </g>
+                  <g data-part="pivots" visibility="hidden">
+                    <circle cx="36" cy="99" r="1.6"/><circle cx="34" cy="24.5" r="1.6"/><circle cx="29.2" cy="67.9" r="1.6"/><circle cx="27.5" cy="62" r="1.6"/><circle cx="17.5" cy="82.5" r="1.6"/><circle cx="54" cy="83" r="1.6"/>
+                  </g>
+                </g>
+                <g data-part="feet">
+                  <path d="M46.6324 97.4291L46.5251 101.076L47.7721 101.693C48.4478 102.103 48.9991 102.69 49.3668 103.39C49.7345 104.091 49.9047 104.878 49.8592 105.667C49.8138 106.457 49.5543 107.219 49.1087 107.872C48.6631 108.525 48.0481 109.045 47.3296 109.375C46.0347 110.001 44.6101 110.311 43.1724 110.281C41.7346 110.25 40.3244 109.881 39.057 109.201C38.2388 108.757 37.5871 108.06 37.2001 107.213C36.8131 106.367 36.7119 105.417 36.9117 104.508C37.2871 102.765 38.695 101.693 40.2905 100.982V98.8101C42.4536 98.5866 44.5676 98.1263 46.6324 97.4291ZM32.152 98.8637L31.9911 100.674C33.5598 101.317 34.8335 102.511 35.1419 104.187C35.3471 105.155 35.2108 106.165 34.7563 107.045C34.3018 107.925 33.5569 108.62 32.648 109.013C29.4436 110.475 24.2682 110.046 22.7531 106.855C21.5866 104.415 22.9676 101.572 25.5151 100.714L25.5017 97.4693C27.6469 98.2737 29.8592 98.676 32.152 98.8637Z" fill="#FDD73C"/>
+                </g>
+              </g>
+            </svg>
+          </button>
+        </div>
+
+        <nav class="nav" aria-label="하단 탭">
+          <div class="nav-item sel"><img src="nav-alarm.svg" alt="">알람</div>
+          <div class="nav-item"><img src="nav-record.svg" alt="">기록</div>
+          <div class="nav-item"><img src="nav-settings.svg" alt="">설정</div>
+        </nav>
+        <div class="home-ind"></div>
+      </div>
+    </div>
+    <div class="hint">캐릭터를 탭 · 길게 누르기 · 연타하거나, 화면 위로 커서를 움직여 보세요</div>
+  </div>
+
+  <div class="panel">
+    <header>
+      <div class="eyebrow">캐릭터 모션 · Mascot (1806:7500) · 배경 그라데이션</div>
+      <h1>HOME-05-001-기상 인증 완료 홈(성공)</h1>
+      <p class="lead">기상 인증에 성공한 날의 홈이에요. 꼬끼가 눈웃음 지으며 좌우로 통통 튀는 축하 춤을 추고, 몇 박자마다 날개를 번쩍 들고 깡충 뛰어요. 뒤쪽 하늘색·크림색 그라데이션은 천천히 떠다니며 돌아요. 이전 화면들과 같은 방식으로 Figma SVG를 부위별로 나눠 코드만으로 움직여요.</p>
+    </header>
+
+    <section aria-labelledby="h-ix">
+      <h2 id="h-ix">인터랙션</h2>
+      <div class="ix">
+        <div class="ix-row"><div class="trig">대기 · 축하 춤<small>항상, 1.6초 박자</small></div><div class="react">좌우로 몸을 흔들며 가운데를 지날 때마다 통통 튀어요. 날개는 번갈아 흔들고, 눈웃음이 박자에 맞춰 살짝 찡긋해요. 4박자마다 날개를 번쩍 들고 깡충 뛰며 말풍선이 들썩여요.</div><div></div></div>
+        <div class="ix-row"><div class="trig">배경 그라데이션<small>항상</small></div><div class="react">위·아래 두 빛 덩어리가 서로 다른 주기로 천천히 떠다니고, 돌면서 색 방향이 바뀌고, 커졌다 작아져요. 반복이 눈에 띄지 않게 주기를 서로 어긋나게 잡았어요.</div><div></div></div>
+        <div class="ix-row"><div class="trig">시선 추적<small>커서 · 손가락 이동</small></div><div class="react">감은 눈이 포인터 쪽으로 살짝 움직이고 몸이 최대 2.5° 기울어요.</div><div></div></div>
+        <div class="ix-row"><div class="trig">탭</div><div class="react">점프하며 날개를 퍼덕이고, 볼이 빨개지고, 칭찬 대사가 바뀌어요. 3.2초 뒤 원래 대사로 돌아가요.</div><button class="btn" data-act="tap" type="button">실행</button></div>
+        <div class="ix-row"><div class="trig">길게 누르기<small>0.45초 이상</small></div><div class="react">웅크렸다가 손을 떼면 높이 뛰며 공중에서 한 바퀴 빙글 돌아요. “빙글~ 신난다꼬!”</div><button class="btn" data-act="long" type="button">실행</button></div>
+        <div class="ix-row"><div class="trig">연타<small>1.4초 안에 4번</small></div><div class="react">너무 기뻐서 어지러워 비틀거리고 날개를 허우적대요.</div><button class="btn" data-act="dizzy" type="button">실행</button></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-ctl">
+      <h2 id="h-ctl">미리보기 설정</h2>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="재생 속도"><span class="seg-label">속도</span>
+          <button class="btn on" data-speed="1" type="button">1×</button><button class="btn" data-speed="0.5" type="button">0.5×</button><button class="btn" data-speed="0.2" type="button">0.2×</button><button class="btn" data-speed="4" type="button">4× 배경 확인</button>
+        </div>
+        <div class="seg"><button class="btn" id="tglIdle" type="button" aria-pressed="false">대기 모션 끄기</button><button class="btn" id="tglPivot" type="button" aria-pressed="false">피벗 보기</button></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-spec">
+      <h2 id="h-spec">모션 값 <span class="tag">SUCCESS_MASCOT_CONFIG · SUCCESS_BG_CONFIG</span></h2>
+      <div class="tbl-wrap"><table id="specTable"><thead><tr><th>동작</th><th>대상 레이어</th><th>값</th><th>타이밍</th><th>피벗 (viewBox 72×110)</th></tr></thead><tbody></tbody></table></div>
+      <p class="note">표의 값은 아래 코드의 <b>SUCCESS_MASCOT_CONFIG</b>, <b>SUCCESS_BG_CONFIG</b>에서 그대로 읽어 와요.</p>
+    </section>
+
+    <section aria-labelledby="h-layer">
+      <h2 id="h-layer">SVG 레이어 구조</h2>
+<pre class="layers">svg  viewBox 0 0 72 110, overflow visible
+└ lift            <i>점프 translateY · 빙글 scaleX</i>
+  ├ body          <i>춤 흔들기·스쿼시·기울기 · 피벗 (36, 99)</i>
+  │ ├ 몸 실루엣    <i>use #kks-shape · 팔 바깥 영역을 클립으로 제외</i>
+  │ ├ arm-l · arm-r <i>같은 실루엣을 팔 영역으로 클립 · 피벗 (17.5, 82.5) · (54, 83)</i>
+  │ ├ comb        <i>볏 · 스프링 · 피벗 (34, 24.5)</i>
+  │ ├ 배 · blush · blush-l
+  │ ├ brow        <i>깡충 뛸 때 들썩</i>
+  │ ├ wattle      <i>육수 · 진자 · 피벗 (29.2, 67.9)</i>
+  │ ├ eyes        <i>눈웃음 ^ ^ · 박자에 맞춰 찡긋 · 피벗 y 52</i>
+  │ └ beak        <i>말할 때 scale · 피벗 (27.5, 62)</i>
+  └ feet
+
+배경 (HTML)
+├ glow-top        <i>281×228 · #83C8F3 → #F9F2C2 · blur</i>
+└ glow-bottom     <i>600×400 · 기본 −24° · blur</i></pre>
+      <p class="note">Figma Mascot(1806:7500)은 path 12개예요. 팔은 HOME-01-001처럼 몸 실루엣과 한 path라서 같은 path를 clipPath로 잘라 따로 돌려요. 모양 데이터는 바꾸지 않았어요.</p>
+    </section>
+
+    <section aria-labelledby="h-dev">
+      <h2 id="h-dev">개발 메모</h2>
+      <ul class="plain">
+        <li><b>캐릭터</b>: 이전 화면과 같은 엔진 구조예요. 춤 박자의 위상으로 흔들기·통통·날개 흔들기를 계산하고, 스프링 4개(스쿼시, 볏, 육수, 팔)를 얹어요. 깡충 뛸 때마다 <code>onCheer</code>가 불려요.</li>
+        <li><b>배경</b>: <code>createGradientDrift()</code>가 두 빛 덩어리의 transform(이동·회전·크기)만 바꿔요. 블러는 고정이라 GPU 합성만 일어나 가벼워요. 주기를 5.5~11초로 서로 어긋나게 잡아 같은 모양이 잘 반복되지 않아요.</li>
+        <li><b>SwiftUI</b>: 배경은 블러를 준 Ellipse 두 개에 같은 offset·rotationEffect·scaleEffect를 TimelineView로 적용하면 돼요. MeshGradient를 쓰면 더 부드럽게 만들 수도 있어요.</li>
+        <li><b>접근성</b>: 동작 줄이기를 켜면 춤과 배경 움직임이 멈추고 점프는 35%로 줄어요. 캐릭터는 Enter·Space로도 반응해요.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="h-code">
+      <div class="code-head">
+        <h2 id="h-code">구현 코드</h2>
+        <div class="tabs">
+          <button class="btn on" data-tab="js" type="button">success-mascot.js</button>
+          <button class="btn" data-tab="svg" type="button">success-mascot.svg</button>
+          <button class="btn" id="copyBtn" type="button">복사</button>
+        </div>
+      </div>
+      <pre class="code" id="codeView" tabindex="0"></pre>
+    </section>
+  </div>
+</div>
+
+<script id="mascot-src">
+/**
+ * Kkokkio Success Mascot (HOME-05-001 인증 완료·성공) — 축하 춤 + 인터랙션 엔진, 배경 그라데이션 드리프트 (의존성 없음)
+ * 사용법:
+ *   const m = createSuccessMascot(svgElement, { onSay: (line) => updateBubble(line), onCheer: () => pulseBubble() });
+ *   const bg = createGradientDrift(document.querySelectorAll('[data-glow]'));
+ *   button.onpointerdown = () => m.pressStart();  button.onpointerup = () => m.pressEnd();
+ *   window.onpointermove = (e) => m.lookAt(e.clientX, e.clientY);
+ * SVG에는 data-part="lift|body|arm-l|arm-r|comb|blush|blush-l|brow|wattle|eyes|beak|feet" 그룹이 있어야 해요.
+ */
+const SUCCESS_MASCOT_CONFIG = {
+  pivots: { body: [36, 99], comb: [34, 24.5], wattle: [29.2, 67.9], beak: [27.5, 62], eyeY: 52, eyeCenter: [29, 52],
+            armL: [17.5, 82.5], armR: [54, 83], spinX: 36 },
+  dance:  { period: 1.6, swayDeg: 4, bounce: 2.2, squash: 0.035, armBase: 8, armWave: 12, squint: 0.15, cheerEvery: 4 },
+  lean:   { deg: 2.5, range: 250, smooth: 6 },
+  comb:   { stiffness: 160, damping: 7, follow: 0.9, kickTakeoff: 140, kickLand: -180 },
+  wattle: { stiffness: 55, damping: 2.6, kickTakeoff: -160, kickLand: 220 },
+  arm:    { stiffness: 260, damping: 13, up: 70, tuck: -8, land: -260, cheer: 55 },
+  flap:   { duration: 0.6, hz: 9, deg: 20 },
+  squash: { stiffness: 420, damping: 16, land: -2.4 },
+  hop:    { velocity: 230, cheer: 170, big: 320, gravity: 1500, anticipation: 0.09, anticipationKick: -1.8, stretch: 0.07 },
+  spin:   { turns: 1 },
+  gaze:   { max: 1.2, range: 140, smooth: 12 },
+  press:  { hold: 0.45, crouch: 0.1 },
+  dizzy:  { taps: 4, window: 1.4, duration: 1.1, deg: 8, hz: 6, flail: 28 },
+  react:  { blushDecay: 1.2, talk: 0.6 },
+  reducedMotion: { idle: 0, hopScale: 0.35 },
+  lines: {   // a = 굵은 첫 줄, b = 둘째 줄
+    idle:  { a: '5일 연속 성공!', b: '정말 대단하다꼬!' },
+    tap: [
+      { a: '최고라꼬!', b: '내일도 같이 일어나자꼬' },
+      { a: '6일째도', b: '가보자꼬!' },
+      { a: '오늘 하루도', b: '힘내라꼬!' },
+    ],
+    long:  { a: '빙글~', b: '신난다꼬!' },
+    dizzy: { a: '으어어', b: '너무 기뻐서 어지럽다꼬' },
+  },
+};
+
+// 배경 그라데이션 빛 덩어리: 이동(px)·회전(°)·크기(비율)를 서로 다른 주기(s)로 사인 반복
+const SUCCESS_BG_CONFIG = {
+  top:    { drift: [70, 45], driftPeriod: [7, 8.5], rotate: 45, rotatePeriod: 9, scale: 0.2, scalePeriod: 5.5, phase: 0 },
+  bottom: { drift: [90, 60], driftPeriod: [8.5, 10.5], rotate: 35, rotatePeriod: 11, scale: 0.16, scalePeriod: 6.5, phase: 2.1 },
+};
+
+function createSuccessMascot(svg, { onSay = () => {}, onCheer = () => {}, config = SUCCESS_MASCOT_CONFIG } = {}) {
+  const C = config, P = C.pivots, TAU = Math.PI * 2;
+  const q = (n) => svg.querySelector(`[data-part="${n}"]`);
+  const el = { lift: q('lift'), body: q('body'), armL: q('arm-l'), armR: q('arm-r'), comb: q('comb'), blush: q('blush'),
+               blushL: q('blush-l'), brow: q('brow'), wattle: q('wattle'), eyes: q('eyes'), beak: q('beak'), feet: q('feet') };
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+
+  const s = {
+    t: 0, speed: 1, idle: 1, danceT: 0, beat: 0,
+    y: 0, vy: 0, air: false, jumpIn: -1, jumpV: 0,
+    sq: 0, vsq: 0, comb: 0, vComb: 0, wat: 0, vWat: 0, arm: 0, vArm: 0, armHold: 0,
+    lean: 0, gx: 0, gy: 0, flap: 0, spin: 0, spinLen: 0, blush: 0, talk: 0, dizzy: 0,
+    pointer: null, pointerAt: -99, pressing: false, pressAt: 0, crouched: false, taps: [], lineIdx: -1,
+  };
+
+  function spring(x, v, target, k, d, dt) {
+    const h = dt / 2;
+    for (let i = 0; i < 2; i++) { v += (-k * (x - target) - d * v) * h; x += v * h; }
+    return [x, v];
+  }
+  const say = (line) => { s.talk = C.react.talk; onSay(line); };
+
+  function hop(v) {
+    if (s.air || s.jumpIn >= 0) { s.vComb += 60; s.vWat += 80; s.flap = C.flap.duration; return false; }
+    s.vsq += C.hop.anticipationKick;
+    s.jumpIn = C.hop.anticipation;
+    s.jumpV = v * (reduce?.matches ? C.reducedMotion.hopScale : 1);
+    return true;
+  }
+  function cheerHop() { if (hop(C.hop.cheer)) { s.armHold = 0.5; s.talk = C.react.talk; onCheer(); } }
+  function dizzy() { s.dizzy = C.dizzy.duration; s.vWat += 200; s.vComb += 150; say(C.lines.dizzy); }
+  function tap() {
+    s.taps = s.taps.filter((x) => s.t - x < C.dizzy.window);
+    s.taps.push(s.t);
+    if (s.taps.length >= C.dizzy.taps) { s.taps = []; dizzy(); return; }
+    hop(C.hop.velocity); s.flap = C.flap.duration; s.blush = 1;
+    s.lineIdx = (s.lineIdx + 1) % C.lines.tap.length;
+    say(C.lines.tap[s.lineIdx]);
+  }
+  function pressStart() { s.pressing = true; s.pressAt = s.t; }
+  function pressEnd() {
+    if (!s.pressing) return;
+    s.pressing = false;
+    if (s.crouched) {
+      s.crouched = false; s.blush = 1;
+      if (hop(C.hop.big)) { s.spinLen = 2 * C.hop.big / C.hop.gravity + C.hop.anticipation; s.spin = s.spinLen; }
+      s.armHold = 0.8; say(C.lines.long);
+    } else tap();
+  }
+  function cancelPress() { s.pressing = false; s.crouched = false; }
+  function lookAt(x, y) { s.pointer = [x, y]; s.pointerAt = s.t; }
+  function lookAway() { s.pointer = null; }
+
+  function frame(rawDt) {
+    const dt = Math.min(rawDt, 1 / 30) * s.speed;
+    s.t += dt;
+    const t = s.t;
+    const A = reduce?.matches ? C.reducedMotion.idle : s.idle;
+    if (s.pressing && !s.crouched && t - s.pressAt > C.press.hold) { s.crouched = true; s.blush = 1; }
+
+    // ── 축하 춤 (웅크림·어지러움 중엔 쉼)
+    const danceOn = A > 0 && !s.crouched && s.dizzy <= 0;
+    if (danceOn) s.danceT += dt;
+    const L = danceOn ? A : 0;
+    const ph = (s.danceT * TAU) / C.dance.period;
+    const beat = Math.floor(s.danceT / C.dance.period);
+    if (danceOn && beat !== s.beat) { s.beat = beat; if (beat % C.dance.cheerEvery === 0) cheerHop(); }
+    const sw = Math.sin(ph), up = Math.abs(Math.cos(ph));        // up = 가운데 지날 때 1
+    const danceY = -up * C.dance.bounce * L;
+    const danceSq = (1 - up) * C.dance.squash * L;                 // 양 끝에서 살짝 눌림
+
+    // 포인터
+    const box = svg.getBoundingClientRect();
+    const ex = box.left + (P.eyeCenter[0] / 72) * box.width, ey = box.top + (P.eyeCenter[1] / 110) * box.height;
+    const live = s.pointer && t - s.pointerAt < 2.5;
+    let dx = 0, dy = 0;
+    if (live) { dx = s.pointer[0] - ex; dy = s.pointer[1] - ey; }
+    const leanTarget = live ? clamp(dx / C.lean.range, -1, 1) * C.lean.deg : 0;
+    s.lean += (leanTarget - s.lean) * Math.min(1, dt * C.lean.smooth);
+
+    let shake = 0;
+    if (s.dizzy > 0) {
+      s.dizzy -= dt;
+      shake = Math.sin(t * TAU * C.dizzy.hz) * C.dizzy.deg * Math.sin(Math.PI * clamp(s.dizzy / C.dizzy.duration, 0, 1));
+    }
+    const rot = sw * C.dance.swayDeg * L + s.lean + shake;
+
+    // 점프
+    if (s.jumpIn >= 0) {
+      s.jumpIn -= dt;
+      if (s.jumpIn < 0) { s.vy = -s.jumpV; s.air = true; s.vComb += C.comb.kickTakeoff; s.vWat += C.wattle.kickTakeoff; }
+    }
+    if (s.air) {
+      s.vy += C.hop.gravity * dt; s.y += s.vy * dt;
+      if (s.y >= 0) { s.y = 0; s.vy = 0; s.air = false; s.vsq += C.squash.land; s.vComb += C.comb.kickLand; s.vWat += C.wattle.kickLand; s.vArm += C.arm.land; }
+    }
+    [s.sq, s.vsq] = spring(s.sq, s.vsq, s.crouched ? -C.press.crouch : 0, C.squash.stiffness, C.squash.damping, dt);
+    const stretch = s.air ? clamp(-s.vy / C.hop.velocity, -1, 1) * C.hop.stretch : 0;
+    const sy = 1 - danceSq + s.sq + stretch;
+    const sx = 1 + danceSq * 0.6 - s.sq * 0.6 - stretch * 0.5;
+
+    // 볏·육수
+    [s.comb, s.vComb] = spring(s.comb, s.vComb, -rot * C.comb.follow, C.comb.stiffness, C.comb.damping, dt);
+    [s.wat, s.vWat] = spring(s.wat, s.vWat, -rot, C.wattle.stiffness, C.wattle.damping, dt);
+
+    // 팔: 점프 중엔 번쩍, 깡충 응원 땐 잠깐 유지, 웅크림엔 붙임 + 춤 박자에 번갈아 흔들기
+    s.armHold = Math.max(0, s.armHold - dt);
+    let armTarget = 0;
+    if (s.jumpIn >= 0 || s.crouched) armTarget = C.arm.tuck;
+    if (s.air) armTarget = C.arm.up;
+    else if (s.armHold > 0) armTarget = C.arm.cheer;
+    [s.arm, s.vArm] = spring(s.arm, s.vArm, armTarget, C.arm.stiffness, C.arm.damping, dt);
+    s.flap = Math.max(0, s.flap - dt);
+    const flap = s.flap > 0 ? Math.sin(Math.PI * (s.flap / C.flap.duration)) * C.flap.deg * Math.sin(t * TAU * C.flap.hz) : 0;
+    let flail = 0;
+    if (s.dizzy > 0) flail = Math.sin(t * TAU * C.dizzy.hz * 1.3) * C.dizzy.flail * Math.sin(Math.PI * clamp(s.dizzy / C.dizzy.duration, 0, 1));
+    const armL = s.arm + (C.dance.armBase + C.dance.armWave * sw) * L + flap + flail;
+    const armR = s.arm + (C.dance.armBase - C.dance.armWave * sw) * L + flap - flail;
+
+    // 빙글 (길게 누르기): 공중에 있는 동안 scaleX 1 → −1 → 1
+    let spinX = 1;
+    if (s.spin > 0) { s.spin -= dt; spinX = Math.cos(TAU * C.spin.turns * (1 - Math.max(0, s.spin) / s.spinLen)); }
+
+    // 시선 (감은 눈이라 작게)
+    let gt = [0, 0];
+    if (s.dizzy > 0) gt = [Math.cos(t * 14) * C.gaze.max, Math.sin(t * 14) * C.gaze.max * 0.8];
+    else if (live) { const d = Math.hypot(dx, dy) || 1, m = Math.min(1, d / C.gaze.range) * C.gaze.max; gt = [(dx / d) * m, (dy / d) * m * 0.7]; }
+    s.gx += (gt[0] - s.gx) * Math.min(1, dt * C.gaze.smooth);
+    s.gy += (gt[1] - s.gy) * Math.min(1, dt * C.gaze.smooth);
+    const squint = 1 - (1 - up) * C.dance.squint * L - (s.crouched ? 0.3 : 0);
+
+    s.blush = Math.max(0, s.blush - dt * C.react.blushDecay);
+    s.talk = Math.max(0, s.talk - dt);
+    const beakS = 1 + (s.talk > 0 ? 0.1 * Math.abs(Math.sin(s.talk * 22)) : 0);
+    const airLift = s.air ? clamp(-s.vy / C.hop.velocity, 0, 1) : 0;
+
+    // 적용
+    const f = (n) => n.toFixed(3);
+    const [bx, by] = P.body, [kx, ky] = P.beak;
+    el.lift.setAttribute('transform', `translate(0 ${f(s.y + danceY)}) translate(${P.spinX} 0) scale(${f(spinX)} 1) translate(${-P.spinX} 0)`);
+    el.body.setAttribute('transform', `translate(${bx} ${by}) rotate(${f(rot)}) scale(${f(sx)} ${f(sy)}) translate(${-bx} ${-by})`);
+    el.armL.setAttribute('transform', `rotate(${f(armL)} ${P.armL[0]} ${P.armL[1]})`);
+    el.armR.setAttribute('transform', `rotate(${f(-armR)} ${P.armR[0]} ${P.armR[1]})`);
+    el.comb.setAttribute('transform', `rotate(${f(s.comb)} ${P.comb[0]} ${P.comb[1]})`);
+    el.wattle.setAttribute('transform', `rotate(${f(s.wat)} ${P.wattle[0]} ${P.wattle[1]})`);
+    el.beak.setAttribute('transform', `translate(${kx} ${ky}) scale(${f(beakS)}) translate(${-kx} ${-ky})`);
+    el.brow.setAttribute('transform', `translate(0 ${f(-airLift * 1.6 - (s.armHold > 0 ? 0.8 : 0))})`);
+    el.eyes.setAttribute('transform', `translate(${f(s.gx)} ${f(s.gy)}) translate(0 ${P.eyeY}) scale(1 ${f(squint)}) translate(0 ${-P.eyeY})`);
+    const bo = f(0.5 + 0.5 * s.blush);   // 볼 path 기본 opacity 0.5
+    el.blush.firstElementChild.setAttribute('opacity', bo); el.blushL.firstElementChild.setAttribute('opacity', bo);
+    el.feet.setAttribute('transform', `translate(0 ${s.air ? -1.2 : 0})`);
+  }
+
+  let raf = 0, last = 0;
+  function loop(now) { frame(last ? (now - last) / 1000 : 0); last = now; raf = requestAnimationFrame(loop); }
+  raf = requestAnimationFrame(loop);
+  document.addEventListener('visibilitychange', () => { last = 0; });
+
+  return {
+    tap, pressStart, pressEnd, cancelPress, lookAt, lookAway, dizzy, cheer: cheerHop,
+    setSpeed: (v) => { s.speed = v; },
+    setIdle: (v) => { s.idle = v; },
+    destroy: () => cancelAnimationFrame(raf),
+  };
+}
+
+// 배경: 각 요소의 data-glow 이름으로 설정을 찾고, data-base(기본 transform) 뒤에 이동·회전·크기를 덧붙여요
+function createGradientDrift(elements, { config = SUCCESS_BG_CONFIG } = {}) {
+  const TAU = Math.PI * 2;
+  const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+  const items = [...elements].map((el) => ({ el, c: config[el.dataset.glow], base: el.dataset.base || '' })).filter((i) => i.c);
+  const st = { t: 0, speed: 1, on: 1 };
+  let raf = 0, last = 0;
+  function frame(dt) {
+    const A = reduce?.matches ? 0 : st.on;
+    st.t += Math.min(dt, 1 / 30) * st.speed * (A > 0 ? 1 : 0);
+    for (const { el, c, base } of items) {
+      const t = st.t + c.phase * 10;
+      const x = Math.sin((t * TAU) / c.driftPeriod[0]) * c.drift[0];
+      const y = Math.sin((t * TAU) / c.driftPeriod[1] + 1.3) * c.drift[1];
+      const r = Math.sin((t * TAU) / c.rotatePeriod + c.phase) * c.rotate;
+      const k = 1 + Math.sin((t * TAU) / c.scalePeriod + c.phase * 2) * c.scale;
+      el.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) ${base} rotate(${r.toFixed(2)}deg) scale(${k.toFixed(4)})`;
+    }
+  }
+  function loop(now) { frame(last ? (now - last) / 1000 : 0); last = now; raf = requestAnimationFrame(loop); }
+  raf = requestAnimationFrame(loop);
+  return { setSpeed: (v) => { st.speed = v; }, setIdle: (v) => { st.on = v; }, destroy: () => cancelAnimationFrame(raf) };
+}
+</script>
+
+<script>
+(() => {
+  const svg = document.getElementById('mascotSvg');
+  const svgSource = svg.outerHTML;
+  const btn = document.getElementById('mascotBtn');
+  const bubble = document.getElementById('bubble');
+  const bubbleText = document.getElementById('bubbleText');
+  const C = SUCCESS_MASCOT_CONFIG, B = SUCCESS_BG_CONFIG;
+  const esc = (t) => String(t).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let speed = 1;
+
+  let revert = 0;
+  function showLine(line, sticky) {
+    bubbleText.innerHTML = `<b>${esc(line.a)}</b><span>${esc(line.b)}</span>`;
+    if (!reduce.matches && bubble.animate) {
+      bubble.animate([{ transform: 'scale(.86)', opacity: .6 }, { transform: 'scale(1.06)', opacity: 1, offset: .6 }, { transform: 'scale(1)' }],
+        { duration: 280, easing: 'cubic-bezier(.3,1.4,.5,1)' });
+    }
+    clearTimeout(revert);
+    if (!sticky) revert = setTimeout(() => showLine(C.lines.idle, true), 3200);
+  }
+  function pulseBubble() {
+    if (reduce.matches || !bubble.animate) return;
+    bubble.animate([{ transform: 'translateY(0) scale(1)' }, { transform: 'translateY(-3px) scale(1.04)', offset: .35 }, { transform: 'translateY(0) scale(1)' }],
+      { duration: 420 / speed, easing: 'cubic-bezier(.3,1.4,.5,1)' });
+  }
+
+  const m = createSuccessMascot(svg, { onSay: (l) => showLine(l), onCheer: pulseBubble });
+  const bg = createGradientDrift(document.querySelectorAll('[data-glow]'));
+
+  btn.addEventListener('pointerdown', (e) => { btn.setPointerCapture?.(e.pointerId); m.pressStart(); });
+  btn.addEventListener('pointerup', () => m.pressEnd());
+  btn.addEventListener('pointercancel', () => m.cancelPress());
+  btn.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); m.tap(); } });
+  window.addEventListener('pointermove', (e) => m.lookAt(e.clientX, e.clientY));
+  document.documentElement.addEventListener('pointerleave', () => m.lookAway());
+
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  document.querySelectorAll('[data-act]').forEach((b) => b.addEventListener('click', async () => {
+    const act = b.dataset.act;
+    if (act === 'tap') m.tap();
+    if (act === 'long') { m.pressStart(); await sleep((C.press.hold * 1000 + 500) / Math.min(speed, 1)); m.pressEnd(); }
+    if (act === 'dizzy') m.dizzy();
+  }));
+  document.querySelectorAll('[data-speed]').forEach((b) => b.addEventListener('click', () => {
+    speed = +b.dataset.speed; m.setSpeed(speed); bg.setSpeed(speed);
+    document.querySelectorAll('[data-speed]').forEach((x) => x.classList.toggle('on', x === b));
+  }));
+  const tglIdle = document.getElementById('tglIdle');
+  tglIdle.addEventListener('click', () => {
+    const off = tglIdle.getAttribute('aria-pressed') !== 'true';
+    tglIdle.setAttribute('aria-pressed', off); tglIdle.classList.toggle('on', off); m.setIdle(off ? 0 : 1); bg.setIdle(off ? 0 : 1);
+  });
+  const tglPivot = document.getElementById('tglPivot');
+  tglPivot.addEventListener('click', () => {
+    const on = tglPivot.getAttribute('aria-pressed') !== 'true';
+    tglPivot.setAttribute('aria-pressed', on); tglPivot.classList.toggle('on', on);
+    svg.querySelector('[data-part="pivots"]').setAttribute('visibility', on ? 'visible' : 'hidden');
+  });
+
+  // 스펙 표
+  const pct = (v) => +(v * 100).toFixed(1);
+  const pv = (p) => `(${p[0]}, ${p[1]})`;
+  const D = C.dance, h = (v) => Math.round(v ** 2 / (2 * C.hop.gravity));
+  const rows = [
+    ['축하 춤', 'lift · body', `좌우 ±${D.swayDeg}° · 가운데에서 ${D.bounce}px 통통 · 양 끝에서 −${pct(D.squash)}% 눌림`, `${D.period}s 박자 반복`, pv(C.pivots.body)],
+    ['날개 흔들기', 'arm-l · arm-r', `기본 ${D.armBase}° 들고 ±${D.armWave}° 번갈아`, '춤 박자와 같이', `${pv(C.pivots.armL)} · ${pv(C.pivots.armR)}`],
+    ['눈웃음 찡긋', 'eyes', `scaleY −${pct(D.squint)}% (양 끝에서)`, '춤 박자와 같이', `y ${C.pivots.eyeY}`],
+    ['깡충 응원', 'lift · arm · brow', `${h(C.hop.cheer)}px 점프 · 날개 ${C.arm.cheer}°까지 · 말풍선 들썩(onCheer)`, `${D.cheerEvery}박자(${D.period * D.cheerEvery}s)마다`, pv(C.pivots.body)],
+    ['볏·육수', 'comb · wattle', '몸 흔들림을 반대로 따라옴', `스프링 k ${C.comb.stiffness}·${C.wattle.stiffness} / c ${C.comb.damping}·${C.wattle.damping}`, `${pv(C.pivots.comb)} · ${pv(C.pivots.wattle)}`],
+    ['탭', 'lift · arm', `점프 ${h(C.hop.velocity)}px · 날개 ${C.arm.up}° + 퍼덕 ±${C.flap.deg}° ${C.flap.hz}Hz`, `퍼덕 ${C.flap.duration * 1000}ms · 말풍선 3.2s`, pv(C.pivots.body)],
+    ['길게 누르기', 'lift (scaleX)', `웅크림 −${pct(C.press.crouch)}% → 점프 ${h(C.hop.big)}px + 공중에서 ${C.spin.turns}바퀴 빙글`, `${C.press.hold * 1000}ms 이상 · 빙글 ${Math.round((2 * C.hop.big / C.hop.gravity + C.hop.anticipation) * 1000)}ms`, `x ${C.pivots.spinX}`],
+    ['어지러움', 'body · arm', `몸 ±${C.dizzy.deg}° ${C.dizzy.hz}Hz · 날개 ±${C.dizzy.flail}°`, `${C.dizzy.window}s 안 ${C.dizzy.taps}번 · ${C.dizzy.duration}s`, pv(C.pivots.body)],
+    ['배경 위 빛', 'glow-top', `이동 ±${B.top.drift.join('/±')}px · 회전 ±${B.top.rotate}° · 크기 ±${pct(B.top.scale)}%`, `${B.top.driftPeriod.join('/')}s · ${B.top.rotatePeriod}s · ${B.top.scalePeriod}s`, '중심'],
+    ['배경 아래 빛', 'glow-bottom', `이동 ±${B.bottom.drift.join('/±')}px · 회전 ±${B.bottom.rotate}° · 크기 ±${pct(B.bottom.scale)}%`, `${B.bottom.driftPeriod.join('/')}s · ${B.bottom.rotatePeriod}s · ${B.bottom.scalePeriod}s`, '중심 (기본 −24°)'],
+  ];
+  document.querySelector('#specTable tbody').innerHTML = rows.map((r) =>
+    `<tr><td>${r[0]}</td><td class="v">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="v">${r[4]}</td></tr>`).join('');
+
+  // 코드 뷰
+  const jsSrc = document.getElementById('mascot-src').textContent.trim();
+  const svgSrc = svgSource.replace(/ id="mascotSvg"| aria-hidden="true"/g, '').replace(/\n\s*<g data-part="pivots"[\s\S]*?<\/g>/, '');
+  const view = document.getElementById('codeView');
+  let cur = 'js';
+  const show = (tab) => { cur = tab; view.textContent = tab === 'js' ? jsSrc : svgSrc; view.scrollTop = 0;
+    document.querySelectorAll('[data-tab]').forEach((b) => b.classList.toggle('on', b.dataset.tab === tab)); };
+  document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => show(b.dataset.tab)));
+  show('js');
+  const copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', () => {
+    const text = cur === 'js' ? jsSrc : svgSrc;
+    const done = (ok) => { copyBtn.textContent = ok ? '복사됨' : '선택됨 · ⌘C'; setTimeout(() => (copyBtn.textContent = '복사'), 1600); };
+    (navigator.clipboard?.writeText(text) ?? Promise.reject()).then(() => done(true), () => {
+      const r = document.createRange(); r.selectNodeContents(view); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); done(false);
+    });
+  });
+
+  const box = document.getElementById('phoneBox'), phone = document.getElementById('phone');
+  function fit() {
+    const narrow = innerWidth <= 860;
+    const availW = Math.min(innerWidth - 32 - 24, 402);
+    const availH = narrow ? 874 : innerHeight - 80;
+    const k = Math.max(0.5, Math.min(1, availW / 402, availH / 874));
+    phone.style.transform = `scale(${k})`;
+    box.style.width = 402 * k + 'px'; box.style.height = 874 * k + 'px';
+  }
+  fit(); addEventListener('resize', fit);
+})();
+</script>
