@@ -13,6 +13,7 @@
 | `prototype/index.html` | 홈 화면 프로토타입, 인터랙션 목록, 모션 값 표, 코드 뷰 (브라우저로 바로 열기) |
 | `src/mascot.js` | 모션 엔진 `createMascot()`와 모든 값을 모은 `MASCOT_CONFIG` (의존성 없음, ES 모듈) |
 | `src/mascot.svg` | 부위별 그룹(`data-part`)으로 나눈 캐릭터 SVG |
+| `rive/` | 같은 캐릭터·인터랙션을 Rive로 옮긴 프로젝트(장면·Luau 엔진·앱용 `.riv`). 자세한 내용은 [rive/README.md](rive/README.md) |
 
 `src/` 파일은 `prototype/index.html` 안의 코드와 SVG를 그대로 뽑아 둔 거예요. 값을 바꿀 때는 둘을 같이 고쳐 주세요.
 
