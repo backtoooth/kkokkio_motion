@@ -1,0 +1,7 @@
+name: kk_kkokki_success_v01
+logs:
+  file: build/rive.log
+  problems: build/problems.log
+push:
+  projectId: 2064652
+  fileId: 2760182
