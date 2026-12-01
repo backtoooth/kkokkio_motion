@@ -1,0 +1,53 @@
+# HOME-05-001 인증 실패 꼬끼 · Rive 버전 · v2
+
+`../prototype`(웹)의 시무룩한 꼬끼(v2 엔진)를 Rive로 옮긴 프로젝트예요. `scene.rml`(장면)과 `mascot.luau`(엔진 스크립트)가 원본이고, `.riv`는 여기서 빌드해요.
+
+> v2 규칙: 길게 누르기(안아 주기 → 기운 차리기)·연타(어지러움)는 없어요. 시선은 캐릭터를 누른 채 끌 때만 따라가요. 말풍선은 모션 토큰 medium1 300ms · overshoot로 튀어나와요.
+
+- Rive 에디터: https://editor.rive.app/file/kk-kkokki-sad-v02/2763757 (backtooth 워크스페이스 · Personal Files)
+- 앱용 파일: `dist/kk_kkokki_sad_v02.riv` — 서명됨. 무료 플랜이라 Rive 시작 화면 워터마크가 들어 있어요. 최종본은 Cadet 이상 플랜에서 다시 `--publish` 하세요.
+
+## 파일
+
+| 경로 | 내용 |
+| --- | --- |
+| `scene.rml` | 아트보드 `SadMascot`(260×170): 말풍선(두 줄 모두 보통 굵기) + 캐릭터 72×110 (Figma Character 1981:7381). Figma SVG를 `rive svg`로 바꾼 도형 |
+| `mascot.luau` | 엔진. 웹 `createSadMascot` / `SAD_MASCOT_CONFIG`(v2)를 한 줄씩 옮겼어요. 숫자는 맨 위 `C` 표에 모여 있어요 |
+| `fonts/` | Pretendard Regular·Bold. **지금 대사와 숫자에 쓰인 글자만** 남긴 서브셋이에요. 다른 문구를 쓰려면 전체 폰트로 바꿔야 해요 |
+| `rive.yaml` | 프로젝트 이름과 계정 파일 연결(`push.fileId`) |
+
+## 동작
+
+| 트리거 | 반응 |
+| --- | --- |
+| 대기 | 시무룩: 고개 3° 기울고 1pt 내려앉음, 날개 −4° 축, 시선 살짝 아래. 5.2초 한숨(들숨 세로 +3.5%·고개 들고 날개 +6° → 날숨 −3%·고개 +2.2°·날개 −4°). 한숨 3번에 1번 다짐(고개 끄덕 5° + 날개 불끈 26°). 눈물이 맺혀 14pt 떨어지며 사라지길 3.4초마다 반복. 느린 깜빡임 2.6~5.5초 |
+| 탭 (토닥) | 살짝 폴짝(초속 170pt), 볼 빨개짐, 눈물 쏙(2.2초 뒤 다시 맺힘), 고개 살짝 들림. 대사 3개를 돌아가며 바꾸고 3.2초 뒤 기본 대사 |
+| 누른 채 끌기 | 눈동자 최대 1.2pt, 몸 최대 2° 기울기 (누르지 않고 움직이기만 하면 반응 없음. 8pt 넘게 끌고 떼면 탭이 아니에요) |
+
+## 앱과 주고받는 값 (ViewModel `SadMascot`)
+
+| 이름 | 타입 | 쓰임 |
+| --- | --- | --- |
+| `line1`, `line2` | string | 말풍선 첫 줄 / 둘째 줄 |
+| `blush` | number | 볼 진하기 0.5~1 (스크립트가 씀) |
+| `lookX`, `lookY`, `lookActive` | number, number, boolean | 사용자가 캐릭터를 누른 채 끌어 Rive 영역 밖까지 나갔을 때, 앱이 그 손가락 좌표(아트보드 좌표)를 넘겨줘요. 누르고 있는 동안에만 `lookActive`를 켜요 |
+| `idle` | number | 대기 모션 세기 0~1 (동작 줄이기 설정이면 0 → 한숨·흔들림 멈춤) |
+| `speed` | number | 재생 속도 |
+| `tear` | number | 눈물 투명도. 스크립트가 쓰는 값이라 앱은 건드리지 않아요 |
+
+## 작업 방법
+
+```bash
+rive .                       # 미리보기 창
+rive . --verify
+rive . --screenshot=build/tap.png --advance=30 --pointer=down@214,115 --advance=1 --pointer=up@214,115 --advance=10
+rive push . --yes --name="변경 내용"
+rive . --publish --output-dir=dist
+```
+
+## 주의할 점
+
+- **이름 내보내기**: 스크립트가 찾는 `lift`, `body`, `head`, `comb`, `wattle`, `beak`, `arm-l`, `arm-r`, `feet`, `eyes`, `tear`, `bubble`, `mascotSlot`은 `exportName="true"`가 켜져 있어야 해요.
+- **눈물 투명도**: Rive 스크립트는 노드 투명도를 직접 바꿀 수 없어서, 눈물은 ViewModel `tear`에 투명도를 묶어 두고 스크립트가 그 값을 써요.
+- v1 웹 프로토타입의 감은 눈(^ ^)은 안아 주기 전용이라 v2 Rive에는 넣지 않았어요.
+- 에디터에서는 **Animate** 모드 → **State Machine 1** → 재생에서 확인하세요.
