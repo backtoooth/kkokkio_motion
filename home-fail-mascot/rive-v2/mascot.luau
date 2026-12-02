@@ -3,6 +3,10 @@
 --       눈물 맺혔다 떨어짐(3.4초), 느린 깜빡임, 시선은 살짝 아래
 -- 터치(v2): 탭 → 토닥: 살짝 폴짝, 볼 빨개짐, 눈물 쏙(2.2초 뒤 다시), 대사 바뀜
 --          길게 누르기(안아 주기)·연타는 없어요. 시선은 캐릭터를 누른 채 끌 때만 따라가요
+-- 앱 연결(v2.1): tapped 트리거 → 앱 (사용자 탭으로 폴짝이 시작될 때 한 번, 끌기는 제외)
+--               tap 트리거 ← 앱 (탭과 같은 반응을 한 번, tapped는 보내지 않음)
+--               hopScale ← 앱 (폴짝 높이 배율, 기본 1, 동작 줄이기면 0.35)
+--               대사는 앱이 line1·line2로 정해요. 바뀌면 말풍선이 0.86 → 1.06 → 1, 투명도 0.6 → 1 (bubbleOpacity)
 
 local TAU = math.pi * 2
 
@@ -35,19 +39,14 @@ local C = {
     gazeMax = 1.2, gazeRange = 140, gazeSmooth = 10, gazeDown = 0.6,
     dragThreshold = 8,   -- 누른 채 이만큼 움직이면 탭이 아니라 끌기
     popDur = 0.30,       -- 말풍선 튀어나옴: 토큰 medium1
-    blushDecay = 1, talkDur = 0.6, revertAfter = 3.2,
+    blushDecay = 1, talkDur = 0.6,
 }
 
-type Line = { a: string, b: string }
 -- 두 줄 모두 보통 굵기
-local LINE_IDLE: Line = { a = '오늘은 아쉬웠어', b = '내일 다시 해보자꼬!' }
-local LINES_TAP: { Line } = {
-    { a = '토닥토닥…', b = '고맙다꼬' },
-    { a = '괜찮다꼬…', b = '내일은 꼭 일어나자꼬!' },
-    { a = '훌쩍…', b = '다음엔 같이 성공하자꼬' },
-}
 
 type Brain = {
+    tappedP: PropertyTrigger?, hopScaleP: Property<number>?, bubbleOpP: Property<number>?,
+    seen1: string, seen2: string, primed: boolean, hopK: number,
     nodes: { [string]: NodeData },
     line1: Property<string>?,
     line2: Property<string>?,
@@ -70,8 +69,7 @@ type Brain = {
     tearT: number, blush: number, talk: number,
     hasPointer: boolean, px: number, py: number,
     pressing: boolean, pressX: number, pressY: number, dragged: boolean,
-    lineIdx: number,
-    revertIn: number, popT: number,
+    popT: number,
 }
 
 local function rand(a: number, b: number): number
@@ -82,6 +80,13 @@ local function clamp(v: number, a: number, b: number): number
     if v < a then return a end
     if v > b then return b end
     return v
+end
+
+-- 폴짝 높이 배율 (앱이 hopScale로 넘겨줘요). 높이는 속도의 제곱에 비례해서 속도에는 √배율을 곱해요
+local function hopScale(self: Brain): number
+    local p = self.hopScaleP
+    if p == nil then return 1 end
+    return clamp(p.value, 0, 2)
 end
 
 -- 구간 [a, b] 안에서 0 → 1 → 0
@@ -129,34 +134,39 @@ local function place(n: NodeData?, px: number, py: number, rot: number, sx: numb
     n.scaleY = sy
 end
 
-local function say(self: Brain, line: Line, sticky: boolean)
-    local l1, l2 = self.line1, self.line2
-    if l1 then l1.value = line.a end
-    if l2 then l2.value = line.b end
-    self.popT = 0
-    self.talk = C.talkDur
-    self.revertIn = if sticky then -1 else C.revertAfter
-end
-
 local function hop(self: Brain, v: number)
     if self.air or self.jumpIn >= 0 then
         self.vComb += 60
         self.vWat += 80
         return
     end
-    self.vsq += C.antKick
+    local k = hopScale(self)
+    self.hopK = k
+    self.vsq += C.antKick * k
     self.jumpIn = C.anticipation
-    self.jumpV = v
+    self.jumpV = v * math.sqrt(k)
 end
 
 -- 토닥: 살짝 폴짝, 눈물 쏙, 볼 빨개짐
-local function tap(self: Brain)
+-- 탭 반응: 폴짝 + 볼 빨개짐 + 눈물 닦기 + 고개 들기. 이미 뛰는 중이면 볏·육수만 출렁이고 false
+local function react(self: Brain): boolean
+    if self.air or self.jumpIn >= 0 then
+        hop(self, C.hopV)
+        return false
+    end
     hop(self, C.hopV)
     self.blush = 1
     self.tearT = -C.tearWipe
     self.vHead -= 40
-    self.lineIdx = (self.lineIdx % #LINES_TAP) + 1
-    say(self, LINES_TAP[self.lineIdx], false)
+    return true
+end
+
+-- 사용자가 탭했을 때: 폴짝이 시작되면 앱에 tapped를 한 번 보내요 (앱이 다음 대사로 바꿔요)
+local function userTap(self: Brain)
+    if react(self) then
+        local tr = self.tappedP
+        if tr then tr:fire() end
+    end
 end
 
 local function insideMascot(self: Brain, x: number, y: number): boolean
@@ -193,6 +203,15 @@ function init(self: Brain, context: Context): boolean
     self.lookOnP = vm:getBoolean('lookActive')
     self.idleP = vm:getNumber('idle')
     self.speedP = vm:getNumber('speed')
+    self.tappedP = vm:getTrigger('tapped')
+    self.hopScaleP = vm:getNumber('hopScale')
+    self.bubbleOpP = vm:getNumber('bubbleOpacity')
+    local tp = vm:getTrigger('tap')
+    if tp then
+        tp:addListener(function()
+            react(self)
+        end)
+    end
     self.tearP = vm:getNumber('tear')
     return true
 end
@@ -265,7 +284,7 @@ function advance(self: Brain, seconds: number): boolean
             self.y = 0
             self.vy = 0
             self.air = false
-            self.vsq += C.sqLand
+            self.vsq += C.sqLand * self.hopK
             self.vComb += C.combLand
             self.vWat += C.watLand
             self.vArm += C.armLand
@@ -336,8 +355,22 @@ function advance(self: Brain, seconds: number): boolean
     self.talk = math.max(0, self.talk - dt)
     local beakS = 1 + (if self.talk > 0 then 0.08 * math.abs(math.sin(self.talk * 22)) else 0)
 
-    -- 말풍선: 대사가 바뀌면 0.86 → 1.06 @60% → 1 (medium1 300ms · overshoot), 3.2초 뒤 원래 대사
+    -- 대사가 바뀌면(앱이 line1·line2를 바꾸면) 말풍선이 처음부터 다시 톡 튀어요. 첫 프레임 값은 기준으로만 잡아요
+    local l1p, l2p = self.line1, self.line2
+    local s1 = if l1p then l1p.value else ''
+    local s2 = if l2p then l2p.value else ''
+    if s1 ~= self.seen1 or s2 ~= self.seen2 then
+        self.seen1, self.seen2 = s1, s2
+        if self.primed then
+            self.popT = 0
+            self.talk = C.talkDur
+        end
+    end
+    self.primed = true
+
+    -- 말풍선: 대사가 바뀌면 0.86 → 1.06 @60% → 1 (medium1 300ms · overshoot)
     local bubbleS = 1
+    local bubbleA = 1
     if self.popT >= 0 then
         self.popT += dt
         local p = self.popT / C.popDur
@@ -345,16 +378,13 @@ function advance(self: Brain, seconds: number): boolean
             self.popT = -1
         else
             local e = bezier(0.3, 1.45, 0.5, 1, p)
+            bubbleA = 0.6 + 0.4 * clamp(e, 0, 1)
             if e < 0.6 then
                 bubbleS = 0.86 + (1.06 - 0.86) * (e / 0.6)
             else
                 bubbleS = 1.06 + (1 - 1.06) * ((e - 0.6) / 0.4)
             end
         end
-    end
-    if self.revertIn > 0 then
-        self.revertIn -= dt
-        if self.revertIn <= 0 then say(self, LINE_IDLE, true) end
     end
 
     -- 적용
@@ -379,6 +409,8 @@ function advance(self: Brain, seconds: number): boolean
         bubble.scaleX = bubbleS
         bubble.scaleY = bubbleS
     end
+    local bo = self.bubbleOpP
+    if bo then bo.value = bubbleA end
     local bp = self.blushP
     if bp then bp.value = 0.5 + 0.5 * self.blush end
     return true
@@ -401,7 +433,7 @@ function pointerUp(self: Brain, event: PointerEvent)
     if self.pressing then
         self.pressing = false
         self.hasPointer = false
-        if not self.dragged then tap(self) end
+        if not self.dragged then userTap(self) end
         event:hit()
     end
 end
@@ -423,6 +455,8 @@ end
 return function(): Node<Brain>
     return {
         nodes = {},
+        tappedP = nil, hopScaleP = nil, bubbleOpP = nil,
+        seen1 = '', seen2 = '', primed = false, hopK = 1,
         line1 = nil, line2 = nil, blushP = nil,
         lookXP = nil, lookYP = nil, lookOnP = nil, idleP = nil, speedP = nil, tearP = nil,
         t = 0, cycleT = 0, cycle = -1,
@@ -437,8 +471,7 @@ return function(): Node<Brain>
         tearT = 0, blush = 0, talk = 0,
         hasPointer = false, px = 0, py = 0,
         pressing = false, pressX = 0, pressY = 0, dragged = false,
-        lineIdx = 0,
-        revertIn = -1, popT = -1,
+        popT = -1,
         init = init,
         advance = advance,
         pointerDown = pointerDown,

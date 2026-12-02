@@ -1,7 +1,7 @@
 <Rive version="1" kind="fragment">
     <!-- HOME-01-001 기상 대기 홈(알람 꺼짐) · 조는 꼬끼 (Figma Character 1980:7381) -->
-    <FontAsset file="fonts/Pretendard-Regular-sub.otf" name="Pretendard Regular" id="0:30"/>
-    <FontAsset file="fonts/Pretendard-Bold-sub.otf" name="Pretendard Bold" id="0:31"/>
+    <FontAsset file="fonts/Pretendard-Regular.otf" name="Pretendard Regular" id="0:30"/>
+    <FontAsset file="fonts/Pretendard-Bold.otf" name="Pretendard Bold" id="0:31"/>
     <ScriptAsset file="mascot.luau" name="mascot" id="0:80" codeFileId="0:1587"/>
 
     <!-- 앱과 주고받는 값: 말풍선 문구, 말풍선 보이기(알림 권한 꺼짐 화면에선 끔), 볼 진하기,
@@ -19,6 +19,11 @@
         <ViewModelPropertyNumber name="z1" id="0:57"/>
         <ViewModelPropertyNumber name="z2" id="0:58"/>
         <ViewModelPropertyNumber name="z3" id="0:59"/>
+        <!-- v2.1 앱 연결: tapped(스크립트가 쏨 → 앱), tap(앱이 쏨), hopScale(폴짝 높이 배율), bubbleOpacity(말풍선 투명도, 스크립트가 씀) -->
+        <ViewModelPropertyTrigger name="tapped" id="0:9001"/>
+        <ViewModelPropertyTrigger name="tap" id="0:9002"/>
+        <ViewModelPropertyNumber name="hopScale" id="0:9003"/>
+        <ViewModelPropertyNumber name="bubbleOpacity" id="0:9004"/>
         <ViewModelInstance exports="true" name="Default" id="0:41">
             <ViewModelInstanceString propertyValue="오늘은 알람 쉬는 날!" viewModelPropertyId="0:42" id="0:905"/>
             <ViewModelInstanceString propertyValue="푹 자자꼬, 쿨쿨" viewModelPropertyId="0:43" id="0:906"/>
@@ -32,6 +37,10 @@
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:57" id="0:61"/>
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:58" id="0:62"/>
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:59" id="0:63"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:9001" id="0:9005"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:9002" id="0:9006"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="0:9003" id="0:9007"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="0:9004" id="0:9008"/>
         </ViewModelInstance>
     </ViewModel>
 
@@ -54,6 +63,7 @@
 
             <!-- MascotBubble: 글자 길이에 맞춰 늘어나고, 꼬리는 오른쪽 아래 -->
             <LayoutComponent clip="false" styleId="0:13" exportName="true" name="bubble" id="0:12">
+                <DataBindContext sourcePathIds="0:40-0:9004" propertyKey="18" id="0:9009"/>
                 <LayoutComponentStyle layoutWidthScaleType="hug" layoutHeightScaleType="hug"
                     flexDirectionValue="column" layoutAlignmentType="topRight"
                     name="Bubble Style" id="0:13"/>
