@@ -3,7 +3,7 @@
 Lottie 두 개(`kkokki_background`, `kkokki_character`)와 SwiftUI 제목·말풍선으로 나뉘어 있던 온보딩을 **Rive 파일 하나**로 합친 프로젝트예요. 원본은 `../lottie-v01`에 그대로 있어요.
 
 - Rive 에디터: https://editor.rive.app/file/kk-kkokki-onboarding-v02/2764923 (backtooth 워크스페이스 · Personal Files)
-- 앱용 파일: `dist/kk_kkokki_onboarding_v02.riv` — 서명됨. 무료 플랜이라 Rive 시작 화면 워터마크가 들어 있어요. 최종본은 Cadet 이상 플랜에서 다시 `--publish` 하세요.
+- 앱용 파일: `dist/kk_kkokki_onboarding_v02.riv` — 서명됨. 유료 플랜으로 다시 `--publish`해서 Rive 워터마크가 없어요(2026-12-02).
 - 앱에서는 `lottie-ios`가 필요 없어져요. 꼬끼 홈 캐릭터들과 같은 Rive 런타임 하나로 돌아가요.
 
 ## 무엇이 어디로 갔나

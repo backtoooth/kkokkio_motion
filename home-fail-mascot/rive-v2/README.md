@@ -5,7 +5,7 @@
 > v2 규칙: 길게 누르기(안아 주기 → 기운 차리기)·연타(어지러움)는 없어요. 시선은 캐릭터를 누른 채 끌 때만 따라가요. 말풍선은 모션 토큰 medium1 300ms · overshoot로 튀어나와요.
 
 - Rive 에디터: https://editor.rive.app/file/kk-kkokki-sad-v02/2763757 (backtooth 워크스페이스 · Personal Files)
-- 앱용 파일: `dist/kk_kkokki_sad_v02.riv` — 서명됨. 무료 플랜이라 Rive 시작 화면 워터마크가 들어 있어요. 최종본은 Cadet 이상 플랜에서 다시 `--publish` 하세요.
+- 앱용 파일: `dist/kk_kkokki_sad_v02.riv` — 서명됨. 유료 플랜으로 다시 `--publish`해서 Rive 워터마크가 없어요(2026-12-02).
 
 ## 파일
 

@@ -5,7 +5,7 @@
 > v2: 길게 누르기·연타를 빼고, 시선은 캐릭터를 누른 채 끌 때만 따라가요. 말풍선은 모션 토큰(대사 바뀜 medium1 300ms, 들썩 medium2 420ms, 모두 overshoot)을 써요. 이전 버전은 `../rive`(v01)에 그대로 있어요.
 
 - Rive 에디터: https://editor.rive.app/file/kk-kkokki-home-v02/2763736 (backtooth 워크스페이스 · Personal Files)
-- 앱용 파일: `dist/kk_kkokki_home_v02.riv` — 서명됨. 지금 워크스페이스가 무료 플랜이라 Rive 시작 화면 워터마크가 들어 있어요. 앱에 넣을 최종본은 Cadet 이상 플랜에서 다시 `--publish` 하세요.
+- 앱용 파일: `dist/kk_kkokki_home_v02.riv` — 서명됨. 유료 플랜으로 다시 `--publish`해서 Rive 워터마크가 없어요(2026-12-02).
 
 ## 파일
 
