@@ -5,6 +5,16 @@
 - 프로토타입(아티팩트): https://claude.ai/artifact/HG1uWFnd56k7q2G4ssoKBu
 - Figma: [대기 홈 1406:18474](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio_01_Exploration?node-id=1406-18474) · [인증시간 1428:4030](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio_01_Exploration?node-id=1428-4030) · [미션 안내 1892:10246](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio_01_Exploration?node-id=1892-10246) · [카메라 1451:15583](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio_01_Exploration?node-id=1451-15583) · [성공 팝업 1410:19779](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio_01_Exploration?node-id=1410-19779) · [성공 홈 1422:23605](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio_01_Exploration?node-id=1422-23605)
 
+## v5 (빛줄기 값 확정 · 알람 소리끄기 정리)
+
+`prototype-v5/index.html` · 아티팩트 https://claude.ai/artifact/CaSB3ESaQzLmrXU33sMGye — v4(슬라이더 있음)는 그대로 두고 따로 둔 최신 버전이에요.
+
+| 바뀐 곳 | 내용 |
+| --- | --- |
+| E21 v2 미션 버튼 빛줄기 | v4 슬라이더로 정한 값: 커지는 크기 1.025배, 한 바퀴 1.2초(빛줄기 1.6초), 커지기 · 돌아오기 모두 0.08초. 한 주기 4.04초. `../cta-border-sweep`(웹 · iOS)도 같은 값으로 바꿨어요 |
+| HOME-03-001 ‘알람 소리끄기’ | 홈 헤더 알람 끄기와 완전히 같은 인터랙션: 같은 눌림(작아짐 · 회색 바탕), 떼면 같은 종 흔들림 → 꺼진 종으로 톡. 글자는 바뀌지 않아요(상태는 종 아이콘 · VoiceOver 이름으로) |
+| 패널 | 빛줄기 조절 슬라이더 없음 |
+
 ## v4 (새 알람 미션 안내 + 미션 버튼 빛줄기)
 
 `prototype-v4/index.html` · 아티팩트 https://claude.ai/artifact/TWzye4Bjc1HCvxrqUCE2FE — 위 프로토타입(`prototype/`)은 그대로 두고 따로 둔 최신 버전이에요.

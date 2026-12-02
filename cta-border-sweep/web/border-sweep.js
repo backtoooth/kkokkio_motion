@@ -1,20 +1,20 @@
 /* E21 v2 · borderSweep — 미션 CTA 버튼 테두리 빛줄기 (웹 프로토타입용)
  * iOS의 BorderSweep.swift와 같은 값 · 같은 계산이에요. 값을 바꾸면 두 파일을 같이 바꿔 주세요.
  *
- * 한 주기 4800ms:
+ * 한 주기 4040ms:
  *   0–630      정지
- *   630–850    scale 1 → 1.04 (short2 220ms, decelerate)
- *   1070–3070  빛줄기: 오른쪽 가운데에서 시계 방향 1.33바퀴, 길이 둘레의 28%, 두께 2pt, linear
+ *   630–710    scale 1 → 1.025 (80ms, decelerate)
+ *   930–2530   빛줄기: 오른쪽 가운데에서 시계 방향 1.33바퀴(한 바퀴 1.2초), 길이 둘레의 28%, 두께 2pt, linear
  *              나타남 150ms(short1) · 사라짐 마지막 300ms(medium1)
- *   3430–3730  scale 1.04 → 1 (medium1 300ms, standard)
- *   3730–4800  정지
+ *   2890–2970  scale 1.025 → 1 (80ms, standard · 커지기와 같은 속도)
+ *   2970–4040  정지
  * 버튼 위에 얹는 장식 층이라 버튼의 크기 · 색 · 글자 · 누르는 영역은 바뀌지 않아요.
  */
 const BorderSweep = (() => {
   const SPEC = {
-    cycle: 4800, growStart: 630, growDur: 220, peakScale: 1.04,
-    sweepStart: 1070, sweepDur: 2000, laps: 1.33, length: 0.28, fadeIn: 150, fadeOut: 300,
-    backStart: 3430, backDur: 300, lineWidth: 2, glowWidth: 6, glowBlur: 3, segments: 12, pad: 12,
+    cycle: 4040, growStart: 630, growDur: 80, peakScale: 1.025,
+    sweepStart: 930, sweepDur: 1600, laps: 1.33, length: 0.28, fadeIn: 150, fadeOut: 300,
+    backStart: 2890, backDur: 80, lineWidth: 2, glowWidth: 6, glowBlur: 3, segments: 12, pad: 12,
   };
   const bez = (x1, y1, x2, y2) => (x) => {
     if (x <= 0) return 0; if (x >= 1) return 1;

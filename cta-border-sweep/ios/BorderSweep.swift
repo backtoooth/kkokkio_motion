@@ -2,8 +2,8 @@
 //  BorderSweep.swift
 //  꼬끼오 · E21 v2 borderSweep — 미션 CTA 버튼 테두리 빛줄기
 //
-//  버튼이 살짝 커진 뒤(1.04) 흰 빛줄기가 오른쪽 가운데에서 시계 방향으로 1.33바퀴 돌고 사라지고,
-//  버튼이 원래 크기로 돌아와요. 4.8초마다 누를 때까지 반복해요.
+//  버튼이 살짝 커진 뒤(1.025) 흰 빛줄기가 오른쪽 가운데에서 시계 방향으로 1.33바퀴 돌고 사라지고,
+//  버튼이 원래 크기로 돌아와요. 4.04초마다 누를 때까지 반복해요.
 //  버튼 위에 얹는 장식 층이라 버튼의 크기 · 색 · 글자 · 누르는 영역은 바뀌지 않아요.
 //
 //  웹 프로토타입의 border-sweep.js와 같은 값 · 같은 계산이에요. 값을 바꾸면 두 파일을 같이 바꿔 주세요.
@@ -16,23 +16,23 @@ import SwiftUI
 
 public enum BorderSweepSpec {
     /// 한 주기 (초)
-    public static let cycle: Double = 4.8
-    /// 커지기: 0.63초부터 short2(0.22초), decelerate
+    public static let cycle: Double = 4.04
+    /// 커지기: 0.63초부터 0.08초, decelerate
     public static let growStart: Double = 0.63
-    public static let growDuration: Double = 0.22
-    public static let peakScale: CGFloat = 1.04
-    /// 빛줄기: 1.07초부터 2초 동안 1.33바퀴, linear
-    public static let sweepStart: Double = 1.07
-    public static let sweepDuration: Double = 2.0
+    public static let growDuration: Double = 0.08
+    public static let peakScale: CGFloat = 1.025
+    /// 빛줄기: 0.93초부터 1.6초 동안 1.33바퀴(한 바퀴 1.2초), linear
+    public static let sweepStart: Double = 0.93
+    public static let sweepDuration: Double = 1.6
     public static let laps: Double = 1.33
     /// 빛줄기 길이 (둘레 비율)
     public static let length: Double = 0.28
     /// 나타남 short1(0.15초) · 사라짐 medium1(0.3초)
     public static let fadeIn: Double = 0.15
     public static let fadeOut: Double = 0.30
-    /// 원래대로: 3.43초부터 medium1(0.3초), standard
-    public static let backStart: Double = 3.43
-    public static let backDuration: Double = 0.30
+    /// 원래대로: 2.89초부터 0.08초(커지기와 같은 속도), standard
+    public static let backStart: Double = 2.89
+    public static let backDuration: Double = 0.08
     /// 누름: 0.96, short1(0.15초) decelerate
     public static let pressedScale: CGFloat = 0.96
     public static let pressDuration: Double = 0.15
