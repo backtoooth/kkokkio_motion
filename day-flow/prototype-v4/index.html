@@ -901,12 +901,17 @@ pre.code{margin:0;background:var(--code-bg);color:var(--code-fg);border-radius:1
           <input type="range" id="tnLap" min="0.6" max="3" step="0.05" value="1.5">
           <div class="ends"><span>빠르게 0.6초</span><span>느리게 3.0초</span></div>
         </div>
+        <div>
+          <label for="tnGrow">버튼이 커지는 속도 <output id="tnGrowV" for="tnGrow">0.22초</output></label>
+          <input type="range" id="tnGrow" min="0.06" max="0.8" step="0.01" value="0.22">
+          <div class="ends"><span>빠르게 0.06초</span><span>느리게 0.80초</span></div>
+        </div>
       </div>
       <div class="tune-foot">
-        <button class="btn" id="tnReset" type="button">기본값으로 (1.04배 · 1.5초)</button>
+        <button class="btn" id="tnReset" type="button">기본값으로 (1.04배 · 1.5초 · 0.22초)</button>
         <span class="note" id="tnInfo" style="margin:0"></span>
       </div>
-      <p class="note">미션 시작 화면 ‘미션인증’, 미루기 타이머 ‘미션하기’, 인증시간 홈 배너 ‘사진 찍기’에 바로 반영돼요. 빛줄기는 늘 1.33바퀴를 돌고, 앞뒤 쉬는 시간(1.07초 · 0.36초)과 커지기 · 돌아오기 시간은 그대로예요. ‘알람 시각으로’ → 알람 ‘끄기’를 누르면 미션 시작 화면에서 볼 수 있어요.</p>
+      <p class="note">미션 시작 화면 ‘미션인증’, 미루기 타이머 ‘미션하기’, 인증시간 홈 배너 ‘사진 찍기’에 바로 반영돼요. 빛줄기는 늘 1.33바퀴를 돌고, 커지는 속도를 바꾸면 빛줄기는 다 커진 뒤 0.22초 쉬고 시작해요. 처음 쉬는 시간(0.63초), 빛줄기 뒤 쉬는 시간(0.36초), 돌아오기(0.3초)는 그대로예요. ‘알람 시각으로’ → 알람 ‘끄기’를 누르면 미션 시작 화면에서 볼 수 있어요.</p>
     </section>
 
     <section aria-labelledby="h-steps">
@@ -3128,19 +3133,22 @@ const SWEEP = [['msGo', () => state === 'splash'], ['snzGo', () => state === 'sn
 
 // ── 빛줄기 직접 조절: 커지는 크기(peakScale) · 한 바퀴 시간(→ 빛줄기 길이 · 주기) ──
 (function () {
-  const S = BorderSweep.SPEC, D = { scale: 1.04, lap: 1.5 }, sc = $('tnScale'), lp = $('tnLap');
+  const S = BorderSweep.SPEC, D = { scale: 1.04, lap: 1.5, grow: 0.22 }, sc = $('tnScale'), lp = $('tnLap'), gr = $('tnGrow');
   function apply() {
-    const k = +sc.value, lap = +lp.value;
+    const k = +sc.value, lap = +lp.value, g = +gr.value;
     S.peakScale = k;
+    S.growDur = Math.round(g * 1000);
+    S.sweepStart = S.growStart + S.growDur + 220;   // 기본 630 + 220 + 220 = 1070
     S.sweepDur = Math.round(2000 * lap / 1.5);   // 기본 1.5초 = 2000ms(1.33바퀴)
     S.backStart = S.sweepStart + S.sweepDur + 360;
     S.cycle = S.backStart + S.backDur + 1070;
     $('tnScaleV').textContent = k.toFixed(3).replace(/0$/, '') + '배';
     $('tnLapV').textContent = lap.toFixed(2) + '초';
+    $('tnGrowV').textContent = g.toFixed(2) + '초';
     $('tnInfo').textContent = `빛줄기 ${(S.sweepDur / 1000).toFixed(2)}초 · 한 주기 ${(S.cycle / 1000).toFixed(2)}초`;
   }
-  sc.addEventListener('input', apply); lp.addEventListener('input', apply);
-  $('tnReset').addEventListener('click', () => { sc.value = D.scale; lp.value = D.lap; apply(); });
+  [sc, lp, gr].forEach((el) => el.addEventListener('input', apply));
+  $('tnReset').addEventListener('click', () => { sc.value = D.scale; lp.value = D.lap; gr.value = D.grow; apply(); });
   apply();
 })();
 
