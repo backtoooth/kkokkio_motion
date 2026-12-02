@@ -326,6 +326,7 @@ pre.code{margin:0;background:var(--code-bg);color:var(--code-fg);border-radius:1
 .cam-close .x{position:relative;width:18.5px;height:18.5px}
 .cam-head .group-title{align-self:center;color:#111}
 .cam-head .group-title p{position:relative}
+.cam-head .group-title.muted p{color:#949494}   /* fg/neutral/default/disabled */
 .fly{position:absolute;z-index:55;pointer-events:none;overflow:hidden}
 /* ---------- 미션 성공 팝업 (Figma 1410:19779) ---------- */
 .wash{position:absolute;inset:0;background:rgba(245,245,245,.72);opacity:0;pointer-events:none;z-index:44}
@@ -828,7 +829,7 @@ pre.code{margin:0;background:var(--code-bg);color:var(--code-fg);border-radius:1
           <div class="fx guide-hint" id="gHint"><span class="ic"><img src="touch-hint.svg" width="17.5" height="21.5" alt=""></span>화면을 터치하면 넘어가요</div>
           <div class="fx guide-pill" id="gPill"><span class="lb">시작까지</span><span><span class="num" id="gNum">3</span><span class="u">초</span></span></div>
           <button class="fx guide-close" id="gClose" type="button" aria-label="닫기"><img class="bg" src="close-bg.svg" alt=""><img class="x" src="close-x.svg" alt=""></button>
-          <div class="fx cam-head" id="camHead"><button class="cam-close" id="camClose" type="button" aria-label="닫고 홈으로"><img class="bg" src="close-bg.svg" alt=""><img class="x" src="close-x.svg" alt=""></button><button class="group-title" id="soundBtn" type="button" aria-pressed="false" aria-label="알람 소리끄기"><span class="ic"><img id="sndOn" src="bell.svg" width="15" height="15.75" alt=""><img id="sndOff" src="bell-mute.svg" width="16.5" height="16.5" alt="" style="opacity:0"></span><p id="sndTxt">알람 소리끄기</p></button></div>
+          <div class="fx cam-head" id="camHead"><button class="cam-close" id="camClose" type="button" aria-label="닫고 홈으로"><img class="bg" src="close-bg.svg" alt=""><img class="x" src="close-x.svg" alt=""></button><button class="group-title" id="soundBtn" type="button" aria-pressed="false" aria-label="알람 소리끄기"><span class="ic"><img id="sndOn" src="bell.svg" width="15" height="15.75" alt=""><img id="sndOff" src="bell-mute-disabled.svg" width="16.5" height="16.5" alt="" style="opacity:0"></span><p id="sndTxt">알람 소리끄기</p></button></div>
           <div class="fx cam-bar" id="camBar"><div class="badge" id="camBadge"><span id="camTime">10:00</span></div><div class="track"><div class="fill" id="camFill" style="height:100%"></div></div></div>
           <div class="fx cam-controls" id="camCtl">
             <div class="cam-ic"><img src="cam-switch.svg" width="20" height="20" alt="카메라 전환"></div>
@@ -890,7 +891,7 @@ pre.code{margin:0;background:var(--code-bg);color:var(--code-fg);border-radius:1
         <li data-st="sysalarm"><span class="dot">3</span><div><div class="nm">시스템 알람<small>OS · 프로토타입 표현</small></div><div class="tg">계기: 07:00 (인증시간 홈이 된 직후) · 미루기 타이머가 끝났을 때</div><div class="ch">OS 알람이 울려요. ‘끄기’를 누르면 앱이 열리며 미션 시작 화면으로 가요(알람 소리는 미션을 마칠 때까지 계속 울려요).</div></div></li>
         <li data-st="splash"><span class="dot">4</span><div><div class="nm">기상 미션 시작<small>HOME-02-001</small></div><div class="tg">계기: 시스템 알람 ‘끄기’</div><div class="ch">하늘색이 ‘끄기’ 자리에서 퍼지고, 구석의 꼬끼가 가운데로 날아와 외쳐요 → 버튼 두 개가 아래에서 올라와요. 버튼을 누를 때까지 터짐 무늬가 숨 쉬고, 꼬끼가 네 번 흔들고 쉬기를 반복하고, 말풍선이 둥실거려요. ‘미션인증’은 4.04초마다 살짝 커진 뒤 흰 빛줄기가 테두리를 1.33바퀴 돌아요(CTA 강조 E21 v2).</div></div></li>
         <li data-st="guide"><span class="dot">5</span><div><div class="nm">미션 안내<small>HOME-02-003</small></div><div class="tg">계기: ‘미션인증’ 또는 미루기 타이머의 ‘미션하기’</div><div class="ch">버튼이 내려가고, 큰 꼬끼가 작아지며 양치 일러스트가 돼요. 안내 문구 · 3초 카운트다운 · ‘화면을 터치하면 넘어가요’가 올라와요. X는 없어졌고, 화면 아무 데나 누르면 3초를 기다리지 않고 바로 카메라로 가요.</div></div></li>
-        <li data-st="camera"><span class="dot">6</span><div><div class="nm">촬영<small>HOME-03-001</small></div><div class="tg">계기: 카운트다운 0 · 화면 터치 · 홈 배너의 ‘사진 찍기’</div><div class="ch">일러스트 카드가 커져 카메라 화면이 되고(홈 배너에서 오면 버튼이 그대로 커져요), 위에 X와 ‘알람 소리끄기’가 내려와요. ‘알람 소리끄기’는 홈 헤더의 알람 끄기와 똑같이 움직여요: 누르면 작아지며 회색 바탕(pressed), 떼면 종이 흔들리다 꺼진 종으로 톡 바뀌어요. 글자는 그대로예요. 알람을 끄는 게 아니라 미션 동안 소리만 잠깐 멈춰요.</div></div></li>
+        <li data-st="camera"><span class="dot">6</span><div><div class="nm">촬영<small>HOME-03-001</small></div><div class="tg">계기: 카운트다운 0 · 화면 터치 · 홈 배너의 ‘사진 찍기’</div><div class="ch">일러스트 카드가 커져 카메라 화면이 되고(홈 배너에서 오면 버튼이 그대로 커져요), 위에 X와 ‘알람 소리끄기’가 내려와요. ‘알람 소리끄기’는 홈 헤더의 알람 끄기와 똑같이 움직여요: 누르면 작아지며 회색 바탕(pressed), 떼면 종이 흔들리다 꺼진 종으로 톡 바뀌고, 그 순간 글자가 ‘알람 소리켜기’로 바뀌며 아이콘 · 글자 모두 비활성 회색(#949494)이 돼요(Figma 2013:47609). 알람을 끄는 게 아니라 미션 동안 소리만 잠깐 멈춰요.</div></div></li>
         <li data-st="upload"><span class="dot">7</span><div><div class="nm">사진 확인<small>HOME-04-001</small></div><div class="tg">계기: 셔터 탭</div><div class="ch">찰칵 뒤 화면이 그대로 줄어 사진 카드가 되고, 남은 시간은 위쪽 가로 막대로 옮겨 가요.</div></div></li>
         <li data-st="popup"><span class="dot">8</span><div><div class="nm">미션 성공 팝업<small>HOME-05-001 · 1410:19779</small></div><div class="tg">계기: ‘인증하기’ 탭</div><div class="ch">사진 카드가 홈으로 날아가 내 카드(왼쪽 위)에 꽂혀요 → 홈이 옅어지고 꼬끼가 ‘오늘 미션 성공!’ 팝업으로 튀어나와요(0.3 → 1.08 → 1, 0.5초) → 같은 순간 노랑·하늘·빨강 색종이가 캐릭터 뒤에서 한 번 터져 1.5초 안에 사라져요 → 0.6초 뒤 확인 버튼.</div></div></li>
         <li data-st="success"><span class="dot">9</span><div><div class="nm">인증 완료 홈 (성공)<small>HOME-05-001</small></div><div class="tg">계기: 팝업의 ‘확인’</div><div class="ch">팝업 꼬끼가 작아지며 구석 제자리로 돌아가 축하 자세가 돼요 → 내 카드에서 하늘색 빛이 퍼져 빨강을 밀어내요 → 배너가 내려가요 → ‘4일 → 5일 연속 성공’.</div></div></li>
@@ -2534,22 +2535,30 @@ function camChrome() {
 /* ── 카메라 ‘알람 소리끄기’ (홈 헤더 GroupTitle과 같은 눌림 · 종 흔들림) ── */
 let soundMuted = false;
 // 홈 ringBell과 같은 종 흔들림 → 종 바뀜 (같은 키프레임 · 순서 · 시간)
-async function ringIcon(fromEl, toEl) {
+async function ringIcon(fromEl, toEl, onSwap) {
   await A(fromEl, [{ transform: 'translate(-50%,-50%) rotate(0)' }, { transform: 'translate(-50%,-50%) rotate(-16deg)', offset: .25 }, { transform: 'translate(-50%,-50%) rotate(12deg)', offset: .5 }, { transform: 'translate(-50%,-50%) rotate(-6deg)', offset: .75 }, { transform: 'translate(-50%,-50%) rotate(0)' }], { duration: T.medium2 });
   A(fromEl, [{ opacity: 1, transform: 'translate(-50%,-50%) scale(1)' }, { opacity: 0, transform: 'translate(-50%,-50%) scale(.6)' }], { duration: T.short1, easing: EASE.accelerate }).then(() => (fromEl.style.opacity = 0));
+  if (onSwap) onSwap();
   await A(toEl, [{ opacity: 0, transform: 'translate(-50%,-50%) scale(.6)' }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1.15)', offset: .6 }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1)' }], { duration: T.medium1, delay: 120, easing: EASE.overshoot });
   toEl.style.opacity = 1;
 }
 async function toggleSound() {
   if (!['camera', 'camperm'].includes(state)) return;
   const btn = $('soundBtn'); if (btn.dataset.busy) return; btn.dataset.busy = 1;
-  soundMuted = !soundMuted;
-  await ringIcon(soundMuted ? $('sndOn') : $('sndOff'), soundMuted ? $('sndOff') : $('sndOn'));
+  soundMuted = !soundMuted; let textDone;
+  // 종이 바뀌는 순간 글자도 바뀌어요: 살짝 사라졌다가 새 글자 · 색(켜기는 비활성 회색)으로 나타나요
+  const txt = $('sndTxt'), swapText = async () => {
+    await A(txt, [{ opacity: 1 }, { opacity: 0 }], { duration: T.short1, easing: EASE.accelerate });
+    txt.textContent = soundMuted ? '알람 소리켜기' : '알람 소리끄기'; btn.classList.toggle('muted', soundMuted);
+    await A(txt, [{ opacity: 0 }, { opacity: 1 }], { duration: T.short2, easing: EASE.decelerate });
+  };
+  await ringIcon(soundMuted ? $('sndOn') : $('sndOff'), soundMuted ? $('sndOff') : $('sndOn'), () => (textDone = swapText()));
+  await textDone;
   btn.setAttribute('aria-pressed', soundMuted); btn.setAttribute('aria-label', soundMuted ? '알람 소리켜기' : '알람 소리끄기');
   delete btn.dataset.busy;
 }
 function resetSound() {
-  soundMuted = false; $('sndTxt').textContent = '알람 소리끄기'; $('sndOn').style.opacity = ''; $('sndOff').style.opacity = 0;
+  soundMuted = false; $('soundBtn').classList.remove('muted'); $('sndTxt').textContent = '알람 소리끄기'; $('sndOn').style.opacity = ''; $('sndOff').style.opacity = 0;
   $('soundBtn').setAttribute('aria-pressed', 'false'); $('soundBtn').setAttribute('aria-label', '알람 소리끄기');
 }
 
