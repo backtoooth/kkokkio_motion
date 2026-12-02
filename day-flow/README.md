@@ -5,6 +5,19 @@
 - 프로토타입(아티팩트): https://claude.ai/artifact/HG1uWFnd56k7q2G4ssoKBu
 - Figma: [대기 홈 1406:18474](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio_01_Exploration?node-id=1406-18474) · [인증시간 1428:4030](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio_01_Exploration?node-id=1428-4030) · [미션 안내 1892:10246](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio_01_Exploration?node-id=1892-10246) · [카메라 1451:15583](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio_01_Exploration?node-id=1451-15583) · [성공 팝업 1410:19779](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio_01_Exploration?node-id=1410-19779) · [성공 홈 1422:23605](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio_01_Exploration?node-id=1422-23605)
 
+## v4 (새 알람 미션 안내 + 미션 버튼 빛줄기)
+
+`prototype-v4/index.html` · 아티팩트 https://claude.ai/artifact/TWzye4Bjc1HCvxrqUCE2FE — 위 프로토타입(`prototype/`)은 그대로 두고 따로 둔 최신 버전이에요.
+
+| 바뀐 곳 | 내용 |
+| --- | --- |
+| 07:00 | 인증시간 홈이 된 뒤 시스템 알람(프로토타입 표현) → ‘끄기’ 자리에서 하늘색이 퍼지며 미션 시작(HOME-02-001) |
+| HOME-02-001 미션 시작 | ‘미션인증’ · ‘3분 미루기’ 버튼. 누를 때까지 터짐 무늬 숨쉬기 · 꼬끼 흔들기(벼슬 · 입 아래 육수 · 팔이 관성으로 따라 흔들림) · 말풍선 둥실 |
+| HOME-02-002 미루기 타이머 | 남은 미션 시간 4분 초과 / 4분 이하(마지막, 경고) / 3분 이하(미루면 건너뜀) 3가지. 끝나면 시스템 알람이 다시 울리고 끄면 02-001 |
+| HOME-02-003 미션 안내 | X 없음, ‘화면을 터치하면 넘어가요’ — 누르면 3초를 기다리지 않고 바로 카메라 |
+| HOME-03-001 카메라 | 위에 X(→ 인증시간 홈, 카메라가 배너 버튼으로 줄어듦)와 ‘알람 소리끄기’(홈 헤더와 같은 눌림 · 종 흔들림 · 소리켜기로 글자 바뀜). 홈 배너 ‘사진 찍기’는 바로 카메라 |
+| E21 v2 미션 버튼 빛줄기 | ‘미션인증’ · ‘미션하기’ · ‘사진 찍기’에 4.8초마다 흰 테두리 빛줄기. 값과 iOS 코드는 `../cta-border-sweep` |
+
 ## 파일
 
 | 경로 | 내용 |
