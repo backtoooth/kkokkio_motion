@@ -3,7 +3,7 @@
 -- 터치(v2): 탭 → 움찔 폴짝 + 눈 반쯤 뜸 + 대사 바뀜. 두 번째 대사는 잠꼬대라 눈을 뜨지 않아요
 --          길게 누르기·연타는 없어요. 시선은 캐릭터를 누른 채 끌 때만(자는 중엔 몸만 살짝, 깨어 있으면 눈도)
 -- 앱: showBubble = false 이면 말풍선을 숨겨요 (알림 권한 꺼짐 화면)
--- 앱 연결(v2.1): tapped 트리거 → 앱 (사용자 탭으로 폴짝이 시작될 때 한 번, 끌기는 제외)
+-- 앱 연결(v3): tapped 트리거 → 앱 (사용자 탭으로 폴짝이 시작될 때 한 번, 끌기는 제외)
 --               tap 트리거 ← 앱 (탭과 같은 반응을 한 번, tapped는 보내지 않음)
 --               hopScale ← 앱 (폴짝 높이 배율, 기본 1, 동작 줄이기면 0.35)
 --               대사는 앱이 line1·line2로 정해요. 바뀌면 말풍선이 0.86 → 1.06 → 1, 투명도 0.6 → 1 (bubbleOpacity)
@@ -153,7 +153,7 @@ local function startle(self: Brain, open: number, awake: number)
 end
 
 -- 탭 반응: 화들짝 + 폴짝 + 눈 반쯤 뜸 + 볼 빨개짐. 이미 뛰는 중이면 볏만 출렁이고 false
--- (v2.1: 대사를 앱이 정하므로 잠꼬대 대사 때 눈을 뜨지 않던 분기는 뺐어요)
+-- (v3: 대사를 앱이 정하므로 잠꼬대 대사 때 눈을 뜨지 않던 분기는 뺐어요)
 local function react(self: Brain): boolean
     if self.air or self.jumpIn >= 0 then
         self.vComb += 80

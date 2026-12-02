@@ -19,7 +19,7 @@
         <ViewModelPropertyNumber name="z1" id="0:57"/>
         <ViewModelPropertyNumber name="z2" id="0:58"/>
         <ViewModelPropertyNumber name="z3" id="0:59"/>
-        <!-- v2.1 앱 연결: tapped(스크립트가 쏨 → 앱), tap(앱이 쏨), hopScale(폴짝 높이 배율), bubbleOpacity(말풍선 투명도, 스크립트가 씀) -->
+        <!-- v3 앱 연결: tapped(스크립트가 쏨 → 앱), tap(앱이 쏨), hopScale(폴짝 높이 배율), bubbleOpacity(말풍선 투명도, 스크립트가 씀) -->
         <ViewModelPropertyTrigger name="tapped" id="0:9001"/>
         <ViewModelPropertyTrigger name="tap" id="0:9002"/>
         <ViewModelPropertyNumber name="hopScale" id="0:9003"/>
