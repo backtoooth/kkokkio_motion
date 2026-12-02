@@ -111,6 +111,12 @@ td.v{font-family:var(--f-mono);font-size:12px;font-variant-numeric:tabular-nums;
 .layers i{font-style:normal;color:var(--muted)}
 .note{margin:12px 0 0;color:var(--muted);font-size:13px}
 .note b{color:var(--fg)}
+.tune{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 28px;margin-top:4px}
+.tune label{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:600;margin-bottom:6px}
+.tune output{font-family:var(--f-mono);font-size:12px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tune input[type=range]{width:100%;accent-color:var(--accent);margin:0}
+.tune .ends{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:2px}
+.tune-foot{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
 ul.plain{margin:0;padding-left:18px;display:grid;gap:6px}
 .code-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
 .code-head h2{margin:0}
@@ -880,6 +886,27 @@ pre.code{margin:0;background:var(--code-bg);color:var(--code-fg);border-radius:1
         </div>
       </div>
       <p class="note" id="nowText">지금: <b>대기 홈</b> — 알람까지 6분. ‘알람 시각으로’를 누르면 7시로 넘어가요.</p>
+    </section>
+
+    <section aria-labelledby="h-tune">
+      <h2 id="h-tune">빛줄기 직접 조절</h2>
+      <div class="tune">
+        <div>
+          <label for="tnScale">버튼이 커지는 크기 <output id="tnScaleV" for="tnScale">1.04배</output></label>
+          <input type="range" id="tnScale" min="1" max="1.1" step="0.005" value="1.04">
+          <div class="ends"><span>안 커짐 1.00</span><span>1.10</span></div>
+        </div>
+        <div>
+          <label for="tnLap">빛 속도 · 한 바퀴 도는 시간 <output id="tnLapV" for="tnLap">1.50초</output></label>
+          <input type="range" id="tnLap" min="0.6" max="3" step="0.05" value="1.5">
+          <div class="ends"><span>빠르게 0.6초</span><span>느리게 3.0초</span></div>
+        </div>
+      </div>
+      <div class="tune-foot">
+        <button class="btn" id="tnReset" type="button">기본값으로 (1.04배 · 1.5초)</button>
+        <span class="note" id="tnInfo" style="margin:0"></span>
+      </div>
+      <p class="note">미션 시작 화면 ‘미션인증’, 미루기 타이머 ‘미션하기’, 인증시간 홈 배너 ‘사진 찍기’에 바로 반영돼요. 빛줄기는 늘 1.33바퀴를 돌고, 앞뒤 쉬는 시간(1.07초 · 0.36초)과 커지기 · 돌아오기 시간은 그대로예요. ‘알람 시각으로’ → 알람 ‘끄기’를 누르면 미션 시작 화면에서 볼 수 있어요.</p>
     </section>
 
     <section aria-labelledby="h-steps">
@@ -3098,6 +3125,24 @@ const SWEEP = [['msGo', () => state === 'splash'], ['snzGo', () => state === 'sn
   }
   requestAnimationFrame(sweepTick);
 })(performance.now());
+
+// ── 빛줄기 직접 조절: 커지는 크기(peakScale) · 한 바퀴 시간(→ 빛줄기 길이 · 주기) ──
+(function () {
+  const S = BorderSweep.SPEC, D = { scale: 1.04, lap: 1.5 }, sc = $('tnScale'), lp = $('tnLap');
+  function apply() {
+    const k = +sc.value, lap = +lp.value;
+    S.peakScale = k;
+    S.sweepDur = Math.round(2000 * lap / 1.5);   // 기본 1.5초 = 2000ms(1.33바퀴)
+    S.backStart = S.sweepStart + S.sweepDur + 360;
+    S.cycle = S.backStart + S.backDur + 1070;
+    $('tnScaleV').textContent = k.toFixed(3).replace(/0$/, '') + '배';
+    $('tnLapV').textContent = lap.toFixed(2) + '초';
+    $('tnInfo').textContent = `빛줄기 ${(S.sweepDur / 1000).toFixed(2)}초 · 한 주기 ${(S.cycle / 1000).toFixed(2)}초`;
+  }
+  sc.addEventListener('input', apply); lp.addEventListener('input', apply);
+  $('tnReset').addEventListener('click', () => { sc.value = D.scale; lp.value = D.lap; apply(); });
+  apply();
+})();
 
 bgDrift.setIdle(0);
 setState('home');
