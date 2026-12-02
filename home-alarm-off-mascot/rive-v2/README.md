@@ -6,7 +6,7 @@
 
 > v3 (2026-12-02): 앱 연결을 더했어요. 대사는 이제 앱이 `line1`·`line2`로 정하고, 스크립트는 탭해도 대사를 바꾸지 않고 3.2초 뒤 기본 대사로 되돌리지도 않아요. 탭하면 `tapped`로 앱에 알리고, 앱은 `tap`으로 같은 반응을, `hopScale`로 폴짝 높이를 정해요. 대사가 바뀌면 말풍선이 0.86 → 1.06 → 1, 투명도 0.6 → 1로 톡 튀어요(300ms · overshoot · 기준점 85%/100%, 도중에 또 바뀌면 처음부터). 폰트는 Pretendard 원본 전체예요.
 
-- Rive 에디터: https://editor.rive.app/file/kk-kkokki-sleep-v02/2763752 (backtooth 워크스페이스 · Personal Files)
+- Rive 에디터: https://editor.rive.app/file/kk-kkokki-sleep-v03/2767329 (v03 · 이전 v02: 2763752) (backtooth 워크스페이스 · Personal Files)
 - 앱용 파일: `dist/kk_kkokki_sleep_v03.riv` — 서명됨. 유료 플랜으로 다시 `--publish`해서 Rive 워터마크가 없어요(2026-12-02).
 
 ## 파일
