@@ -426,6 +426,27 @@
                                     </Shape>
                                     <ClippingShape sourceId="3:904" fillRule="1" name="Clip" id="3:1712"/>
                                 </Node>
+                                <!-- v04 이음새 메움 (몸 맨 아래에 깔려서 멈춰 있을 때는 안 보여요):
+                                     머리 덮개 = 볏 밑 둥근 머리 윗부분 (Figma 머리는 볏에 가려 평평하게 잘려 있어서, 볏이 흔들리면 단면이 보였어요)
+                                     몸 받침 = 팔 조각이 움직여 생기는 빈자리와 조각 이음새의 가는 선을 흰색으로 채워요 -->
+                                <Shape x="33" y="30" name="head-cap" id="3:5001">
+                                    <Ellipse originX="0.5" originY="0.5" width="37" height="16" name="Path" id="3:5002"/>
+                                    <Fill name="Fill" id="3:5003">
+                                        <SolidColor colorValue="FFFFFFFF" name="Color" id="3:5004"/>
+                                    </Fill>
+                                </Shape>
+                                <Shape x="36.4" y="56.5" name="fill-head" id="3:5005">
+                                    <Ellipse originX="0.5" originY="0.5" width="66" height="60" name="Path" id="3:5006"/>
+                                    <Fill name="Fill" id="3:5007">
+                                        <SolidColor colorValue="FFFFFFFF" name="Color" id="3:5008"/>
+                                    </Fill>
+                                </Shape>
+                                <Shape x="36.5" y="90" name="fill-belly" id="3:5009">
+                                    <Ellipse originX="0.5" originY="0.5" width="34" height="16" name="Path" id="3:5010"/>
+                                    <Fill name="Fill" id="3:5011">
+                                        <SolidColor colorValue="FFFFFFFF" name="Color" id="3:5012"/>
+                                    </Fill>
+                                </Shape>
                                 <Node name="clip-kks-clip-body" id="3:904">
                                     <Shape x="40" y="50" name="path" id="3:1713">
                                         <PointsPath isClosed="true" name="Path" id="3:1714">
