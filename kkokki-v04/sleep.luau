@@ -12,17 +12,17 @@
 local TAU = math.pi * 2
 
 local C = {
-    -- 피벗 (Figma 캐릭터 72×104 좌표 = 웹 viewBox 0 -6 72 110과 같음. Rive에서는 ViewBox 노드가 y=6에 있어요)
-    body = { x = 33.5, y = 98 },
-    head = { x = 32, y = 82 },
-    comb = { x = 38, y = 23 },
-    wattle = { x = 30, y = 63 },
-    beak = { x = 28, y = 59.5 },
-    armL = { x = 19.6, y = 77 },
-    armR = { x = 49.2, y = 78.6 },
-    footL = { x = 20, y = 93 },
-    footR = { x = 39, y = 94 },
-    eyeY = 50.5, eyeCX = 30, viewY = 6,
+    -- 피벗 (새 그림 character_ver.01의 앉은 자세 72×103 좌표. Rive에서는 ViewBox 노드가 y=7에 있어서 발밑이 110에 닿아요)
+    body = { x = 33, y = 97 },
+    head = { x = 34, y = 83 },
+    comb = { x = 39, y = 23 },
+    wattle = { x = 30.1, y = 63.5 },
+    beak = { x = 28, y = 59.3 },
+    armL = { x = 22, y = 78 },
+    armR = { x = 47, y = 79 },
+    footL = { x = 32, y = 91 },
+    footR = { x = 40, y = 91 },
+    eyeY = 50.5, eyeCX = 30, viewY = 7,
     -- 잠
     sleepPeriod = 4.2, sleepScaleY = 0.03, sleepScaleX = 0.016, headNod = 2.6, headDrop = 0.6, beakPuff = 0.06, armSway = 2,
     dozeMin = 7, dozeMax = 11, dozeDroop = 7, dozeSink = 1.6, dozeKick = -260,

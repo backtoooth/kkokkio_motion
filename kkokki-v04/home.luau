@@ -11,15 +11,15 @@
 local TAU = math.pi * 2
 
 local C = {
-    -- 피벗 (viewBox 72×110 좌표, 웹과 같음)
+    -- 피벗 (꼬끼 칸 72×110 좌표, 새 그림 character_ver.01 기준)
     body = { x = 36, y = 99 },
-    comb = { x = 34, y = 24.5 },
-    wattle = { x = 28.8, y = 68.3 },
-    beak = { x = 29.2, y = 61.6 },
-    armL = { x = 18.6, y = 83 },
-    armR = { x = 51.8, y = 84 },
+    comb = { x = 35, y = 25 },
+    wattle = { x = 31.9, y = 66 },
+    beak = { x = 30, y = 61.5 },
+    armL = { x = 24, y = 79.5 },
+    armR = { x = 48, y = 79.5 },
     eyeY = 52.2,
-    eyeCX = 28.7,
+    eyeCX = 30,
     breathePeriod = 2.6, breatheY = 0.022, breatheX = 0.014,
     swayPeriod = 5.4, swayDeg = 1.6,
     leanDeg = 2.5, leanRange = 250, leanSmooth = 6,

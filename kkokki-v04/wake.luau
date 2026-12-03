@@ -11,17 +11,17 @@
 local TAU = math.pi * 2
 
 local C = {
-    -- 피벗 (viewBox 72×110 좌표, 웹과 같음)
+    -- 피벗 (꼬끼 칸 72×110 좌표, 새 그림 character_ver.01 기준)
     body = { x = 36, y = 99 },
     head = { x = 36, y = 84 },
-    beak = { x = 38.5, y = 55 },
-    wattle = { x = 36.6, y = 72.4 },
-    comb = { x = 34, y = 25 },
-    armL = { x = 23, y = 83.5 },
-    armR = { x = 49, y = 83.5 },
-    footL = { x = 28, y = 97 },
-    footR = { x = 44, y = 97 },
-    eyeY = 52.4, eyeCX = 36,
+    beak = { x = 39, y = 55 },
+    wattle = { x = 36.6, y = 72 },
+    comb = { x = 35, y = 25 },
+    armL = { x = 26.5, y = 81 },
+    armR = { x = 48.5, y = 81 },
+    footL = { x = 29.5, y = 94 },
+    footR = { x = 42, y = 94 },
+    eyeY = 52.2, eyeCX = 36.3,
     -- 깨우기 주기 (위상 0~1)
     crowPeriod = 2.8, inhaleA = 0, inhaleB = 0.28, shoutA = 0.25, shoutB = 0.68,
     crowStretch = 0.045, crowSquash = 0.03, headLift = 1.5,

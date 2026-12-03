@@ -1,12 +1,13 @@
 # 꼬끼 · Rive 한 파일 버전 · v04 (`kk_kkokki_v04`)
 
 v03의 상태별 꼬끼 파일 5개(home · wake · success · sleep · sad)를 **한 파일**로 합친 버전이에요.
-그림과 움직임(엔진 스크립트)은 v03 그대로고, 달라진 점은 네 가지예요.
+움직임(엔진 스크립트)은 v03 그대로고, 달라진 점은 다섯 가지예요.
 
 1. **한 파일, 값 하나로 상태 바꾸기** — 앱은 `state` 숫자만 바꾸면 돼요.
 2. **상태 바꾸기 모션이 Rive 안에** — E1 mascotSwap(웅크림 → 바꿔 끼움 + 먼지 퐁 → 펴짐)을 Rive가 해요.
 3. **말풍선 없음** — 말풍선은 앱이 그려요. 놓을 자리는 [기준 좌표](#말풍선-기준-좌표)로 드려요.
 4. **배경 투명** — v03의 미리보기 배경(Preview Background, #F5F5F5)을 뺐어요.
+5. **새 그림** — 디자이너가 다시 그린 SVG(character_ver.01_261203)로 바꿨어요. 머리·몸·팔·발이 따로 나뉘어 있어서 볏이 흔들리거나 폴짝 뛰어도 틈이 생기지 않아요. 색은 이전 파일과 같게 맞췄어요(볏·턱볏 #F52828, 부리·발 #FDD73C, 배 #EDEBEB, 볼 #FFDCDC). sleep은 앉은 자세, wake는 한쪽 눈 윙크예요.
 
 - 앱용 파일: `dist/kk_kkokki_v04.riv` (서명됨, 워터마크 없음)
 - 에디터용 파일: `dist/kk_kkokki_v04.rev` (Rive 에디터에서 열기)
@@ -76,8 +77,8 @@ v03에서 빠진 값: `line1`, `line2`, `bubbleOpacity`(말풍선), `showBubble`
 | --- | --- |
 | `kkokki.rml` | 앱이 쓰는 `Kkokki` 아트보드(140×170, 배경 없음) + 공용 ViewModel. 상태별 꼬끼 5개를 같은 자리에 겹쳐 넣고, 감독 스크립트를 얹어요 |
 | `director.luau` | 감독: `state`를 보고 `shown`·`poseSX`·`poseSY`를 써요(웅크림 → 바꿔 끼움 → 펴짐), 먼지를 그려요 |
-| `home.rml` … `sad.rml` | 상태별 꼬끼 아트보드(부품). v03 그림 그대로, 말풍선·폰트·배경만 뺐어요. 꼬끼 자리는 x 34, y 50 |
-| `home.luau` … `sad.luau` | 상태별 엔진(v03 그대로). 자기 상태가 보일 때만 움직이고 터치·트리거를 받아요. 안 보일 때는 그림(`mascot`)을 멀리 치워 둬요 |
+| `home.rml` … `sad.rml` | 상태별 꼬끼 아트보드(부품). 새 그림(character_ver.01_261203)을 부위 이름(lift·body·comb …)대로 나눠 넣었어요. 꼬끼 자리는 x 34, y 50 |
+| `home.luau` … `sad.luau` | 상태별 엔진(v03 그대로, 부위 기준점만 새 그림에 맞춤). 자기 상태가 보일 때만 움직이고 터치·트리거를 받아요. 안 보일 때는 그림(`mascot`)을 멀리 치워 둬요 |
 | `fonts/Pretendard-Bold-Zzz.otf` | sleep의 Zzz 글자용으로 `Z`·`z`만 남긴 Pretendard Bold (3KB). 대사 글꼴은 이제 필요 없어요 |
 | `bubble-anchor.json` | 말풍선 기준 좌표 |
 

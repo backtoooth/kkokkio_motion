@@ -12,16 +12,16 @@
 local TAU = math.pi * 2
 
 local C = {
-    -- 피벗 (viewBox 72×110 좌표, 웹과 같음)
+    -- 피벗 (꼬끼 칸 72×110 좌표, 새 그림 character_ver.01 기준)
     body = { x = 36, y = 99 },
     head = { x = 36, y = 84 },
-    comb = { x = 34, y = 24 },
-    wattle = { x = 31.9, y = 75.8 },
-    beak = { x = 28.6, y = 57 },
-    armL = { x = 21.5, y = 80 },
-    armR = { x = 53, y = 80 },
-    tear = { x = 41.2, y = 57.8 },
-    eyeY = 52.6, eyeCX = 30.6,
+    comb = { x = 35, y = 25 },
+    wattle = { x = 31.9, y = 76.5 },
+    beak = { x = 28.7, y = 57 },
+    armL = { x = 24, y = 79.5 },
+    armR = { x = 48, y = 79.5 },
+    tear = { x = 42, y = 58 },
+    eyeY = 52.7, eyeCX = 30.7,
     -- 한숨 주기 (위상 0~1)
     sighPeriod = 5.2, inhaleA = 0, inhaleB = 0.3, exhaleA = 0.28, exhaleB = 0.9,
     sighLift = 0.035, sighDrop = 0.03, headUp = 1.2, headDown = 2.2, armUp = 6, armDown = 4,
