@@ -27,6 +27,7 @@ type Director = {
     speedP: Property<number>?,
     sx: number, sy: number,
     poseXP: Property<number>?,
+    kids: { NodeData },
     poseYP: Property<number>?,
     shown: number,
     phase: number,      -- 0 쉼 · 1 웅크림 · 2 펴짐
@@ -78,6 +79,12 @@ local function layout(self: Director)
     local px, py = self.poseXP, self.poseYP
     if px and px.value ~= self.sx then px.value = self.sx end
     if py and py.value ~= self.sy then py.value = self.sy end
+    -- 상태별 꼬끼(NestedArtboard): 보이는 것만 제자리(x 0), 나머지는 x 10000. RML에서도 home 말고는 10000에 두어
+    -- 에디터에서 재생하지 않아도 Kkokki에 꼬끼가 겹쳐 보이지 않아요
+    for i, n in self.kids do
+        local x = if i - 1 == self.shown then 0 else 10000
+        if n.x ~= x then n.x = x end
+    end
 end
 
 local function showOnly(self: Director, idx: number)
@@ -103,6 +110,13 @@ local function puff(self: Director)
 end
 
 function init(self: Director, context: Context): boolean
+    local ab = context:artboard()
+    if ab then
+        for _, name in { 'home', 'wake', 'success', 'sleep', 'sad' } do
+            local n = ab:node(name)
+            if n then table.insert(self.kids, n) else print('director: node not found ' .. name) end
+        end
+    end
     local vm = context:viewModel()
     if vm then
         self.stateP = vm:getNumber('state')
@@ -215,6 +229,7 @@ return function(): Node<Director>
         stateP = nil, shownP = nil, idleP = nil, speedP = nil,
         sx = 1, sy = 1,
         poseXP = nil, poseYP = nil,
+        kids = {},
         shown = 0,
         phase = 0,
         pt = 0,

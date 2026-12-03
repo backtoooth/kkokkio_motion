@@ -92,7 +92,8 @@ rive . --rev=dist/kk_kkokki_v04.rev       # 에디터용 .rev
 
 ## 주의할 점
 
-- 부품 아트보드(`WakeMascot` 등)를 에디터에서 따로 열면, 그 아트보드는 `shown`이 0(home)이라 home 말고는 비어 보여요. 꼭 `Kkokki`에서 `state`로 보세요.
+- 에디터에서 보기: 부품 아트보드(`HomeMascot` · `WakeMascot` · `SuccessMascot` · `SleepMascot` · `SadMascot`)를 열면 상태별 꼬끼가 각각 보이고, 재생하면 그 꼬끼 혼자 움직여요.
+- `Kkokki` 아트보드는 멈춰 있을 때 home만 보여요. 다른 상태를 보려면 **재생(▶)한 채로** ViewModel 패널에서 `state`를 0~4로 바꾸세요. 스크립트는 재생 중에만 돌아서, 멈춘 상태에서 값만 바꾸면 꼬끼가 바뀌지 않아요.
 - 감독 스크립트는 값(`shown`·`poseSX`·`poseSY`)만 쓰고, 각 꼬끼가 그 값을 읽어 스스로 숨고 웅크려요. 그래서 안 보이는 꼬끼는 터치도 트리거도 받지 않아요.
 - 헤드리스 테스트(`rive . --commands`)는 한 번 실행에 첫 `screenshot`만 제대로 찍혀요. 프레임마다 따로 실행해서 찍으세요.
 - Rive 스크립트에서 그린 Path·Paint는 같은 프레임에 다시 고치면 안 돼서, 먼지는 점마다 새로 만들어 그려요.

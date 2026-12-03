@@ -63,16 +63,16 @@
         <NestedArtboard artboardId="1:2" exportName="true" name="home" id="9:21">
             <NestedStateMachine animationId="1:7" name="SM" id="9:31"/>
         </NestedArtboard>
-        <NestedArtboard artboardId="2:2" exportName="true" name="wake" id="9:22">
+        <NestedArtboard artboardId="2:2" x="10000" exportName="true" name="wake" id="9:22">
             <NestedStateMachine animationId="2:7" name="SM" id="9:32"/>
         </NestedArtboard>
-        <NestedArtboard artboardId="3:2" exportName="true" name="success" id="9:23">
+        <NestedArtboard artboardId="3:2" x="10000" exportName="true" name="success" id="9:23">
             <NestedStateMachine animationId="3:7" name="SM" id="9:33"/>
         </NestedArtboard>
-        <NestedArtboard artboardId="4:2" exportName="true" name="sleep" id="9:24">
+        <NestedArtboard artboardId="4:2" x="10000" exportName="true" name="sleep" id="9:24">
             <NestedStateMachine animationId="4:7" name="SM" id="9:34"/>
         </NestedArtboard>
-        <NestedArtboard artboardId="5:2" exportName="true" name="sad" id="9:25">
+        <NestedArtboard artboardId="5:2" x="10000" exportName="true" name="sad" id="9:25">
             <NestedStateMachine animationId="5:7" name="SM" id="9:35"/>
         </NestedArtboard>
 

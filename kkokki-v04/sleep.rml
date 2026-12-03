@@ -3,7 +3,7 @@
     <FontAsset file="fonts/Pretendard-Bold-Zzz.otf" name="Pretendard Bold Zzz" id="4:31"/>
     <ScriptAsset file="sleep.luau" name="sleep" id="4:80" codeFileId="4:1587"/>
 
-    <Artboard isComponent="true" x="600" y="300" defaultStateMachineId="4:7" viewModelId="9:40" viewModelInstanceId="9:41" styleId="4:5" width="140" height="170" name="SleepMascot" id="4:2">
+    <Artboard isComponent="true" x="600" y="300" defaultStateMachineId="4:7" styleId="4:5" width="140" height="170" name="SleepMascot" id="4:2">
         <LayoutComponentStyle name="Artboard Style" id="4:5"/>
 
         <!-- 엔진: 터치를 받고 매 프레임 부위를 움직여요. 아무것도 그리지 않아요 -->
@@ -16,8 +16,8 @@
                  뜬 눈(eyes-open)과 Zzz는 프로토타입에서 추가한 그림이라 디자인 확정 때 바꿀 수 있어요 -->
             <LayoutComponent clip="false" width="72" height="110" styleId="4:19" exportName="true" name="mascotSlot" id="4:18">
                 <LayoutComponentStyle layoutWidthScaleType="fixed" layoutHeightScaleType="fixed" name="Slot Style" id="4:19"/>
-                <!-- 그림 전체. 보이지 않을 때는 스크립트가 x를 10000으로 치워요 (home 말고는 처음부터 치워 둠) -->
-                <Node x="10000" exportName="true" name="mascot" id="4:937">
+                <!-- 그림 전체. Kkokki 안에서 자기 상태가 아닐 때는 스크립트가 x를 10000으로 치워요 -->
+                <Node exportName="true" name="mascot" id="4:937">
                 <Node x="0" y="6" name="ViewBox" id="4:3037">
                     <Node exportName="true" name="lift" id="4:3038">
                         <Node exportName="true" name="feet" id="4:3039">

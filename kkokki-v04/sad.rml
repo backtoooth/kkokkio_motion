@@ -2,7 +2,7 @@
     <!-- HOME-05-001 기상 인증 완료 홈(실패) · 시무룩한 꼬끼 (Figma Character 1981:7381) -->
     <ScriptAsset file="sad.luau" name="sad" id="5:80" codeFileId="5:1587"/>
 
-    <Artboard isComponent="true" x="800" y="300" defaultStateMachineId="5:7" viewModelId="9:40" viewModelInstanceId="9:41" styleId="5:5" width="140" height="170" name="SadMascot" id="5:2">
+    <Artboard isComponent="true" x="800" y="300" defaultStateMachineId="5:7" styleId="5:5" width="140" height="170" name="SadMascot" id="5:2">
         <LayoutComponentStyle name="Artboard Style" id="5:5"/>
 
         <!-- 엔진: 터치를 받고 매 프레임 부위를 움직여요. 아무것도 그리지 않아요 -->
@@ -14,8 +14,8 @@
             <!-- Mascot 72×110. 부위 그룹 이름(lift, body, head, eyes, tear …)은 스크립트가 찾는 이름이에요 -->
             <LayoutComponent clip="false" width="72" height="110" styleId="5:19" exportName="true" name="mascotSlot" id="5:18">
                 <LayoutComponentStyle layoutWidthScaleType="fixed" layoutHeightScaleType="fixed" name="Slot Style" id="5:19"/>
-                <!-- 그림 전체. 보이지 않을 때는 스크립트가 x를 10000으로 치워요 (home 말고는 처음부터 치워 둠) -->
-                <Node x="10000" exportName="true" name="mascot" id="5:937">
+                <!-- 그림 전체. Kkokki 안에서 자기 상태가 아닐 때는 스크립트가 x를 10000으로 치워요 -->
+                <Node exportName="true" name="mascot" id="5:937">
                 <Node exportName="true" name="lift" id="5:3003">
                     <Node exportName="true" name="body" id="5:3004">
                         <Node exportName="true" name="head" id="5:3005">
