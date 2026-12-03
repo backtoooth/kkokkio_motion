@@ -71,17 +71,6 @@
                                             <SolidColor colorValue="FFFDD73C" name="Color" id="0:108260"/>
                                         </Fill>
                                     </Shape>
-                                    <Shape x="198.85" y="712.105" name="polygon" id="0:108261">
-                                        <PointsPath isClosed="true" name="Path" id="0:108262">
-                                            <StraightVertex x="50.51" y="-16.375" id="0:108263"/>
-                                            <StraightVertex x="-32.35" y="41.715" id="0:108264"/>
-                                            <StraightVertex x="-50.51" y="16.375" id="0:108265"/>
-                                            <StraightVertex x="32.35" y="-41.715" id="0:108266"/>
-                                        </PointsPath>
-                                        <Fill name="Fill" id="0:108267">
-                                            <SolidColor colorValue="FFFDD73C" name="Color" id="0:108268"/>
-                                        </Fill>
-                                    </Shape>
                                 </Node>
                             </Node>
                         </Node>
@@ -300,6 +289,22 @@
                                         <SolidColor colorValue="FFFFFFFF" name="Color" id="0:108411"/>
                                     </Fill>
                                 </Shape>
+                            </Node>
+                            <!-- 왼다리: 몸 뒤에 깔려요 (원본 SVG 순서) -->
+                            <Node name="leg-l" id="4:5101">
+                                <Node scaleX="0.133787" scaleY="0.133787" name="art" id="4:5102">
+                                    <Shape x="198.85" y="712.105" name="polygon" id="0:108261">
+                                        <PointsPath isClosed="true" name="Path" id="0:108262">
+                                            <StraightVertex x="50.51" y="-16.375" id="0:108263"/>
+                                            <StraightVertex x="-32.35" y="41.715" id="0:108264"/>
+                                            <StraightVertex x="-50.51" y="16.375" id="0:108265"/>
+                                            <StraightVertex x="32.35" y="-41.715" id="0:108266"/>
+                                        </PointsPath>
+                                        <Fill name="Fill" id="0:108267">
+                                            <SolidColor colorValue="FFFDD73C" name="Color" id="0:108268"/>
+                                        </Fill>
+                                    </Shape>
+                                </Node>
                             </Node>
                             <Node exportName="true" name="arm-l" id="0:108412">
                                 <Node scaleX="0.133787" scaleY="0.133787" name="art" id="0:108413">
