@@ -1,0 +1,425 @@
+-- HOME-05-001 기상 인증 완료 홈(성공) 꼬끼 엔진 (웹 프로토타입 createSuccessMascot / SUCCESS_MASCOT_CONFIG를 그대로 옮긴 것)
+-- 대기: 1.6초 박자 축하 춤(좌우 흔들기·통통·날개 번갈아), 4박마다 깡충 응원
+-- 터치(v2): 탭 → 반응 + 대사 바뀜만. 길게 누르기·연타는 없어요. 시선은 캐릭터를 누른 채 끌 때만 따라가요
+-- 앱: cheer 트리거 → 깡충 응원, cheered 트리거 ← 응원할 때마다 (소리·햅틱)
+-- 배경 그라데이션은 화면 쪽 일이라 여기엔 없어요 (../src/success-mascot.js createGradientDrift)
+-- 앱 연결(v3): tapped 트리거 → 앱 (사용자 탭으로 폴짝이 시작될 때 한 번, 끌기는 제외)
+--               tap 트리거 ← 앱 (탭과 같은 반응을 한 번, tapped는 보내지 않음)
+--               hopScale ← 앱 (폴짝 높이 배율, 기본 1, 동작 줄이기면 0.35)
+-- v4 (kk_kkokki_v04): 한 파일 안의 상태 2번(success) 꼬끼예요. 감독 스크립트가 정한 shown이 2일 때만 움직이고 터치·트리거를 받아요
+--               말풍선은 앱이 그려요(이 스크립트는 대사를 모르고, 앱이 talk 트리거를 쏘면 부리만 0.6초 뻐끔거려요)
+
+local TAU = math.pi * 2
+
+local C = {
+    -- 피벗 (viewBox 72×110 좌표, 웹과 같음)
+    body = { x = 36, y = 99 },
+    comb = { x = 34, y = 24.5 },
+    wattle = { x = 29.2, y = 67.9 },
+    beak = { x = 27.5, y = 62 },
+    armL = { x = 17.5, y = 82.5 },
+    armR = { x = 54, y = 83 },
+    eyeY = 52, eyeCX = 29,
+    -- 춤
+    period = 1.6, swayDeg = 4, bounce = 2.2, danceSquash = 0.035, armBase = 8, armWave = 12, squint = 0.15, cheerEvery = 4,
+    leanDeg = 2.5, leanRange = 250, leanSmooth = 6,
+    combK = 160, combD = 7, combFollow = 0.9, combTakeoff = 140, combLand = -180,
+    watK = 55, watD = 2.6, watTakeoff = -160, watLand = 220,
+    armK = 260, armD = 13, armUp = 70, armTuck = -8, armLand = -260, armCheer = 55,
+    flapDur = 0.6, flapHz = 9, flapDeg = 20,
+    sqK = 420, sqD = 16, sqLand = -2.4,
+    hopV = 230, hopCheer = 170, gravity = 1500, anticipation = 0.09, antKick = -1.8, stretch = 0.07,
+    gazeMax = 1.2, gazeRange = 140, gazeSmooth = 12, gazeIdleAfter = 2.5,
+    dragThreshold = 8,   -- 누른 채 이만큼 움직이면 탭이 아니라 끌기
+    blushDecay = 1.2, talkDur = 0.6,
+}
+
+-- a = 굵은 첫 줄, b = 둘째 줄
+
+type Brain = {
+    tappedP: PropertyTrigger?, hopScaleP: Property<number>?, shownP: Property<number>?, poseXP: Property<number>?, poseYP: Property<number>?, hopK: number,
+    nodes: { [string]: NodeData },
+    blushP: Property<number>?,
+    lookXP: Property<number>?,
+    lookYP: Property<number>?,
+    lookOnP: Property<boolean>?,
+    idleP: Property<number>?,
+    speedP: Property<number>?,
+    cheeredP: PropertyTrigger?,
+    t: number, danceT: number, beat: number,
+    y: number, vy: number, air: boolean, jumpIn: number, jumpV: number,
+    sq: number, vsq: number,
+    comb: number, vComb: number,
+    wat: number, vWat: number,
+    arm: number, vArm: number, armHold: number,
+    lean: number, gx: number, gy: number,
+    flap: number, blush: number, talk: number,
+    hasPointer: boolean, px: number, py: number, pointerAt: number,
+    pressing: boolean, pressAt: number, pressX: number, pressY: number, dragged: boolean,
+}
+
+local function clamp(v: number, a: number, b: number): number
+    if v < a then return a end
+    if v > b then return b end
+    return v
+end
+
+-- 한 파일 안의 상태 번호: 0 home · 1 wake · 2 success · 3 sleep · 4 sad. 이 꼬끼는 2번
+local MY_STATE = 2
+
+-- 지금 보이는 상태(shown)가 이 꼬끼일 때만 true. shown이 없으면(이 아트보드만 따로 열면) 늘 true
+local function active(self: Brain): boolean
+    local p = self.shownP
+    if p == nil then return true end
+    return math.floor(p.value + 0.5) == MY_STATE
+end
+
+-- 꼬끼 그림(mascot, 꼬끼 칸 72×110 안). 보일 때는 감독이 정한 poseSX·poseSY로 발밑 가운데(36, 110)를 기준 삼아 웅크렸다 펴지고,
+-- 안 보일 때는 x를 10000 밀어 둬요 (감독은 값만 쓰고, 꼬끼 자리는 꼬끼가 스스로 정해요)
+local function placeRoot(self: Brain, on: boolean)
+    local r = self.nodes['mascot']
+    if r == nil then return end
+    local sx = if on and self.poseXP then (self.poseXP :: Property<number>).value else 1
+    local sy = if on and self.poseYP then (self.poseYP :: Property<number>).value else 1
+    local x = 36 * (1 - sx) + (if on then 0 else 10000)
+    local y = 110 * (1 - sy)
+    if r.x ~= x then r.x = x end
+    if r.y ~= y then r.y = y end
+    if r.scaleX ~= sx then r.scaleX = sx end
+    if r.scaleY ~= sy then r.scaleY = sy end
+end
+
+-- 폴짝 높이 배율 (앱이 hopScale로 넘겨줘요). 높이는 속도의 제곱에 비례해서 속도에는 √배율을 곱해요
+local function hopScale(self: Brain): number
+    local p = self.hopScaleP
+    if p == nil then return 1 end
+    return clamp(p.value, 0, 2)
+end
+
+-- 감쇠 스프링 (semi-implicit Euler, 2 substeps) — 웹과 같은 식
+local function spring(x: number, v: number, target: number, k: number, d: number, dt: number): (number, number)
+    local h = dt / 2
+    for _ = 1, 2 do
+        v += (-k * (x - target) - d * v) * h
+        x += v * h
+    end
+    return x, v
+end
+
+-- 피벗(px, py) 기준으로 회전·크기를 주고 (tx, ty)만큼 옮겨요. Rive 노드는 T·R·S 순서라 위치로 보정해요
+local function place(n: NodeData?, px: number, py: number, rot: number, sx: number, sy: number, tx: number, ty: number)
+    if n == nil then return end
+    local c, s = math.cos(rot), math.sin(rot)
+    local qx, qy = sx * px, sy * py
+    n.x = tx + px - (c * qx - s * qy)
+    n.y = ty + py - (s * qx + c * qy)
+    n.rotation = rot
+    n.scaleX = sx
+    n.scaleY = sy
+end
+
+local function hop(self: Brain, v: number): boolean
+    if self.air or self.jumpIn >= 0 then
+        self.vComb += 60
+        self.vWat += 80
+        self.flap = C.flapDur
+        return false
+    end
+    local k = hopScale(self)
+    self.hopK = k
+    self.vsq += C.antKick * k
+    self.jumpIn = C.anticipation
+    self.jumpV = v * math.sqrt(k)
+    return true
+end
+
+-- 깡충 응원: 팔 번쩍 + cheered 트리거 (말풍선 들썩은 앱이 cheered를 받아서 해요)
+local function cheerHop(self: Brain)
+    if hop(self, C.hopCheer) then
+        self.armHold = 0.5
+        self.talk = C.talkDur
+        local tr = self.cheeredP
+        if tr then tr:fire() end
+    end
+end
+
+
+-- 탭 반응: 폴짝 + 날개 퍼덕 + 볼 빨개짐. 이미 뛰는 중이면 볏·육수·날개만 흔들리고 false
+local function react(self: Brain): boolean
+    if not hop(self, C.hopV) then return false end
+    self.flap = C.flapDur
+    self.blush = 1
+    return true
+end
+
+-- 사용자가 탭했을 때: 폴짝이 시작되면 앱에 tapped를 한 번 보내요 (앱이 다음 대사로 바꿔요)
+local function userTap(self: Brain)
+    if react(self) then
+        local tr = self.tappedP
+        if tr then tr:fire() end
+    end
+end
+
+
+local function insideMascot(self: Brain, x: number, y: number): boolean
+    local slot = self.nodes['mascotSlot']
+    if slot == nil then return false end
+    local mn, mx = slot:worldBounds()
+    -- 누르기 쉬운 영역: 캐릭터 상자보다 8씩 넓게
+    return x >= mn.x - 8 and x <= mx.x + 8 and y >= mn.y - 8 and y <= mx.y + 8
+end
+
+local NAMES = { 'lift', 'body', 'feet', 'arm-l', 'arm-r', 'comb', 'wattle', 'beak', 'brow', 'eyes', 'mascotSlot', 'mascot' }
+
+function init(self: Brain, context: Context): boolean
+    local ab = context:artboard()
+    if ab then
+        for _, name in NAMES do
+            local n = ab:node(name)
+            if n then
+                self.nodes[name] = n
+            else
+                print('mascot: node not found ' .. name)
+            end
+        end
+    end
+    local vm = context:viewModel()
+    if vm == nil then
+        return true
+    end
+    self.blushP = vm:getNumber('blush')
+    self.lookXP = vm:getNumber('lookX')
+    self.lookYP = vm:getNumber('lookY')
+    self.lookOnP = vm:getBoolean('lookActive')
+    self.idleP = vm:getNumber('idle')
+    self.speedP = vm:getNumber('speed')
+    self.tappedP = vm:getTrigger('tapped')
+    self.hopScaleP = vm:getNumber('hopScale')
+    self.shownP = vm:getNumber('shown')
+    self.poseXP = vm:getNumber('poseSX')
+    self.poseYP = vm:getNumber('poseSY')
+    local tp = vm:getTrigger('tap')
+    if tp then
+        tp:addListener(function()
+            if active(self) then react(self) end
+        end)
+    end
+    -- 앱이 말풍선 대사를 바꿀 때 talk를 쏘면 부리가 0.6초 뻐끔거려요
+    local tk = vm:getTrigger('talk')
+    if tk then
+        tk:addListener(function()
+            if active(self) then self.talk = C.talkDur end
+        end)
+    end
+    self.cheeredP = vm:getTrigger('cheered')
+    local ch = vm:getTrigger('cheer')
+    if ch then
+        ch:addListener(function()
+            if active(self) then cheerHop(self) end
+        end)
+    end
+    return true
+end
+
+function advance(self: Brain, seconds: number): boolean
+    -- 다른 상태가 보이는 중이면 멀리 치워 두고 멈춰 있어요 (blush 같은 공용 값도 쓰지 않아요)
+    local on = active(self)
+    placeRoot(self, on)
+    if not on then return true end
+    local sp = if self.speedP then self.speedP.value else 1
+    local dt = math.min(seconds, 1 / 30) * sp
+    self.t += dt
+    local t = self.t
+    local A = if self.idleP then self.idleP.value else 1
+
+
+    -- 축하 춤 (동작 줄이기면 쉼)
+    local danceOn = A > 0
+    if danceOn then self.danceT += dt end
+    local L = if danceOn then A else 0
+    local ph = self.danceT * TAU / C.period
+    local beat = math.floor(self.danceT / C.period)
+    if danceOn and beat ~= self.beat then
+        self.beat = beat
+        if beat % C.cheerEvery == 0 then cheerHop(self) end
+    end
+    local sw = math.sin(ph)
+    local up = math.abs(math.cos(ph)) -- 가운데 지날 때 1
+    local danceY = -up * C.bounce * L
+    local danceSq = (1 - up) * C.danceSquash * L -- 양 끝에서 살짝 눌림
+
+    -- 시선: 캐릭터를 누른 채 끌 때만, 또는 앱이 넘겨준 화면 좌표 (앱도 누르고 있을 때만 lookActive를 켜요)
+    local live = false
+    local ptx, pty = self.px, self.py
+    local lookOn = self.lookOnP
+    if lookOn and lookOn.value and self.lookXP and self.lookYP then
+        live = true
+        ptx = (self.lookXP :: Property<number>).value
+        pty = (self.lookYP :: Property<number>).value
+    elseif self.pressing and self.hasPointer then
+        live = true
+    end
+    local dx, dy = 0, 0
+    if live then
+        local slot = self.nodes['mascotSlot']
+        local ox, oy = 0, 0
+        if slot then
+            local mn = slot:worldBounds()
+            ox, oy = mn.x, mn.y
+        end
+        dx = ptx - (ox + C.eyeCX)
+        dy = pty - (oy + C.eyeY)
+    end
+    local leanTarget = if live then clamp(dx / C.leanRange, -1, 1) * C.leanDeg else 0
+    self.lean += (leanTarget - self.lean) * math.min(1, dt * C.leanSmooth)
+    local rot = sw * C.swayDeg * L + self.lean
+
+    -- 점프
+    if self.jumpIn >= 0 then
+        self.jumpIn -= dt
+        if self.jumpIn < 0 then
+            self.vy = -self.jumpV
+            self.air = true
+            self.vComb += C.combTakeoff
+            self.vWat += C.watTakeoff
+        end
+    end
+    if self.air then
+        self.vy += C.gravity * dt
+        self.y += self.vy * dt
+        if self.y >= 0 then
+            self.y = 0
+            self.vy = 0
+            self.air = false
+            self.vsq += C.sqLand * self.hopK
+            self.vComb += C.combLand
+            self.vWat += C.watLand
+            self.vArm += C.armLand
+        end
+    end
+    self.sq, self.vsq = spring(self.sq, self.vsq, 0, C.sqK, C.sqD, dt)
+    local stretch = if self.air then clamp(-self.vy / C.hopV, -1, 1) * C.stretch else 0
+    local sy = 1 - danceSq + self.sq + stretch
+    local sx = 1 + danceSq * 0.6 - self.sq * 0.6 - stretch * 0.5
+
+    -- 볏·육수
+    self.comb, self.vComb = spring(self.comb, self.vComb, -rot * C.combFollow, C.combK, C.combD, dt)
+    self.wat, self.vWat = spring(self.wat, self.vWat, -rot, C.watK, C.watD, dt)
+
+    -- 팔: 점프 중엔 번쩍, 깡충 응원 땐 잠깐 유지, 웅크림엔 붙임 + 춤 박자에 번갈아 흔들기
+    self.armHold = math.max(0, self.armHold - dt)
+    local armTarget = 0
+    if self.jumpIn >= 0 then armTarget = C.armTuck end
+    if self.air then
+        armTarget = C.armUp
+    elseif self.armHold > 0 then
+        armTarget = C.armCheer
+    end
+    self.arm, self.vArm = spring(self.arm, self.vArm, armTarget, C.armK, C.armD, dt)
+    self.flap = math.max(0, self.flap - dt)
+    local flap = if self.flap > 0 then math.sin(math.pi * (self.flap / C.flapDur)) * C.flapDeg * math.sin(t * TAU * C.flapHz) else 0
+    local armL = self.arm + (C.armBase + C.armWave * sw) * L + flap
+    local armR = self.arm + (C.armBase - C.armWave * sw) * L + flap
+
+
+    -- 시선 (감은 눈이라 작게)
+    local gtx, gty = 0, 0
+    if live then
+        local d = math.sqrt(dx * dx + dy * dy)
+        if d < 0.001 then d = 1 end
+        local m = math.min(1, d / C.gazeRange) * C.gazeMax
+        gtx = dx / d * m
+        gty = dy / d * m * 0.7
+    end
+    local gk = math.min(1, dt * C.gazeSmooth)
+    self.gx += (gtx - self.gx) * gk
+    self.gy += (gty - self.gy) * gk
+    local squint = 1 - (1 - up) * C.squint * L
+
+    self.blush = math.max(0, self.blush - dt * C.blushDecay)
+    self.talk = math.max(0, self.talk - dt)
+    local beakS = 1 + (if self.talk > 0 then 0.1 * math.abs(math.sin(self.talk * 22)) else 0)
+    local airLift = if self.air then clamp(-self.vy / C.hopV, 0, 1) else 0
+
+
+    -- 적용
+    local R = math.rad
+    local N = self.nodes
+    place(N['lift'], 0, 0, 0, 1, 1, 0, self.y + danceY)
+    place(N['body'], C.body.x, C.body.y, R(rot), sx, sy, 0, 0)
+    place(N['arm-l'], C.armL.x, C.armL.y, R(armL), 1, 1, 0, 0)
+    place(N['arm-r'], C.armR.x, C.armR.y, R(-armR), 1, 1, 0, 0)
+    place(N['comb'], C.comb.x, C.comb.y, R(self.comb), 1, 1, 0, 0)
+    place(N['wattle'], C.wattle.x, C.wattle.y, R(self.wat), 1, 1, 0, 0)
+    place(N['beak'], C.beak.x, C.beak.y, 0, beakS, beakS, 0, 0)
+    place(N['brow'], 0, 0, 0, 1, 1, 0, -airLift * 1.6 - (if self.armHold > 0 then 0.8 else 0))
+    place(N['eyes'], C.eyeCX, C.eyeY, 0, 1, squint, self.gx, self.gy)
+    place(N['feet'], 0, 0, 0, 1, 1, 0, if self.air then -1.2 else 0)
+    local bp = self.blushP
+    if bp then bp.value = 0.5 + 0.5 * self.blush end
+    return true
+end
+
+function pointerDown(self: Brain, event: PointerEvent)
+    local p = event.position
+    if active(self) and insideMascot(self, p.x, p.y) then
+        self.pressing = true
+        self.pressAt = self.t
+        self.pressX, self.pressY = p.x, p.y
+        self.dragged = false
+        self.hasPointer = true
+        self.px, self.py = p.x, p.y
+        self.pointerAt = self.t
+        event:hit()
+    end
+end
+
+-- 떼면: 끌지 않았으면 탭. 끌었으면 시선만 따라본 거라 탭이 아니에요
+function pointerUp(self: Brain, event: PointerEvent)
+    if self.pressing then
+        self.pressing = false
+        self.hasPointer = false
+        if not self.dragged then userTap(self) end
+        event:hit()
+    end
+end
+
+-- 누른 채 움직일 때만 시선이 손가락을 따라가요 (C.dragThreshold 넘게 움직이면 끌기)
+function pointerMove(self: Brain, event: PointerEvent)
+    if not self.pressing then return end
+    local p = event.position
+    local ddx, ddy = p.x - self.pressX, p.y - self.pressY
+    if ddx * ddx + ddy * ddy > C.dragThreshold * C.dragThreshold then self.dragged = true end
+    self.px, self.py = p.x, p.y
+    self.pointerAt = self.t
+end
+
+function pointerExit(self: Brain, event: PointerEvent)
+    self.hasPointer = false
+    self.pressing = false
+end
+
+return function(): Node<Brain>
+    return {
+        nodes = {},
+        tappedP = nil, hopScaleP = nil, shownP = nil, poseXP = nil, poseYP = nil, hopK = 1,
+        blushP = nil,
+        lookXP = nil, lookYP = nil, lookOnP = nil, idleP = nil, speedP = nil, cheeredP = nil,
+        t = 0, danceT = 0, beat = 0,
+        y = 0, vy = 0, air = false, jumpIn = -1, jumpV = 0,
+        sq = 0, vsq = 0,
+        comb = 0, vComb = 0,
+        wat = 0, vWat = 0,
+        arm = 0, vArm = 0, armHold = 0,
+        lean = 0, gx = 0, gy = 0,
+        flap = 0, blush = 0, talk = 0,
+        hasPointer = false, px = 0, py = 0, pointerAt = -99,
+        pressing = false, pressAt = 0, pressX = 0, pressY = 0, dragged = false,
+        init = init,
+        advance = advance,
+        pointerDown = pointerDown,
+        pointerUp = pointerUp,
+        pointerMove = pointerMove,
+        pointerExit = pointerExit,
+    }
+end
