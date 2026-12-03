@@ -765,6 +765,7 @@ pre.code{margin:0;background:var(--code-bg);color:var(--code-fg);border-radius:1
 
 <!-- Rive 웹 런타임 @rive-app/canvas 2.55.1 (Rive 스크립트가 돌아가는 가장 낮은 버전 근처 · 파일을 함께 올려요) -->
 <script src="rive.js"></script>
+<script src="kk_kkokki_v04.riv.js"></script>
 <script>
 // 배경 그라데이션 빛 덩어리: 이동(px)·회전(°)·크기(비율)를 서로 다른 주기(s)로 사인 반복
 const SUCCESS_BG_CONFIG = {
@@ -971,7 +972,7 @@ function onTapped() {
 rive.RuntimeLoader.setWasmUrl('rive.wasm');
 const kkReady = new Promise((res) => {
   kk = new rive.Rive({
-    src: 'kk_kkokki_v04.riv', canvas: $('kkCanvas'), artboard: 'Kkokki', stateMachines: 'State Machine 1', autoplay: true, autoBind: true,
+    buffer: Uint8Array.from(atob(window.KK_RIV_B64), (c) => c.charCodeAt(0)).buffer, canvas: $('kkCanvas'), artboard: 'Kkokki', stateMachines: 'State Machine 1', autoplay: true, autoBind: true,
     onLoad: () => {
       kk.resizeDrawingSurfaceToCanvas(); vm = kk.viewModelInstance;
       vm.trigger('tapped').on(onTapped);
