@@ -446,12 +446,21 @@ Image(&quot;failpop-gloom&quot;)
         KeyframeTrack(\.sy) { CubicKeyframe(1, duration: 0.77); CubicKeyframe(1.04, duration: 0.77); CubicKeyframe(1.1, duration: 0.66) }
     }</code></pre></article><article class="m v7" id="m37" data-impl="sw rv">
 <div class="desc"><div class="hd"><span class="no">37</span><h3>실패 확인 → 실패 홈</h3></div>
-<p class="trig">시간 초과 팝업 ‘확인’</p><ul><li>팝업 꼬끼가 구석 꼬끼 자리로 (520ms standard) · 딤 사라짐</li><li>촬영 · 사진 확인 위였다면 그 화면도 딤과 함께 걷혀요</li><li>꼬끼 시무룩 자세(state 4)</li><li>v7: 주황 빛이 꼬끼에서 원형으로 번지고 빨강은 300ms 늦게 사라짐</li><li>배경 전환이 끝난 뒤(1.8초) 내 카드만 → 실패 얼굴 (다른 멤버 카드는 그대로)</li><li>배너 내려감 (620ms accelerate)</li></ul><div class="tags"><span class="tag sw">SwiftUI</span><span class="tag rv">Rive</span><span class="scr">HOME-05-003 실패</span></div></div>
+<p class="trig">시간 초과 팝업 ‘확인’</p><ul><li>팝업 꼬끼가 구석 꼬끼 자리로 (420ms standard) · 딤 사라짐</li><li>촬영 · 사진 확인 위였다면 그 화면도 딤과 함께 걷혀요</li><li>꼬끼 시무룩 자세(state 4) · 300ms</li><li>v7: 주황 빛이 꼬끼에서 원형으로 번지고(1.4초) 빨강은 200ms 늦게 사라짐</li><li>배경 전환이 끝난 뒤(1.4초) 내 카드만 뒤집혀 실패 얼굴 (0 → 90° 220ms accelerate · −90 → 0° 300ms decelerate · 다른 멤버 카드는 그대로)</li><li>배너 내려감 (620ms accelerate)</li></ul><div class="tags"><span class="tag sw">SwiftUI</span><span class="tag rv">Rive</span><span class="scr">HOME-05-003 실패</span></div></div>
 <pre class="code"><code>await swapPose(.fail)
-withAnimation(Motion.standard(Motion.extraLong3)) { failBG = 1 }         // Spread(origin: kkokkiCenter)
-withAnimation(Motion.standard(Motion.extraLong3).delay(0.3)) { wakeBGOpacity = 0 }
-try? await Task.sleep(for: .seconds(Motion.extraLong3 + 0.12))      // 꼬끼 → 배경이 끝난 다음
-myCard.status = .missed                                // 내 카드만 (다른 멤버 카드는 그대로)</code></pre></article><article class="m" id="m38" data-impl="sw rv">
+withAnimation(Motion.standard(Motion.extraLong2)) { failBG = 1 }         // Spread(origin: kkokkiCenter)
+withAnimation(Motion.standard(Motion.extraLong2).delay(0.2)) { wakeBGOpacity = 0 }
+try? await Task.sleep(for: .seconds(Motion.extraLong2))              // 꼬끼 → 배경이 끝난 다음
+await myCard.flip(to: .missed)                          // 내 카드만 뒤집기 (다른 멤버 카드는 그대로)
+
+// MemberCard 뒤집기
+func flip(to new: Status) async {
+    withAnimation(Motion.accelerate(Motion.short2)) { angle = 90 }
+    try? await Task.sleep(for: .seconds(Motion.short2))
+    status = new; angle = -90
+    withAnimation(Motion.decelerate(Motion.medium1)) { angle = 0 }
+}
+// .rotation3DEffect(.degrees(angle), axis: (x: 0, y: 1, z: 0), perspective: 0.6)</code></pre></article><article class="m" id="m38" data-impl="sw rv">
 <div class="desc"><div class="hd"><span class="no">38</span><h3>자정 → 다음 날</h3></div>
 <p class="trig">24:00</p><ul><li>시계 23:59 → 0:00 · 그동안 꼬끼 속도 ×0.6</li><li>모든 카드 220ms 사라졌다가 기다리는 얼굴로 .96 → 1 (420ms overshoot)</li><li>노란 빛이 시계에서 퍼져요 (1800ms) · 결과 빛은 300ms 늦게 사라짐</li><li>꼬끼 대기 자세(state 0) · ‘다음 알람까지 7시간’</li></ul><div class="tags"><span class="tag sw">SwiftUI</span><span class="tag rv">Rive</span></div></div>
 <pre class="code"><code>kkokki.setSpeed(0.6)
