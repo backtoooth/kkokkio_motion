@@ -170,8 +170,8 @@ pre.code{margin:0;background:var(--code-bg);color:var(--code-fg);border-radius:1
 .group-title .ic{position:relative}
 .group-title .ic img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 /* Figma GroupTitle Alarm=off · Alarm Time and Days State=off: 아이콘·제목·시각·요일 모두 fg/neutral/default/disabled #949494 */
-.alarm-time,.days span,#groupTitle p{transition:color .6s ease}
-.alarm-info{transition:gap .6s ease}
+.alarm-time,.days span,#groupTitle p{transition:color .3s cubic-bezier(.2,.8,.2,1)}
+.alarm-info{transition:gap .3s cubic-bezier(.2,.8,.2,1)}
 .alarm-info.muted{gap:2px}
 .alarm-info.muted .alarm-time,.alarm-info.muted .days span,.alarm-info.muted .days .off,.alarm-info.muted #groupTitle p{color:#949494}
 .card.missed{background:#fff}
@@ -1533,10 +1533,11 @@ async function toMidnight() {
 }
 
 /* ── 갈래 A  대기 ⇄ 알람 꺼짐 (계기: 알람 끄기/켜기) ──
-   종이 흔들리다 꺼진 종으로 → 시각·요일이 회색으로 → 회색 빛이 종에서 번지고 → 꼬끼가 웅크렸다 앉아 졸아요 */
-async function ringBell(toOff) {
+   종이 흔들리다 꺼진 종으로 바뀌는 순간 제목·시각·요일도 함께 회색으로 → 회색 빛이 종에서 번지고 → 꼬끼가 웅크렸다 앉아 졸아요 */
+async function ringBell(toOff, onSwap) {
   const on = $('bellOn'), off = $('bellOff');
   await A(toOff ? on : off, [{ transform: 'translate(-50%,-50%) rotate(0)' }, { transform: 'translate(-50%,-50%) rotate(-16deg)', offset: .25 }, { transform: 'translate(-50%,-50%) rotate(12deg)', offset: .5 }, { transform: 'translate(-50%,-50%) rotate(-6deg)', offset: .75 }, { transform: 'translate(-50%,-50%) rotate(0)' }], { duration: T.medium2 });
+  onSwap?.(); // 종이 바뀌는 순간 제목·시각·요일 색도 함께 바뀜
   A(toOff ? on : off, [{ opacity: 1, transform: 'translate(-50%,-50%) scale(1)' }, { opacity: 0, transform: 'translate(-50%,-50%) scale(.6)' }], { duration: T.short1, easing: EASE.accelerate });
   await A(toOff ? off : on, [{ opacity: 0, transform: 'translate(-50%,-50%) scale(.6)' }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1.15)', offset: .6 }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1)' }], { duration: T.medium1, delay: 120, easing: EASE.overshoot });
 }
@@ -1544,8 +1545,7 @@ async function toggleAlarm() {
   if (busy || !['home', 'off'].includes(state)) return;
   busy = true; const toOff = state === 'home'; setState(state);
   const bell = center(rectOf($('bellOn')));
-  await ringBell(toOff);
-  $('alarmInfo').classList.toggle('muted', toOff);
+  await ringBell(toOff, () => $('alarmInfo').classList.toggle('muted', toOff));
   if (toOff) {
     spread($('lyOff'), bell, { duration: T.extraLong3 });
     A($('lyHome'), [{ opacity: 1 }, { opacity: 0 }], { duration: T.extraLong3, delay: 250 });
@@ -1578,8 +1578,7 @@ async function toPerm() {
   A(phone.querySelector('.grid'), [{ opacity: .6 }, { opacity: 1 }], { duration: T.short2 });
   setState('perm');
   const bell = center(rectOf($('bellOn')));
-  await ringBell(true);
-  $('alarmInfo').classList.add('muted');
+  await ringBell(true, () => $('alarmInfo').classList.add('muted'));
   spread($('lyOff'), bell, { duration: T.extraLong2 });
   A($('lyHome'), [{ opacity: 1 }, { opacity: 0 }], { duration: T.extraLong2, delay: 200 });
   // 말풍선은 걷히고 꼬끼는 조는 꼬끼로 (알람이 안 울리니 계속 자요)
@@ -1660,8 +1659,7 @@ async function dialogYes() {
 async function permGranted() {
   busy = true;
   const bell = center(rectOf($('bellOn')));
-  await ringBell(false);
-  $('alarmInfo').classList.remove('muted');
+  await ringBell(false, () => $('alarmInfo').classList.remove('muted'));
   $('lyHome').style.opacity = 0;
   spread($('lyHome'), bell, { duration: T.extraLong3 });
   A($('lyOff'), [{ opacity: 1 }, { opacity: 0 }], { duration: T.extraLong3, delay: 250 });
