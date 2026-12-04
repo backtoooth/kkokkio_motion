@@ -212,15 +212,14 @@ extension View {
     }
 }</code></pre></article><article class="m v7" id="m8" data-impl="sw">
 <div class="desc"><div class="hd"><span class="no">8</span><h3>멤버 카드 바뀜</h3></div>
-<p class="trig">내 카드: 사진 꽂힘 · 실패 얼굴 / 다른 멤버: 결과 홈에서 오늘 결과 (v7)</p><ul><li>opacity 1 → 0 220ms → 내용 바꿈 → scale 1.04 → 1 · opacity 0 → 1 420ms decelerate</li><li>다른 멤버 카드는 200ms 뒤부터 60ms 간격으로 차례로</li><li>v7: 결과 홈에서 다른 멤버 카드도 Figma 성공·실패 홈대로 (1 done · 2 missed · 4~6 done · 7 missed)</li></ul><div class="tags"><span class="tag sw">SwiftUI</span></div></div>
+<p class="trig">내 카드만: 사진 꽂힘 · 실패 얼굴 (다른 멤버 카드는 그대로)</p><ul><li>opacity 1 → 0 220ms → 내용 바꿈 → scale 1.04 → 1 · opacity 0 → 1 420ms decelerate</li><li>v7: 성공·실패로 바뀔 때 다른 멤버 카드는 움직이지 않아요</li></ul><div class="tags"><span class="tag sw">SwiftUI</span></div></div>
 <pre class="code"><code>MemberCard(status: status)
     .id(status)                                     // 바뀌면 새 뷰로 교체
     .transition(.asymmetric(
         insertion: .opacity.combined(with: .scale(scale: 1.04))
                    .animation(Motion.decelerate(Motion.medium2).delay(Motion.short2)),
         removal: .opacity.animation(.linear(duration: Motion.short2))))
-// 다른 멤버: index별 지연
-.animation(Motion.decelerate(Motion.medium2).delay(0.2 + Double(i) * 0.06), value: status)</code></pre></article><article class="m" id="m9" data-impl="sw">
+// 내 카드에만 적용 · 다른 멤버 카드는 결과 전환 때 움직이지 않음</code></pre></article><article class="m" id="m9" data-impl="sw">
 <div class="desc"><div class="hd"><span class="no">9</span><h3>버튼 눌림</h3></div>
 <p class="trig">미션 시작하기 · 3분 미루기 · 끄기 · 인증하기 · 확인 · 사진 찍기</p><ul><li>scale 1 → .96 → 1 (사진 찍기 .92 · 인증하기 .95 · 끄기 .95)</li><li>220ms</li></ul><div class="tags"><span class="tag sw">SwiftUI</span></div></div>
 <pre class="code"><code>struct PressScale: ButtonStyle {
@@ -424,12 +423,11 @@ e.emitterCells = colors.map { c in
 }
 DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { e.birthRate = 0 }   // 한 번만</code></pre></article><article class="m v7" id="m34" data-impl="sw rv">
 <div class="desc"><div class="hd"><span class="no">34</span><h3>팝업 확인 → 성공 홈</h3></div>
-<p class="trig">성공 팝업 ‘확인’</p><ul><li>버튼 눌림 · 딤 420ms 사라짐(120ms 늦게)</li><li>팝업 꼬끼가 작아지며 구석 꼬끼 자리로 (scale .22 → .18 · 520ms standard)</li><li>꼬끼 축하 자세(state 2) + cheer</li><li>v7: 하늘색 빛이 인증시간과 같은 방식으로 꼬끼에서 원형으로 퍼져요 · 빨강은 300ms 늦게 사라짐</li><li>v7: 다른 멤버 카드가 오늘 결과로 차례로 바뀌어요</li><li>배너 −10 → 190 · 620ms accelerate · 150ms 늦게 · ‘4일 → 5일 연속 성공’</li></ul><div class="tags"><span class="tag sw">SwiftUI</span><span class="tag rv">Rive</span><span class="scr">HOME-05-003 성공</span></div></div>
+<p class="trig">성공 팝업 ‘확인’</p><ul><li>버튼 눌림 · 딤 420ms 사라짐(120ms 늦게)</li><li>팝업 꼬끼가 작아지며 구석 꼬끼 자리로 (scale .22 → .18 · 520ms standard)</li><li>꼬끼 축하 자세(state 2) + cheer</li><li>v7: 하늘색 빛이 인증시간과 같은 방식으로 꼬끼에서 원형으로 퍼져요 · 빨강은 300ms 늦게 사라짐</li><li>다른 멤버 카드는 그대로 (움직임 없음)</li><li>배너 −10 → 190 · 620ms accelerate · 150ms 늦게 · ‘4일 → 5일 연속 성공’</li></ul><div class="tags"><span class="tag sw">SwiftUI</span><span class="tag rv">Rive</span><span class="scr">HOME-05-003 성공</span></div></div>
 <pre class="code"><code>withAnimation(Motion.standard(Motion.long1)) { popupScale = 0.18; popupAt = kkokkiCenter }
 await swapPose(.success); kkokki.cheer()
 withAnimation(Motion.standard(Motion.extraLong3)) { successBG = 1 }      // Spread(origin: kkokkiCenter)
 withAnimation(Motion.standard(Motion.extraLong3).delay(0.3)) { wakeBGOpacity = 0 }
-others.revealResults()                                                  // 멤버 카드 바뀜
 withAnimation(Motion.accelerate(Motion.long2).delay(0.15)) { bannerVisible = false }</code></pre></article><article class="m" id="m35" data-impl="sw">
 <div class="desc"><div class="hd"><span class="no">35</span><h3>시간 초과</h3></div>
 <p class="trig">10분이 지났을 때 (홈 · 미션 시작 · 미루기 · 안내 · 촬영 · 사진 확인 어디서든)</p><ul><li>남은 시간이 70ms씩 8단계로 00:00까지 줄어요</li><li>배너(또는 촬영·사진 확인 화면의 시간 막대)가 좌우로 떨려요 −6 · 6 · −4 · 3 · 0 (420ms)</li><li>꼬끼 ‘앗… 시간이 지나버렸다꼬’ · 500ms 뒤 팝업</li><li>촬영·사진 확인 중이면 그 화면 위에서 바로 팝업, 아래 화면은 눌리지 않아요</li></ul><div class="tags"><span class="tag sw">SwiftUI</span><span class="scr">HOME-05-002</span></div></div>
@@ -448,11 +446,11 @@ Image(&quot;failpop-gloom&quot;)
         KeyframeTrack(\.sy) { CubicKeyframe(1, duration: 0.77); CubicKeyframe(1.04, duration: 0.77); CubicKeyframe(1.1, duration: 0.66) }
     }</code></pre></article><article class="m v7" id="m37" data-impl="sw rv">
 <div class="desc"><div class="hd"><span class="no">37</span><h3>실패 확인 → 실패 홈</h3></div>
-<p class="trig">시간 초과 팝업 ‘확인’</p><ul><li>팝업 꼬끼가 구석 꼬끼 자리로 (520ms standard) · 딤 사라짐</li><li>촬영 · 사진 확인 위였다면 그 화면도 딤과 함께 걷혀요</li><li>꼬끼 시무룩 자세(state 4)</li><li>v7: 주황 빛이 꼬끼에서 원형으로 번지고 빨강은 300ms 늦게 사라짐</li><li>내 카드 → 실패 얼굴 · 다른 멤버 카드 → 오늘 결과</li><li>배너 내려감 (620ms accelerate)</li></ul><div class="tags"><span class="tag sw">SwiftUI</span><span class="tag rv">Rive</span><span class="scr">HOME-05-003 실패</span></div></div>
+<p class="trig">시간 초과 팝업 ‘확인’</p><ul><li>팝업 꼬끼가 구석 꼬끼 자리로 (520ms standard) · 딤 사라짐</li><li>촬영 · 사진 확인 위였다면 그 화면도 딤과 함께 걷혀요</li><li>꼬끼 시무룩 자세(state 4)</li><li>v7: 주황 빛이 꼬끼에서 원형으로 번지고 빨강은 300ms 늦게 사라짐</li><li>내 카드만 → 실패 얼굴 (다른 멤버 카드는 그대로)</li><li>배너 내려감 (620ms accelerate)</li></ul><div class="tags"><span class="tag sw">SwiftUI</span><span class="tag rv">Rive</span><span class="scr">HOME-05-003 실패</span></div></div>
 <pre class="code"><code>await swapPose(.fail)
 withAnimation(Motion.standard(Motion.extraLong3)) { failBG = 1 }         // Spread(origin: kkokkiCenter)
 withAnimation(Motion.standard(Motion.extraLong3).delay(0.3)) { wakeBGOpacity = 0 }
-myCard.status = .missed; others.revealResults()</code></pre></article><article class="m" id="m38" data-impl="sw rv">
+myCard.status = .missed                                // 다른 멤버 카드는 그대로</code></pre></article><article class="m" id="m38" data-impl="sw rv">
 <div class="desc"><div class="hd"><span class="no">38</span><h3>자정 → 다음 날</h3></div>
 <p class="trig">24:00</p><ul><li>시계 23:59 → 0:00 · 그동안 꼬끼 속도 ×0.6</li><li>모든 카드 220ms 사라졌다가 기다리는 얼굴로 .96 → 1 (420ms overshoot)</li><li>노란 빛이 시계에서 퍼져요 (1800ms) · 결과 빛은 300ms 늦게 사라짐</li><li>꼬끼 대기 자세(state 0) · ‘다음 알람까지 7시간’</li></ul><div class="tags"><span class="tag sw">SwiftUI</span><span class="tag rv">Rive</span></div></div>
 <pre class="code"><code>kkokki.setSpeed(0.6)

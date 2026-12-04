@@ -652,7 +652,7 @@ pre.code{margin:0;background:var(--code-bg);color:var(--code-fg);border-radius:1
         <li><b>알람 꺼짐 헤더</b>: Figma GroupTitle Alarm=off 그대로 — 꺼진 종 아이콘 · 제목 · 시각 · 요일 모두 #949494 (fg/neutral/default/disabled). 그룹 이름은 Figma대로 ‘갓생살기모임’.</li>
         <li><b>성공 · 실패 배경 전환</b>: 인증시간과 같은 방식으로 꼬끼가 먼저 자세를 바꾸고, 하늘색(성공) · 주황(실패) 빛이 꼬끼에게서 원형으로 퍼져요.</li>
         <li><b>성공 배경</b>: Figma 2121:9288 Background Glow 1·2를 위치 · 회전 · 그라데이션 · 블러 그대로 (흐르는 모션은 v5 값 그대로).</li>
-        <li><b>다른 멤버 카드</b>: 성공 · 실패 홈에서 Figma처럼 다른 멤버들의 오늘 결과(인증 사진 · 실패 얼굴)가 차례로 보여요. 자정에 모두 기다리는 얼굴로 돌아가요.</li>
+        <li><b>멤버 카드</b>: 미션 성공 · 실패로 바뀔 때는 내 카드만 바뀌어요. 다른 멤버 카드는 움직이거나 바뀌지 않아요.</li>
         <li><b>문구</b>: 미션 시작 · 미루기 버튼 ‘미션 시작하기’, 미루기 문구 3종, ‘알람 소리 끄기 · 켜기’ 띄어쓰기를 Figma대로.</li>
         <li><b>사진 업로드 실패</b>: ‘다시 인증하기’ 버튼에 업로드 아이콘 (Figma ActionButton · 업로드).</li>
         <li><b>카메라 권한 없음</b>: Figma 1451:15894처럼 헤더(X · 알람 소리 끄기) 없이 알림창만.</li>
@@ -1491,7 +1491,6 @@ async function confirmSuccess() {
   bgDrift.setIdle(1);
   spread($('lySucc'), center(rectOf($('mascotBtn'))), { duration: T.extraLong3 });
   A($('lyWake'), [{ opacity: 1 }, { opacity: 0 }], { duration: T.extraLong3, delay: 300 });
-  setOthers(true);                                                           // 다른 멤버들의 오늘 결과가 차례로 보여요
   $('banner').classList.remove('float');
   A($('banner'), [{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(-10px)', opacity: 1, offset: .25 }, { transform: 'translateY(190px)', opacity: 0 }], { duration: T.long2, delay: 150, easing: EASE.accelerate });
   streak = 4; say(idleLine('success'), 'success', true);
@@ -1518,7 +1517,6 @@ async function toMidnight() {
   await sleep(250);
   const card = document.querySelector('.card[data-slot="0"]');
   A(card, [{ opacity: 1 }, { opacity: 0 }], { duration: T.short2 }).then(() => { setCard(card, 'wait'); A(card, [{ opacity: 0, transform: 'scale(.96)' }, { opacity: 1, transform: 'scale(1)' }], { duration: T.medium2, easing: EASE.overshoot }); });
-  Object.keys(OTHERS).forEach((slot, i) => { const c = document.querySelector(`.card[data-slot="${slot}"]`); A(c, [{ opacity: 1 }, { opacity: 0 }], { duration: T.short2, delay: 60 + i * 40 }).then(() => { setCard(c, 'wait'); A(c, [{ opacity: 0, transform: 'scale(.96)' }, { opacity: 1, transform: 'scale(1)' }], { duration: T.medium2, easing: EASE.overshoot }); }); });
   const ly = from === 'success' ? $('lySucc') : $('lyFail');
   $('lyHome').style.opacity = 0;
   spread($('lyHome'), center(rectOf($('clock'))), { duration: T.extraLong3 });
@@ -1753,8 +1751,7 @@ async function confirmFail() {
   // v7: 주황 빛은 인증시간과 같은 방식으로 꼬끼에게서 번지고 빨간 빛은 걷혀요 · 내 카드는 실패 얼굴로 · 배너는 내려가요
   spread($('lyFail'), center(rectOf($('mascotBtn'))), { duration: T.extraLong3 });
   A($('lyWake'), [{ opacity: 1 }, { opacity: 0 }], { duration: T.extraLong3, delay: 300 });
-  swapCard(document.querySelector('.card[data-slot="0"]'), 'missed');
-  setOthers(true);
+  swapCard(document.querySelector('.card[data-slot="0"]'), 'missed');      // 다른 멤버 카드는 그대로
   A($('banner'), [{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(-10px)', opacity: 1, offset: .25 }, { transform: 'translateY(190px)', opacity: 0 }], { duration: T.long2, delay: 150, easing: EASE.accelerate });
   engines.wake.setIdle(1);
   say(idleLine('fail'), 'fail', true);
