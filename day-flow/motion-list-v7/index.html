@@ -63,11 +63,11 @@ html{scroll-behavior:smooth}
 <header class="top band"><div class="wrap">
 <h1>꼬끼오 하루 흐름 모션 목록</h1>
 <p>프로토타입 v7에 쓰인 모션과 화면 전환 42개를 흐름 순서대로 모았어요. 항목마다 값(시간 · 곡선 · 크기)과 iOS 구현 코드를 함께 적었어요. 모든 모션은 SwiftUI · Rive(rive-ios) · Core Animation 코드로 만들 수 있어요.</p>
-<div class="sum"><span><b>42</b>모션</span><span><b>39</b>SwiftUI</span><span><b>11</b>Rive</span><span><b>1</b>Core Animation</span></div>
+<div class="sum"><span><b>42</b>모션</span><span><b>40</b>SwiftUI</span><span><b>11</b>Rive</span></div>
 <nav class="strip" aria-label="흐름 구간"><a class="st" href="#g0"><b>13</b><span>홈 공통</span><i>1–13</i></a><a class="st" href="#g1"><b>5</b><span>대기 → 인증시간 → 시스템 알람</span><i>14–18</i></a><a class="st" href="#g2"><b>3</b><span>미루기</span><i>19–21</i></a><a class="st" href="#g3"><b>9</b><span>미션 안내 · 촬영 · 사진 확인</span><i>22–30</i></a><a class="st" href="#g4"><b>8</b><span>결과 · 자정</span><i>31–38</i></a><a class="st" href="#g5"><b>4</b><span>갈래: 알람 꺼짐 · 권한</span><i>39–42</i></a></nav>
 </div></header>
 <div class="filters band"><div class="wrap" role="group" aria-label="구현 방식">
-<button class="fb" type="button" data-f="all" aria-pressed="true">전체</button><button class="fb" type="button" data-f="sw" aria-pressed="false">SwiftUI</button><button class="fb" type="button" data-f="rv" aria-pressed="false">Rive</button><button class="fb" type="button" data-f="ca" aria-pressed="false">Core Animation</button><button class="fb" type="button" data-f="v7" aria-pressed="false">v7에서 바뀐 것</button>
+<button class="fb" type="button" data-f="all" aria-pressed="true">전체</button><button class="fb" type="button" data-f="sw" aria-pressed="false">SwiftUI</button><button class="fb" type="button" data-f="rv" aria-pressed="false">Rive</button><button class="fb" type="button" data-f="v7" aria-pressed="false">v7에서 바뀐 것</button>
 <span class="fl" id="fl" aria-live="polite">42개</span></div></div>
 <main class="band"><div class="wrap">
 <section class="shared" id="shared"><h2>공통 값 · 공통 코드</h2><p>아래 모든 코드가 이 두 파일을 써요. 시간과 곡선은 웹 프로토타입의 <code>T</code> · <code>EASE</code>와 같아요.</p>
@@ -407,21 +407,27 @@ myCard.keyframeAnimator(initialValue: 0.92, trigger: landed) { v, s in v.scaleEf
     .transition(.opacity.animation(.linear(duration: Motion.medium1)))
 SuccessPopup()
     .transition(.popIn(from: 0.3, peak: 1.08, duration: Motion.long1))   // 공통 popIn
-ConfettiView(origin: CGPoint(x: 201, y: 372))                         // CAEmitterLayer</code></pre></article><article class="m" id="m33" data-impl="ca">
+ConfettiView(trigger: successCount)                                   // 딤 위 · 팝업 아래 (33번)</code></pre></article><article class="m v7" id="m33" data-impl="sw">
 <div class="desc"><div class="hd"><span class="no">33</span><h3>색종이</h3></div>
-<p class="trig">미션 성공 팝업이 뜰 때 한 번</p><ul><li>48개 · 노랑 #FFE45C #FFED76 · 하늘 #83C8F3 #9EE7F2 · 빨강 #F52828 #FF8A8B</li><li>8~15pt · 네모 / 길쭉 / 동그라미(30%)</li><li>사방으로 90~210pt 튀었다가 아래로 떨어지며 1.0~1.5초에 사라짐 · 최대 720° 회전</li><li>동작 줄이기 설정이면 생략</li></ul><div class="tags"><span class="tag ca">Core Animation</span></div></div>
-<pre class="code"><code>let e = CAEmitterLayer()
-e.emitterPosition = CGPoint(x: 201, y: 372); e.emitterShape = .point; e.birthRate = 1
-e.emitterCells = colors.map { c in
-    let cell = CAEmitterCell()
-    cell.contents = UIImage(named: &quot;confetti&quot;)?.cgImage; cell.color = c.cgColor
-    cell.birthRate = 48 / Float(colors.count) / 0.05; cell.lifetime = 1.25; cell.lifetimeRange = 0.25
-    cell.velocity = 150; cell.velocityRange = 60; cell.emissionRange = .pi * 2
-    cell.yAcceleration = 260; cell.spin = 4; cell.spinRange = 8
-    cell.scale = 0.5; cell.scaleRange = 0.2; cell.alphaSpeed = -0.7
-    return cell
-}
-DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { e.birthRate = 0 }   // 한 번만</code></pre></article><article class="m v7" id="m34" data-impl="sw rv">
+<p class="trig">미션 성공 팝업이 뜰 때 한 번 (팝업 꼬끼 등장과 같은 순간)</p><ul><li>48개 · 노랑 #FFE45C #FFED76 · 하늘 #83C8F3 #9EE7F2 · 빨강 #F52828 #FF8A8B (차례로)</li><li>8~15pt · 정사각 / 길쭉(높이 ×0.45) · 30%는 동그라미 · 모서리 2pt</li><li>가운데 (201, 372)에서 사방으로 90~210pt 튀었다가(30%) 아래로 120pt 더 떨어지며 사라져요 · 1.0~1.5초</li><li>회전 −360° ~ 360° · 크기 .4 → 1 → .95 → .9</li><li>v7: 물리 방식(CAEmitterLayer)이 아니라 <b>조각별 키프레임 경로</b> — 프로토타입과 같은 모양</li><li>레이어: 딤 위 · 팝업 꼬끼 아래 · 동작 줄이기 설정이면 생략</li></ul><div class="tags"><span class="tag sw">SwiftUI</span></div></div>
+<pre class="code"><code>ConfettiView(origin: CGPoint(x: 201, y: 372), trigger: successCount)
+// 파일 전체: handoff-v7/ios/ConfettiView.swift
+// CAEmitterLayer(속도 · 중력)로 만들면 모양이 달라져요. 조각마다 정해진 경로를 따라가게 해요.
+
+// 조각 하나 (48개, 랜덤 범위는 프로토타입과 같음)
+let w = 8 + .random(in: 0..&lt;7)                 // 8~15pt · 절반은 길쭉(높이 ×0.45) · 30%는 동그라미
+let angle = .random(in: 0..&lt;2 * .pi), speed = 90 + .random(in: 0..&lt;120)
+let dx = cos(angle) * speed, dy = sin(angle) * speed * 0.8 - 40
+let rotation = (.random(in: 0..&lt;1) - 0.5) * 720, duration = 1.0 + .random(in: 0..&lt;0.5)
+
+// 키프레임: 진행률 p(0~1) → 위치 · 회전 · 크기 · 투명도
+//   0%   (0, 0)               0°        0.4   1
+//   30%  (dx, dy)             rot×.5    1     1    ← 0~30%  bezier(.1,.8,.3,1)
+//   75%  (dx×1.1, dy+80)      rot×.8    .95   1    ← 30~75% bezier(.4,0,.8,.6)
+//   100% (dx×1.15, dy+120)    rot       .9    0    ← 75~100% linear
+static let burst = UnitCurve.bezier(startControlPoint: .init(x: 0.1, y: 0.8), endControlPoint: .init(x: 0.3, y: 1))
+static let drop  = UnitCurve.bezier(startControlPoint: .init(x: 0.4, y: 0),   endControlPoint: .init(x: 0.8, y: 0.6))
+TimelineView(.animation) { tl in Canvas { ctx, _ in /* 조각마다 frame(at: t)로 그리기 */ } }</code></pre></article><article class="m v7" id="m34" data-impl="sw rv">
 <div class="desc"><div class="hd"><span class="no">34</span><h3>팝업 확인 → 성공 홈</h3></div>
 <p class="trig">성공 팝업 ‘확인’</p><ul><li>버튼 눌림 · 딤 420ms 사라짐(120ms 늦게)</li><li>팝업 꼬끼가 작아지며 구석 꼬끼 자리로 (scale .22 → .18 · 520ms standard)</li><li>꼬끼 축하 자세(state 2) + cheer</li><li>v7: 하늘색 빛이 인증시간과 같은 방식으로 꼬끼에서 원형으로 퍼져요 · 빨강은 300ms 늦게 사라짐</li><li>다른 멤버 카드는 그대로 (움직임 없음)</li><li>배너 −10 → 190 · 620ms accelerate · 150ms 늦게 · ‘4일 → 5일 연속 성공’</li></ul><div class="tags"><span class="tag sw">SwiftUI</span><span class="tag rv">Rive</span><span class="scr">HOME-05-003 성공</span></div></div>
 <pre class="code"><code>withAnimation(Motion.standard(Motion.long1)) { popupScale = 0.18; popupAt = kkokkiCenter }
