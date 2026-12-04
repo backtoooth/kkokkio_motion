@@ -1,0 +1,501 @@
+<title>꼬끼오 모션 목록</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work — 개발 전달용 모션 명세
+   IDEA 앱의 하루 흐름 순서대로 넘기는 모션 카드 묶음 (꼬끼오 노랑 표지)
+   PICTURE 흐름 지도: 여섯 구간 막대에 모션 수와 번호 범위
+   COLOUR 흰 바탕 · 먹 #111 · 꼬끼오 노랑 #FFED76 · 빨강 #D02223(v7 표시) · 하늘 #83C8F3(Rive)
+   TYPE IBM Plex Sans KR + JetBrains Mono
+   LAYOUT 노랑 머리띠에 제목·요약, 아래 흐름 지도 / 각 모션은 설명 왼쪽 · 코드 오른쪽, 폰에서는 위아래 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#5f5f5f,#a9a9a9);--line:light-dark(#e6e6e6,#2b2b2b);--yel:#FFED76;--yelink:#3d3608;--red:light-dark(#D02223,#ff6b6b);--sky:light-dark(#2f86c0,#83C8F3);--code:light-dark(#f6f5ef,#1b1b1b);--chip:light-dark(#f1f1f1,#242424)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans KR',system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--yel);color:var(--yelink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 40px);padding-bottom:28px}
+.top h1{margin:0;font-size:clamp(32px,5vw,48px);line-height:1.08;letter-spacing:-.02em;font-weight:700;color:#111}
+.top p{margin:10px 0 0;max-width:62ch;font-size:16px}
+.sum{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:15px}
+.sum b{font-size:22px;color:#111;margin-right:4px}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:22px}
+.st{display:flex;flex-direction:column;gap:2px;padding:12px 12px 10px;background:#111;color:#fff;border-radius:12px;text-decoration:none}
+.st b{font-size:28px;line-height:1;color:var(--yel)}.st span{font-size:14px;font-weight:500;line-height:1.35}.st i{font-style:normal;font-size:13px;color:#bdbdbd;font-family:'JetBrains Mono',monospace}
+.st:hover{background:#2a2a2a}
+.filters{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+body::before{content:'';position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.filters .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fb{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:36px;cursor:pointer}
+.fb[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fb:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.fl{margin-left:auto;font-size:14px;color:var(--mut)}
+.shared{padding-block:28px 8px}
+.shared h2,.gh h2{margin:0;font-size:24px;letter-spacing:-.01em;line-height:1.2}
+.shared>.wrap>p,.gh p{margin:4px 0 0;color:var(--mut);font-size:15px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:14px}
+.tok{width:100%;border-collapse:collapse;font-size:14px;margin-top:14px}
+.tok th,.tok td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}.tok td:nth-child(2){font-family:'JetBrains Mono',monospace;white-space:nowrap}
+.scroll{overflow-x:auto}
+.grp{padding-block:28px 4px}
+.gh{padding-bottom:6px;border-bottom:2px solid var(--ink);margin-bottom:4px}
+.m{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.m[hidden]{display:none}
+.hd{display:flex;gap:10px;align-items:baseline}
+.no{flex:none;font-family:'JetBrains Mono',monospace;font-weight:600;font-size:14px;background:var(--yel);color:#111;border-radius:6px;padding:1px 7px}
+.m.v7 .no{background:var(--red);color:#fff}
+.m h3{margin:0;font-size:19px;line-height:1.3}
+.trig{margin:6px 0 0;color:var(--mut);font-size:15px}
+.m ul{margin:8px 0 0;padding-left:18px;font-size:15px}.m li{margin:2px 0}
+.m li code,.shared code{font-family:'JetBrains Mono',monospace;font-size:13px;background:var(--chip);padding:0 4px;border-radius:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.tag{font-size:13px;font-weight:500;border-radius:6px;padding:1px 8px;border:1px solid currentColor}
+.tag.sw{color:var(--ink)}.tag.rv{color:var(--sky)}.tag.ca{color:var(--red)}
+.scr{font-size:13px;color:var(--mut);font-family:'JetBrains Mono',monospace}
+pre.code{margin:0;background:var(--code);border-radius:10px;padding:14px 16px;font:13px/1.55 'JetBrains Mono',monospace;overflow-x:auto;white-space:pre;align-self:start}
+.legend{font-size:14px;color:var(--mut);margin-top:10px}.legend span{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin:0 4px 0 10px}
+footer{padding-block:28px 40px;color:var(--mut);font-size:14px}
+@media(max-width:900px){.m{grid-template-columns:minmax(0,1fr);gap:10px}.two{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html{scroll-behavior:smooth}
+</style>
+<header class="top band"><div class="wrap">
+<h1>꼬끼오 하루 흐름 모션 목록</h1>
+<p>프로토타입 v7에 쓰인 모션과 화면 전환 42개를 흐름 순서대로 모았어요. 항목마다 값(시간 · 곡선 · 크기)과 iOS 구현 코드를 함께 적었어요. 모든 모션은 SwiftUI · Rive(rive-ios) · Core Animation 코드로 만들 수 있어요.</p>
+<div class="sum"><span><b>42</b>모션</span><span><b>39</b>SwiftUI</span><span><b>11</b>Rive</span><span><b>1</b>Core Animation</span></div>
+<nav class="strip" aria-label="흐름 구간"><a class="st" href="#g0"><b>13</b><span>홈 공통</span><i>1–13</i></a><a class="st" href="#g1"><b>5</b><span>대기 → 인증시간 → 시스템 알람</span><i>14–18</i></a><a class="st" href="#g2"><b>3</b><span>미루기</span><i>19–21</i></a><a class="st" href="#g3"><b>9</b><span>미션 안내 · 촬영 · 사진 확인</span><i>22–30</i></a><a class="st" href="#g4"><b>8</b><span>결과 · 자정</span><i>31–38</i></a><a class="st" href="#g5"><b>4</b><span>갈래: 알람 꺼짐 · 권한</span><i>39–42</i></a></nav>
+</div></header>
+<div class="filters band"><div class="wrap" role="group" aria-label="구현 방식">
+<button class="fb" type="button" data-f="all" aria-pressed="true">전체</button><button class="fb" type="button" data-f="sw" aria-pressed="false">SwiftUI</button><button class="fb" type="button" data-f="rv" aria-pressed="false">Rive</button><button class="fb" type="button" data-f="ca" aria-pressed="false">Core Animation</button><button class="fb" type="button" data-f="v7" aria-pressed="false">v7에서 바뀐 것</button>
+<span class="fl" id="fl" aria-live="polite">42개</span></div></div>
+<main class="band"><div class="wrap">
+<section class="shared" id="shared"><h2>공통 값 · 공통 코드</h2><p>아래 모든 코드가 이 두 파일을 써요. 시간과 곡선은 웹 프로토타입의 <code>T</code> · <code>EASE</code>와 같아요.</p>
+<div class="scroll"><table class="tok"><thead><tr><th>이름</th><th>값</th><th>쓰는 곳</th></tr></thead><tbody>
+<tr><td>short1 · short2</td><td>150 · 220ms</td><td>눌림, 사라짐, 글자 교차</td></tr>
+<tr><td>medium1 · medium2</td><td>300 · 420ms</td><td>말풍선, 아이콘 등장, 카드 바뀜, 딤</td></tr>
+<tr><td>long1 · long2</td><td>520 · 620ms</td><td>팝업, 화면 크기 전환, 배너</td></tr>
+<tr><td>extraLong2 · 3</td><td>1400 · 1800ms</td><td>배경 빛 퍼짐</td></tr>
+<tr><td>standard</td><td>cubic-bezier(.65, 0, .35, 1)</td><td>자리 · 크기가 바뀌는 전환</td></tr>
+<tr><td>decelerate</td><td>cubic-bezier(.2, .8, .2, 1)</td><td>들어오기</td></tr>
+<tr><td>accelerate</td><td>cubic-bezier(.5, 0, .75, 0)</td><td>나가기</td></tr>
+<tr><td>overshoot</td><td>cubic-bezier(.3, 1.45, .5, 1)</td><td>톡 튀어나오기</td></tr>
+</tbody></table></div>
+<div class="two"><pre class="code"><code>// Motion.swift — 웹 프로토타입과 같은 값이에요 (T · EASE)
+import SwiftUI
+
+enum Motion {
+    static let short1 = 0.15, short2 = 0.22, medium1 = 0.30, medium2 = 0.42
+    static let long1 = 0.52, long2 = 0.62, extraLong1 = 1.0, extraLong2 = 1.4, extraLong3 = 1.8
+
+    static func standard(_ d: Double)   -&gt; Animation { .timingCurve(0.65, 0, 0.35, 1, duration: d) }
+    static func decelerate(_ d: Double) -&gt; Animation { .timingCurve(0.2, 0.8, 0.2, 1, duration: d) }
+    static func accelerate(_ d: Double) -&gt; Animation { .timingCurve(0.5, 0, 0.75, 0, duration: d) }
+    static func overshoot(_ d: Double)  -&gt; Animation { .timingCurve(0.3, 1.45, 0.5, 1, duration: d) }
+}
+
+// 팝업 · 아이콘 등장: scale from → peak(70%) → 1
+extension AnyTransition {
+    static func popIn(from: CGFloat, peak: CGFloat = 1.08, duration: Double = Motion.long1,
+                      delay: Double = 0) -&gt; AnyTransition {
+        .modifier(active: PopScale(s: from, o: 0), identity: PopScale(s: 1, o: 1))
+            .animation(.timingCurve(0.3, 1.45, 0.5, 1, duration: duration).delay(delay))
+    }
+}
+struct PopScale: ViewModifier { let s: CGFloat; let o: Double
+    func body(content: Content) -&gt; some View { content.scaleEffect(s).opacity(o) } }
+
+// 동작 줄이기: 모든 이동 · 크기 모션을 120ms 이하 페이드로
+@Environment(\.accessibilityReduceMotion) var reduceMotion</code></pre><pre class="code"><code>// Kkokki.swift — rive-ios 데이터 바인딩 (ViewModel 자동 바인딩)
+import RiveRuntime
+
+@MainActor final class Kkokki: ObservableObject {
+    enum Pose: Float { case home = 0, wake, success, off, fail }
+    let rive = RiveViewModel(fileName: &quot;kk_kkokki_v04&quot;,
+                             stateMachineName: &quot;State Machine 1&quot;,
+                             artboardName: &quot;Kkokki&quot;)          // 140×170 · 캐릭터 (34, 50) 72×110
+    private var vm: RiveDataBindingViewModel.Instance?
+    var onTapped: () -&gt; Void = {}
+
+    init() {
+        rive.riveModel?.enableAutoBind { [weak self] instance in
+            self?.vm = instance
+            instance.triggerProperty(fromPath: &quot;tapped&quot;)?.addListener { self?.onTapped() }
+        }
+    }
+    func set(_ p: Pose)       { vm?.numberProperty(fromPath: &quot;state&quot;)?.value = p.rawValue }
+    func cheer()              { vm?.triggerProperty(fromPath: &quot;cheer&quot;)?.trigger() }   // 대기·깨우기: crowed · 축하: cheered
+    func talk()               { vm?.triggerProperty(fromPath: &quot;talk&quot;)?.trigger() }
+    func tap()                { vm?.triggerProperty(fromPath: &quot;tap&quot;)?.trigger() }
+    func setSpeed(_ s: Float) { vm?.numberProperty(fromPath: &quot;speed&quot;)?.value = s }
+    func waitShown(_ p: Pose, timeout: Double) async { /* shown == state 가 될 때까지 (리스너) */ }
+}
+// 화면: 홈 (311, 62) 72×110 자리에 140×170 캔버스를 (−34, −50) 밀어서 놓아요
+kkokki.rive.view().frame(width: 140, height: 170).offset(x: -34, y: -50)</code></pre></div>
+<p class="legend">번호 색<span style="background:var(--yel)"></span>v6와 같음<span style="background:var(--red)"></span>v7에서 바뀜</p>
+</section>
+<section class="grp" id="g0"><div class="gh"><h2>홈 공통</h2><p>대기 · 인증시간 · 성공 · 실패 · 알람 꺼짐 홈 어디서나 같은 모양으로 써요</p></div><article class="m" id="m1" data-impl="rv">
+<div class="desc"><div class="hd"><span class="no">1</span><h3>꼬끼 상태 전환</h3></div>
+<p class="trig">화면 상태가 바뀔 때 (대기 0 · 깨우기 1 · 축하 2 · 조는 3 · 시무룩 4)</p><ul><li>앱은 ViewModel <code>state</code> 숫자만 바꿔요</li><li>웅크림 → 먼지 → 새 자세는 Rive 안의 전환 그대로</li><li><code>shown</code>이 새 값이 되면(최대 2초) 520ms 쉬고 다음 모션으로</li></ul><div class="tags"><span class="tag rv">Rive</span><span class="scr">HOME-01 · 05</span></div></div>
+<pre class="code"><code>// 꼬끼: kk_kkokki_v04.riv · 아트보드 Kkokki(140×170) · State Machine 1
+func swapPose(_ pose: Kkokki.Pose) async {
+    kkokki.set(pose)                               // state = 0…4
+    await kkokki.waitShown(pose, timeout: 2.0)     // shown == state
+    try? await Task.sleep(for: .seconds(Motion.long1))
+}</code></pre></article><article class="m" id="m2" data-impl="rv">
+<div class="desc"><div class="hd"><span class="no">2</span><h3>꼬끼 탭 → 폴짝 + 다음 대사</h3></div>
+<p class="trig">꼬끼를 눌렀을 때</p><ul><li>폴짝(hopScale)은 Rive가 스스로 해요</li><li>Rive가 <code>tapped</code>를 보내면 앱이 다음 탭 대사로 (1 → 2 → 3(→ 4) → 1)</li><li>전환 중(busy)에는 대사를 바꾸지 않아요</li></ul><div class="tags"><span class="tag rv">Rive</span></div></div>
+<pre class="code"><code>// RiveView가 터치를 받아 tapped 트리거를 내보내요
+kkokki.onTapped = { [weak self] in
+    guard let self, !self.busy else { return }
+    let lines = Lines.taps[pose]!
+    say(lines[tapIndex[pose, default: 0] % lines.count])
+    tapIndex[pose, default: 0] += 1
+}</code></pre></article><article class="m" id="m3" data-impl="sw rv">
+<div class="desc"><div class="hd"><span class="no">3</span><h3>말풍선 대사 바뀜</h3></div>
+<p class="trig">대사가 바뀔 때마다 (탭 · 상태 전환 · 3.2초 뒤 기본 대사로 복귀)</p><ul><li>scale .86 → 1.06(60%) → 1 · opacity .6 → 1</li><li>300ms · overshoot</li><li>동시에 Rive <code>talk</code> 트리거(부리 움직임)</li></ul><div class="tags"><span class="tag sw">SwiftUI</span><span class="tag rv">Rive</span></div></div>
+<pre class="code"><code>Bubble(text: line)
+    .keyframeAnimator(initialValue: BubbleKF(), trigger: line) { v, k in
+        v.scaleEffect(k.scale).opacity(k.opacity)
+    } keyframes: { _ in
+        KeyframeTrack(\.scale) {
+            CubicKeyframe(0.86, duration: 0)
+            CubicKeyframe(1.06, duration: Motion.medium1 * 0.6)
+            CubicKeyframe(1.00, duration: Motion.medium1 * 0.4)
+        }
+        KeyframeTrack(\.opacity) { LinearKeyframe(0.6, duration: 0); LinearKeyframe(1, duration: Motion.medium1 * 0.6) }
+    }
+    .onChange(of: line) { kkokki.talk() }</code></pre></article><article class="m" id="m4" data-impl="sw">
+<div class="desc"><div class="hd"><span class="no">4</span><h3>말풍선 강조 (pulse)</h3></div>
+<p class="trig">인증시간이 되었을 때 · 카메라를 X로 닫았을 때</p><ul><li>translateY 0 → −3 → 0 · scale 1 → 1.04 → 1 (35%)</li><li>420ms · overshoot</li></ul><div class="tags"><span class="tag sw">SwiftUI</span></div></div>
+<pre class="code"><code>.keyframeAnimator(initialValue: Pulse(), trigger: pulseCount) { v, k in
+    v.offset(y: k.y).scaleEffect(k.s)
+} keyframes: { _ in
+    KeyframeTrack(\.y) { CubicKeyframe(-3, duration: 0.147); CubicKeyframe(0, duration: 0.273) }
+    KeyframeTrack(\.s) { CubicKeyframe(1.04, duration: 0.147); CubicKeyframe(1, duration: 0.273) }
+}</code></pre></article><article class="m" id="m5" data-impl="sw">
+<div class="desc"><div class="hd"><span class="no">5</span><h3>배경 빛 원형 퍼짐</h3></div>
+<p class="trig">배경 색이 바뀌는 모든 순간 (인증시간 · 성공 · 실패는 꼬끼에서, 알람 꺼짐 · 권한은 종 아이콘에서, 자정은 시계에서)</p><ul><li>새 배경 층을 원형 마스크로 반지름 0 → 1100pt</li><li>1800ms · standard (권한 꺼짐만 1400ms)</li><li>이전 배경은 같은 길이로 opacity 1 → 0, 300ms 늦게</li></ul><div class="tags"><span class="tag sw">SwiftUI</span></div></div>
+<pre class="code"><code>struct Spread: ViewModifier {
+    let origin: CGPoint; var progress: CGFloat           // 0 → 1
+    func body(content: Content) -&gt; some View {
+        content.mask {
+            Circle().frame(width: 2200 * progress, height: 2200 * progress)
+                .position(origin)
+        }
+    }
+}
+// 사용: 꼬끼 중심에서
+withAnimation(Motion.standard(Motion.extraLong3)) { successBG = 1 }
+withAnimation(Motion.standard(Motion.extraLong3).delay(0.3)) { wakeBGOpacity = 0 }</code></pre></article><article class="m" id="m6" data-impl="sw">
+<div class="desc"><div class="hd"><span class="no">6</span><h3>배경 빛 숨쉬기</h3></div>
+<p class="trig">알람 꺼짐 홈 · 실패 홈에 머무는 동안</p><ul><li>Figma Background Glow 281×228 @ (175, 38) · 레이어 블러 100</li><li>scale 1 → 1.06 → 1 · opacity 1 → .8 → 1</li><li>알람 꺼짐 8.4초 · 실패 5.2초 · ease-in-out 반복</li></ul><div class="tags"><span class="tag sw">SwiftUI</span></div></div>
+<pre class="code"><code>Ellipse().fill(Color(hex: 0xFFB176).opacity(0.4))         // 꺼짐: #BABABA 40%
+    .frame(width: 281, height: 228).blur(radius: 50)
+    .phaseAnimator([false, true]) { v, up in
+        v.scaleEffect(up ? 1.06 : 1).opacity(up ? 0.8 : 1)
+    } animation: { _ in .easeInOut(duration: 5.2 / 2) }</code></pre></article><article class="m" id="m7" data-impl="sw">
+<div class="desc"><div class="hd"><span class="no">7</span><h3>성공 배경 흐름</h3></div>
+<p class="trig">성공 홈에 머무는 동안</p><ul><li>Figma 2121:9288 Glow 1·2 (#83C8F3 → #F9F2C2 · 블러 100) 위에 사인 곡선 이동</li><li>위: 이동 70·45pt(7 · 8.5초) · 회전 ±45°(9초) · 크기 ±0.2(5.5초)</li><li>아래: 이동 90·60pt(8.5 · 10.5초) · 회전 ±35°(11초) · 크기 ±0.16(6.5초)</li><li>자정 전에 서서히 멈춰요</li></ul><div class="tags"><span class="tag sw">SwiftUI</span></div></div>
+<pre class="code"><code>TimelineView(.animation) { tl in
+    let t = tl.date.timeIntervalSinceReferenceDate
+    GlowTop().drift(t, dx: 70, dy: 45, px: 7, py: 8.5, rot: 45, pr: 9, s: 0.2, ps: 5.5, phase: 0)
+    GlowBottom().drift(t, dx: 90, dy: 60, px: 8.5, py: 10.5, rot: 35, pr: 11, s: 0.16, ps: 6.5, phase: 2.1)
+}
+extension View {
+    func drift(_ t: Double, dx: Double, dy: Double, px: Double, py: Double,
+               rot: Double, pr: Double, s: Double, ps: Double, phase: Double) -&gt; some View {
+        let tt = t + phase * 10, τ = Double.pi * 2
+        return offset(x: sin(tt * τ / px) * dx, y: sin(tt * τ / py + 1.3) * dy)
+            .rotationEffect(.degrees(sin(tt * τ / pr + phase) * rot))
+            .scaleEffect(1 + sin(tt * τ / ps + phase * 2) * s)
+    }
+}</code></pre></article><article class="m v7" id="m8" data-impl="sw">
+<div class="desc"><div class="hd"><span class="no">8</span><h3>멤버 카드 바뀜</h3></div>
+<p class="trig">내 카드: 사진 꽂힘 · 실패 얼굴 / 다른 멤버: 결과 홈에서 오늘 결과 (v7)</p><ul><li>opacity 1 → 0 220ms → 내용 바꿈 → scale 1.04 → 1 · opacity 0 → 1 420ms decelerate</li><li>다른 멤버 카드는 200ms 뒤부터 60ms 간격으로 차례로</li><li>v7: 결과 홈에서 다른 멤버 카드도 Figma 성공·실패 홈대로 (1 done · 2 missed · 4~6 done · 7 missed)</li></ul><div class="tags"><span class="tag sw">SwiftUI</span></div></div>
+<pre class="code"><code>MemberCard(status: status)
+    .id(status)                                     // 바뀌면 새 뷰로 교체
+    .transition(.asymmetric(
+        insertion: .opacity.combined(with: .scale(scale: 1.04))
+                   .animation(Motion.decelerate(Motion.medium2).delay(Motion.short2)),
+        removal: .opacity.animation(.linear(duration: Motion.short2))))
+// 다른 멤버: index별 지연
+.animation(Motion.decelerate(Motion.medium2).delay(0.2 + Double(i) * 0.06), value: status)</code></pre></article><article class="m" id="m9" data-impl="sw">
+<div class="desc"><div class="hd"><span class="no">9</span><h3>버튼 눌림</h3></div>
+<p class="trig">미션 시작하기 · 3분 미루기 · 끄기 · 인증하기 · 확인 · 사진 찍기</p><ul><li>scale 1 → .96 → 1 (사진 찍기 .92 · 인증하기 .95 · 끄기 .95)</li><li>220ms</li></ul><div class="tags"><span class="tag sw">SwiftUI</span></div></div>
+<pre class="code"><code>struct PressScale: ButtonStyle {
+    var scale: CGFloat = 0.96
+    func makeBody(configuration: Configuration) -&gt; some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? scale : 1)
+            .animation(.easeOut(duration: Motion.short2 / 2), value: configuration.isPressed)
+    }
+}</code></pre></article><article class="m" id="m10" data-impl="sw">
+<div class="desc"><div class="hd"><span class="no">10</span><h3>GroupTitle 눌림 (DQA-50)</h3></div>
+<p class="trig">홈 ‘갓생살기모임’ · 카메라 ‘알람 소리 끄기’</p><ul><li>눌림: 바탕 #E8E8E8 · 좌우 여백 4 · 아이콘 18 → 16 · 글자 22 → 20</li><li>눌릴 때 150ms decelerate · 떼어질 때 220ms</li><li>짧게 톡 눌러도 눌린 모양을 최소 240ms 보여 준 뒤 action 실행</li><li>보이는 높이 37 · 누르는 영역 44</li></ul><div class="tags"><span class="tag sw">SwiftUI</span></div></div>
+<pre class="code"><code>struct GroupTitleStyle: ButtonStyle {
+    @State private var held = false
+    func makeBody(configuration: Configuration) -&gt; some View {
+        let on = configuration.isPressed || held
+        configuration.label
+            .font(.okDanDan(on ? 20 : 22))
+            .padding(.horizontal, on ? 4 : 0).padding(.vertical, 8)
+            .background(on ? Color(hex: 0xE8E8E8) : .clear, in: .rect(cornerRadius: 6))
+            .animation(on ? Motion.decelerate(Motion.short1) : .easeOut(duration: Motion.short2), value: on)
+            .contentShape(Rectangle().inset(by: -4))
+            .onChange(of: configuration.isPressed) { _, p in
+                if p { held = true; Task { try? await Task.sleep(for: .milliseconds(240)); held = false } }
+            }
+    }
+}
+// action은 Button 안에서 240ms 지난 뒤 실행해요</code></pre></article><article class="m" id="m11" data-impl="sw">
+<div class="desc"><div class="hd"><span class="no">11</span><h3>종 흔들림 → 종 바뀜</h3></div>
+<p class="trig">알람 끄기·켜기 · 권한 꺼짐 · 알람 소리 끄기·켜기</p><ul><li>rotate 0 → −16° → 12° → −6° → 0 (420ms)</li><li>이전 아이콘 scale .6 · opacity 0 (150ms accelerate)</li><li>새 아이콘 scale .6 → 1.15 → 1 (300ms overshoot · 120ms 늦게)</li></ul><div class="tags"><span class="tag sw">SwiftUI</span></div></div>
+<pre class="code"><code>Image(on ? &quot;bell&quot; : &quot;bell-off-disabled&quot;)
+    .keyframeAnimator(initialValue: 0.0, trigger: ringCount) { v, a in v.rotationEffect(.degrees(a)) }
+        keyframes: { _ in KeyframeTrack {
+            CubicKeyframe(-16, duration: 0.105); CubicKeyframe(12, duration: 0.105)
+            CubicKeyframe(-6, duration: 0.105);  CubicKeyframe(0, duration: 0.105) } }
+    .contentTransition(.identity)
+    .transition(.asymmetric(
+        insertion: .scale(scale: 0.6).combined(with: .opacity)
+                   .animation(Motion.overshoot(Motion.medium1).delay(0.12)),
+        removal: .scale(scale: 0.6).combined(with: .opacity).animation(Motion.accelerate(Motion.short1))))</code></pre></article><article class="m" id="m12" data-impl="sw">
+<div class="desc"><div class="hd"><span class="no">12</span><h3>미션 CTA 테두리 빛줄기 (BorderSweep)</h3></div>
+<p class="trig">미션 시작하기 버튼이 보이는 동안 · 누를 때까지</p><ul><li>4.04초 주기: 0.63초에 scale 1 → 1.025(80ms decelerate)</li><li>0.93초부터 1.6초 동안 흰 빛줄기 2pt가 시계 방향 1.33바퀴(둘레의 28%)</li><li>2.89초에 1.025 → 1(80ms standard)</li></ul><div class="tags"><span class="tag sw">SwiftUI</span></div></div>
+<pre class="code"><code>// 기존 BorderSweep.swift 그대로 (웹과 같은 SPEC · 같은 계산)
+MissionCTA(&quot;미션 시작하기&quot;)
+    .overlay(BorderSweep(cornerRadius: 32, spec: .e21v2))   // TimelineView + Canvas
+    .scaleEffect(BorderSweep.scale(at: elapsed))</code></pre></article><article class="m" id="m13" data-impl="sw">
+<div class="desc"><div class="hd"><span class="no">13</span><h3>배너 떠 있기</h3></div>
+<p class="trig">인증시간 홈의 빨간 배너</p><ul><li>translateY 0 → −6 → 0</li><li>2.4초 · ease-in-out 반복</li><li>‘사진 찍기’ 버튼은 2.4초마다 1 → 1.04 + 흰 빛 고리 0 → 14pt</li></ul><div class="tags"><span class="tag sw">SwiftUI</span></div></div>
+<pre class="code"><code>MissionBanner()
+    .phaseAnimator([0, -6]) { v, y in v.offset(y: y) }
+        animation: { _ in .easeInOut(duration: 1.2) }</code></pre></article></section><section class="grp" id="g1"><div class="gh"><h2>대기 → 인증시간 → 시스템 알람</h2><p>HOME-01 → HOME-05 → T16</p></div><article class="m" id="m14" data-impl="sw">
+<div class="desc"><div class="hd"><span class="no">14</span><h3>시계 · 남은 시간</h3></div>
+<p class="trig">6:58 → 6:59 → 7:00</p><ul><li>1분마다 시계 숫자와 말풍선 ‘다음 알람까지 N분’이 바뀌어요 (프로토타입은 420ms 간격)</li></ul><div class="tags"><span class="tag sw">SwiftUI</span></div></div>
+<pre class="code"><code>Text(time, format: .dateTime.hour().minute())
+    .contentTransition(.numericText())
+    .animation(Motion.decelerate(Motion.medium1), value: time)</code></pre></article><article class="m" id="m15" data-impl="rv sw">
+<div class="desc"><div class="hd"><span class="no">15</span><h3>인증시간 시작</h3></div>
+<p class="trig">7:00</p><ul><li>① 꼬끼가 먼저 깨우는 자세로 (state 1) + 말풍선 pulse</li><li>② 빨간 빛이 꼬끼 중심에서 퍼져요 (1800ms standard) · 노란 홈은 300ms 늦게 사라짐</li><li>③ 배너 translateY 190 → −8(75%) → 0 · 620ms decelerate · 350ms 늦게 → 떠 있기 시작</li></ul><div class="tags"><span class="tag rv">Rive</span><span class="tag sw">SwiftUI</span><span class="scr">HOME-05-001</span></div></div>
+<pre class="code"><code>await swapPose(.wake); bubble.pulse()
+withAnimation(Motion.standard(Motion.extraLong3)) { wakeBG = 1 }        // Spread(origin: kkokkiCenter)
+withAnimation(Motion.standard(Motion.extraLong3).delay(0.3)) { homeBGOpacity = 0 }
+banner.keyframeAnimator(initialValue: 190.0, trigger: bannerIn) { v, y in v.offset(y: y) } keyframes: { _ in
+    KeyframeTrack { CubicKeyframe(-8, duration: 0.465); CubicKeyframe(0, duration: 0.155) } }  // delay 0.35</code></pre></article><article class="m" id="m16" data-impl="sw">
+<div class="desc"><div class="hd"><span class="no">16</span><h3>시스템 알람 등장</h3></div>
+<p class="trig">7:00 · 미루기 3분이 끝났을 때 (프로토타입 표현 — 실제는 iOS 알람)</p><ul><li>전체 opacity 0 → 1 · 420ms decelerate</li><li>시각 −18 → 0 · 520ms · 80ms 늦게</li><li>‘끄기’ 40 → 0 · 520ms overshoot · 160ms 늦게</li><li>종 ±14° 흔들림 600ms 반복</li></ul><div class="tags"><span class="tag sw">SwiftUI</span></div></div>
+<pre class="code"><code>// 앱 안의 표현이 필요할 때만 (실제 알람은 AlarmKit / 로컬 알림)
+SystemAlarmView()
+    .transition(.opacity.animation(Motion.decelerate(Motion.medium2)))
+Image(&quot;bell&quot;).phaseAnimator([0, -14, 12, 0]) { v, a in v.rotationEffect(.degrees(a)) }
+    animation: { _ in .easeInOut(duration: 0.15) }</code></pre></article><article class="m" id="m17" data-impl="sw">
+<div class="desc"><div class="hd"><span class="no">17</span><h3>알람 끄기 → 기상 미션 시작</h3></div>
+<p class="trig">시스템 알람 ‘끄기’</p><ul><li>하늘색 배경이 ‘끄기’ 자리(r36)에서 화면 전체(r52)로 · 620ms standard</li><li>구석 꼬끼가 가운데로 날아와 커져요 (중간점 거쳐) · 620ms · 120ms 늦게</li><li>큰 꼬끼 .82 → 1.06 → 1 (520ms overshoot · 520ms 늦게)</li><li>번쩍 배경 scale .4 · −25° → 1 (620ms · 560ms 늦게) · 말풍선 .2 · 8° → 1.08 → 1 (520ms · 820ms 늦게)</li><li>버튼 두 개 아래 48 → 0 · 420ms overshoot · 1000 / 1080ms 늦게</li></ul><div class="tags"><span class="tag sw">SwiftUI</span><span class="scr">HOME-02-001</span></div></div>
+<pre class="code"><code>@Namespace var ns
+// 배경: 버튼 프레임 → 전체 화면
+RoundedRectangle(cornerRadius: expanded ? 52 : 36).fill(.sky)
+    .frame(width: expanded ? 402 : stop.width, height: expanded ? 874 : stop.height)
+    .position(expanded ? screenCenter : stop.center)
+    .animation(Motion.standard(Motion.long2), value: expanded)
+// 꼬끼: 홈 구석 → 가운데 (같은 id로 이어 붙이기)
+KkokkiImage().matchedGeometryEffect(id: &quot;kkokki&quot;, in: ns)
+SplashMascot().transition(.popIn(from: 0.82, peak: 1.06, delay: 0.52))</code></pre></article><article class="m" id="m18" data-impl="sw">
+<div class="desc"><div class="hd"><span class="no">18</span><h3>기상 미션 시작 반복</h3></div>
+<p class="trig">미션 시작 화면에 머무는 동안</p><ul><li>꼬끼 몸 흔들기 2.2초 (−2.5° · 2.5° · −2° · 1.5° 뒤 정지) · 볏 · 볏살 · 양팔 따로</li><li>번쩍 배경 ±1.5° · scale 1.04 숨쉬기 3.2초</li><li>말풍선 위아래 6pt 2.8초</li></ul><div class="tags"><span class="tag sw">SwiftUI</span></div></div>
+<pre class="code"><code>SplashMascot()
+    .keyframeAnimator(initialValue: 0.0, repeating: true) { v, a in
+        v.rotationEffect(.degrees(a), anchor: UnitPoint(x: 0.5, y: 0.9))
+    } keyframes: { _ in KeyframeTrack {
+        CubicKeyframe(-2.5, duration: 0.09); CubicKeyframe(2.5, duration: 0.18)
+        CubicKeyframe(-2, duration: 0.18);   CubicKeyframe(1.5, duration: 0.18)
+        CubicKeyframe(0, duration: 0.09);    LinearKeyframe(0, duration: 1.48) } }
+SplashBubble().phaseAnimator([0, -6]) { v, y in v.offset(y: y) } animation: { _ in .easeInOut(duration: 1.4) }</code></pre></article></section><section class="grp" id="g2"><div class="gh"><h2>미루기</h2><p>HOME-02-002 · 세 가지 (5분 이상 · 4분 이하 · 3분 이하)</p></div><article class="m v7" id="m19" data-impl="sw">
+<div class="desc"><div class="hd"><span class="no">19</span><h3>3분 미루기 진입</h3></div>
+<p class="trig">‘3분 미루기’</p><ul><li>버튼 눌림 → 미션 시작 버튼들 220ms 사라짐</li><li>위에 흐림 0 → 7pt + 어두운 막 · 420ms decelerate</li><li>라벨 · 숫자 · 문구 16 → 0 · 420ms · 160ms + 70ms 간격</li><li>4분 이하: 경고 아이콘 .3 → 1.15 → 1 (520ms overshoot)</li><li>버튼 40 → 0 · 420ms overshoot · 320ms + 80ms 간격</li><li>v7: 문구를 Figma대로 — ‘인증 시간은 6분 40초 남았어요’ · ‘인증 시간이 3분 밖에 안 남았어요’ · ‘미루면 인증 시간이 1분만 남아요’ · 버튼 ‘미션 시작하기’</li></ul><div class="tags"><span class="tag sw">SwiftUI</span><span class="scr">HOME-02-002</span></div></div>
+<pre class="code"><code>SplashView().blur(radius: snoozing ? 7 : 0)
+    .animation(Motion.decelerate(Motion.medium2), value: snoozing)
+ForEach(Array(lines.enumerated()), id: \.offset) { i, l in
+    l.transition(.move(edge: .bottom).combined(with: .opacity)
+        .animation(Motion.decelerate(Motion.medium2).delay(0.16 + Double(i) * 0.07)))
+}</code></pre></article><article class="m" id="m20" data-impl="sw">
+<div class="desc"><div class="hd"><span class="no">20</span><h3>3분 이하 콩닥</h3></div>
+<p class="trig">남은 인증 시간이 3분 이하일 때 매초</p><ul><li>숫자 scale 1.06 → 1 · 300ms decelerate · 빨간 숫자</li></ul><div class="tags"><span class="tag sw">SwiftUI</span></div></div>
+<pre class="code"><code>Text(remaining.mmss).foregroundStyle(.red)
+    .keyframeAnimator(initialValue: 1.0, trigger: remaining) { v, s in v.scaleEffect(s) } keyframes: { _ in
+        KeyframeTrack { CubicKeyframe(1.06, duration: 0); CubicKeyframe(1, duration: Motion.medium1) } }</code></pre></article><article class="m" id="m21" data-impl="sw">
+<div class="desc"><div class="hd"><span class="no">21</span><h3>미루기 끝 → 미션 시작으로</h3></div>
+<p class="trig">3분이 지나 알람이 다시 울리고 끄면</p><ul><li>흐림 7 → 0 · 420ms standard</li><li>꼬끼 1 → 1.08 → 1 (420ms overshoot)</li><li>버튼 두 개 다시 올라옴 (420ms overshoot · 80ms 간격)</li></ul><div class="tags"><span class="tag sw">SwiftUI</span></div></div>
+<pre class="code"><code>withAnimation(Motion.standard(Motion.medium2)) { snoozing = false }
+mascotBounce += 1   // keyframeAnimator: 1 → 1.08 → 1</code></pre></article></section><section class="grp" id="g3"><div class="gh"><h2>미션 안내 · 촬영 · 사진 확인</h2><p>HOME-02-003 → HOME-03-001 → HOME-04-001</p></div><article class="m" id="m22" data-impl="sw">
+<div class="desc"><div class="hd"><span class="no">22</span><h3>미션 시작하기 → 미션 안내</h3></div>
+<p class="trig">‘미션 시작하기’</p><ul><li>버튼 눌림 → 버튼들 40pt 아래로 220ms accelerate</li><li>말풍선 .6 · −30 사라짐 300ms · 번쩍 배경 scale 1.2 사라짐 420ms</li><li>큰 꼬끼가 일러스트 자리(108, 129 · 190×267)로 줄며 사라짐 · 520ms standard</li><li>미션 일러스트(41, 112 · 321×313) .9 → 1 · 520ms overshoot · 180ms 늦게</li><li>문구 줄마다 14 → 0 (380ms + 70ms) · 카운트다운 600ms · 안내 760ms</li><li>숫자 3 · 2 · 1 매초 scale 1.5 → 1 · opacity .3 → 1 (300ms overshoot)</li></ul><div class="tags"><span class="tag sw">SwiftUI</span><span class="scr">HOME-02-003</span></div></div>
+<pre class="code"><code>// 꼬끼 → 일러스트: 같은 자리에서 교차
+SplashMascot().matchedGeometryEffect(id: &quot;missionArt&quot;, in: ns, isSource: !guide)
+MissionIllustration(kind).matchedGeometryEffect(id: &quot;missionArt&quot;, in: ns, isSource: guide)
+    .transition(.scale(scale: 0.9).combined(with: .opacity)
+        .animation(Motion.overshoot(Motion.long1).delay(0.18)))
+Text(&quot;\(count)&quot;).id(count)
+    .transition(.scale(scale: 1.5).combined(with: .opacity).animation(Motion.overshoot(Motion.medium1)))</code></pre></article><article class="m v7" id="m23" data-impl="sw">
+<div class="desc"><div class="hd"><span class="no">23</span><h3>안내 건너뛰기</h3></div>
+<p class="trig">안내 화면을 눌렀을 때 (‘화면을 누르면 바로 시작해요’)</p><ul><li>숫자 scale .8 · opacity .4 (150ms accelerate) → 바로 촬영 전환</li><li>v7: 안내가 다 나타나기 전에 눌러도 카운트다운 · 안내 문구가 카메라 위에 남지 않게 들어오던 모션을 먼저 멈춰요</li></ul><div class="tags"><span class="tag sw">SwiftUI</span></div></div>
+<pre class="code"><code>.contentShape(Rectangle())
+.onTapGesture {
+    guideTask?.cancel()                           // 3 · 2 · 1 멈춤
+    var t = Transaction(); t.disablesAnimations = false
+    withTransaction(t) { phase = .camera }        // 들어오던 애니메이션은 새 상태로 대체돼요
+}</code></pre></article><article class="m" id="m24" data-impl="sw">
+<div class="desc"><div class="hd"><span class="no">24</span><h3>안내 → 촬영</h3></div>
+<p class="trig">카운트다운 0 · 화면 누르기</p><ul><li>문구 · 카운트다운 · 안내 20pt 아래로 사라짐 · 220ms accelerate · 40ms 간격</li><li>일러스트 카드가 그대로 커져 카메라 화면(6, 145 · 382×509 · r28)이 돼요 · 620ms standard</li><li>일러스트 → 카메라 화면 교차 420ms · 300ms 늦게</li><li>헤더 위에서 −24 → 0 (480ms 늦게) · 시간 막대 옆에서 40 → 0 (520ms) · 셔터 아래에서 60 → 0 (460ms) · 각 520ms overshoot</li></ul><div class="tags"><span class="tag sw">SwiftUI</span><span class="scr">HOME-03-001</span></div></div>
+<pre class="code"><code>CameraPreview()
+    .frame(width: cam ? 382 : 321, height: cam ? 509 : 313)
+    .clipShape(.rect(cornerRadius: cam ? 28 : 0))
+    .position(cam ? CGPoint(x: 197, y: 399.5) : CGPoint(x: 201.5, y: 268.5))
+    .animation(Motion.standard(Motion.long2).delay(0.1), value: cam)
+CameraHeader().transition(.move(edge: .top).combined(with: .opacity)
+    .animation(Motion.overshoot(Motion.long1).delay(0.48)))</code></pre></article><article class="m" id="m25" data-impl="sw rv">
+<div class="desc"><div class="hd"><span class="no">25</span><h3>배너 ‘사진 찍기’ → 바로 촬영</h3></div>
+<p class="trig">인증시간 홈 배너의 ‘사진 찍기’</p><ul><li>버튼 .92 눌림 · 꼬끼 cheer</li><li>배경이 버튼 자리(r10)에서 전체(r52)로 · 620ms standard</li><li>카메라 화면도 버튼 자리에서 커져요 · 620ms · 60ms 늦게</li><li>헤더 · 막대 · 셔터는 ‘안내 → 촬영’과 같아요</li></ul><div class="tags"><span class="tag sw">SwiftUI</span><span class="tag rv">Rive</span></div></div>
+<pre class="code"><code>kkokki.cheer()
+PhotoButton().matchedGeometryEffect(id: &quot;camera&quot;, in: ns, isSource: !cameraOpen)
+CameraPreview().matchedGeometryEffect(id: &quot;camera&quot;, in: ns, isSource: cameraOpen)
+    .animation(Motion.standard(Motion.long2), value: cameraOpen)</code></pre></article><article class="m" id="m26" data-impl="sw rv">
+<div class="desc"><div class="hd"><span class="no">26</span><h3>카메라 닫기</h3></div>
+<p class="trig">카메라 X · 카메라 권한 ‘닫기’</p><ul><li>헤더 · 막대 · 셔터 · 화면 220ms 사라짐</li><li>배경이 ‘사진 찍기’ 버튼 자리로 줄어들어요 · 520ms standard · 120ms 늦게</li><li>배너 다시 떠 있기 · X로 닫으면 꼬끼 cheer + ‘알람은 계속 울린다꼬!’</li></ul><div class="tags"><span class="tag sw">SwiftUI</span><span class="tag rv">Rive</span></div></div>
+<pre class="code"><code>withAnimation(Motion.standard(Motion.long1).delay(0.12)) { cameraOpen = false }   // matchedGeometry 반대로
+if reason == .x { kkokki.cheer(); bubble.pulse() }</code></pre></article><article class="m" id="m27" data-impl="sw">
+<div class="desc"><div class="hd"><span class="no">27</span><h3>알람 소리 끄기 · 켜기</h3></div>
+<p class="trig">카메라 헤더 ‘알람 소리 끄기’</p><ul><li>GroupTitle 눌림(240ms) → 종 흔들림 → 종 바뀜</li><li>종이 바뀌는 순간 글자 150ms 사라짐 → ‘알람 소리 켜기’(#949494) 220ms 나타남</li></ul><div class="tags"><span class="tag sw">SwiftUI</span></div></div>
+<pre class="code"><code>Button { muted.toggle(); ringCount += 1 } label: {
+    Label(muted ? &quot;알람 소리 켜기&quot; : &quot;알람 소리 끄기&quot;, image: muted ? &quot;bell-mute-disabled&quot; : &quot;bell&quot;)
+        .foregroundStyle(muted ? Color(hex: 0x949494) : .primary)
+        .contentTransition(.opacity)
+}.buttonStyle(GroupTitleStyle())</code></pre></article><article class="m" id="m28" data-impl="sw">
+<div class="desc"><div class="hd"><span class="no">28</span><h3>셔터 → 사진 확인</h3></div>
+<p class="trig">셔터</p><ul><li>셔터 안쪽 원 r36 → 30 → 36 (220ms) · 흰 번쩍 0 → .95 → 0 (420ms linear)</li><li>셔터 줄 60pt 아래로 · 시간 막대 위·오른쪽으로 · 헤더 위로 (300ms accelerate)</li><li>카메라 화면이 사진 카드(18, 282 · 366×275)로 줄어요 · 520ms standard</li><li>위 시간 막대 −20 → 0 (420ms overshoot · 260ms 늦게) · 제목 16 → 0 · 버튼 40 → 0 (420ms overshoot)</li></ul><div class="tags"><span class="tag sw">SwiftUI</span><span class="scr">HOME-04-001</span></div></div>
+<pre class="code"><code>Color.white.opacity(flash).allowsHitTesting(false)
+    .onChange(of: shot) { flash = 0.95; withAnimation(.linear(duration: 0.336)) { flash = 0 } }
+PhotoCard()
+    .frame(width: review ? 366 : 382, height: review ? 275 : 509)
+    .position(review ? CGPoint(x: 201, y: 419.5) : CGPoint(x: 197, y: 399.5))
+    .animation(Motion.standard(Motion.long1), value: review)</code></pre></article><article class="m" id="m29" data-impl="sw">
+<div class="desc"><div class="hd"><span class="no">29</span><h3>다시 찍기</h3></div>
+<p class="trig">‘다시 찍기’</p><ul><li>사진 카드 → 카메라 화면 (520ms standard)</li><li>시간 막대 · 헤더 · 셔터 다시 들어옴 (420ms overshoot)</li></ul><div class="tags"><span class="tag sw">SwiftUI</span></div></div>
+<pre class="code"><code>withAnimation(Motion.standard(Motion.long1)) { review = false }
+withAnimation(Motion.overshoot(Motion.medium2).delay(Motion.long1)) { chromeVisible = true }</code></pre></article><article class="m v7" id="m30" data-impl="sw">
+<div class="desc"><div class="hd"><span class="no">30</span><h3>사진 업로드 실패</h3></div>
+<p class="trig">‘인증하기’ → 업로드 실패 (Figma 1163:26180)</p><ul><li>버튼 .95 눌림 → 올리는 중(0.5초)</li><li>제목 8pt 아래로 사라짐 220ms accelerate → 빨간 안내 상자 12 → 0 · 420ms decelerate</li><li>느낌표 아이콘 .4 → 1.15 → 1 (420ms overshoot · 120ms 늦게)</li><li>버튼 글자 교차 → 업로드 아이콘 + ‘다시 인증하기’</li><li>또 실패: 상자 좌우 −6 · 5 · −3 · 0 (420ms standard)</li><li>v7: 버튼에 Figma ActionButton · 업로드 아이콘(24 안의 20×20 · 간격 10)</li></ul><div class="tags"><span class="tag sw">SwiftUI</span><span class="scr">HOME-04-001 실패</span></div></div>
+<pre class="code"><code>if uploadFailed {
+    UploadFailCallout()
+        .transition(.move(edge: .bottom).combined(with: .opacity).animation(Motion.decelerate(Motion.medium2)))
+        .keyframeAnimator(initialValue: 0.0, trigger: retryFailCount) { v, x in v.offset(x: x) } keyframes: { _ in
+            KeyframeTrack { CubicKeyframe(-6, duration: 0.105); CubicKeyframe(5, duration: 0.105)
+                            CubicKeyframe(-3, duration: 0.105); CubicKeyframe(0, duration: 0.105) } }
+}
+ActionButton(uploadFailed ? &quot;다시 인증하기&quot; : &quot;인증하기&quot;, icon: uploadFailed ? &quot;upload&quot; : nil)</code></pre></article></section><section class="grp" id="g4"><div class="gh"><h2>결과 · 자정</h2><p>미션 성공 · 시간 초과 · 실패 홈 · 다음 날</p></div><article class="m" id="m31" data-impl="sw">
+<div class="desc"><div class="hd"><span class="no">31</span><h3>인증하기 → 사진이 내 카드로</h3></div>
+<p class="trig">‘인증하기’</p><ul><li>미션 화면이 걷혀요 (420ms · 120ms 늦게)</li><li>사진이 휘며(−6°) 내 카드 자리로 날아가요 · 620ms standard</li><li>카드 .92 → 1.04 → 1 (420ms overshoot) · 시계 7:05</li></ul><div class="tags"><span class="tag sw">SwiftUI</span></div></div>
+<pre class="code"><code>PhotoThumb().matchedGeometryEffect(id: &quot;myPhoto&quot;, in: ns)
+    .rotationEffect(.degrees(flying ? -6 : 0))
+    .animation(Motion.standard(Motion.long2), value: flying)
+// 카드 도착 뒤
+myCard.keyframeAnimator(initialValue: 0.92, trigger: landed) { v, s in v.scaleEffect(s) } keyframes: { _ in
+    KeyframeTrack { CubicKeyframe(1.04, duration: 0.21); CubicKeyframe(1, duration: 0.21) } }</code></pre></article><article class="m" id="m32" data-impl="sw">
+<div class="desc"><div class="hd"><span class="no">32</span><h3>미션 성공 팝업</h3></div>
+<p class="trig">사진이 꽂힌 뒤 260ms</p><ul><li>딤 bg/overlay/default/enabled (#282828 65%) 300ms</li><li>팝업 꼬끼 · 리본 .3 → 1.08(70%) → 1 · 520ms decelerate</li><li>색종이가 캐릭터 뒤 가운데에서 한 번 터져요</li><li>‘확인’ 6 → 0 · 300ms decelerate · 600ms 늦게</li></ul><div class="tags"><span class="tag sw">SwiftUI</span></div></div>
+<pre class="code"><code>Color(hex: 0x282828).opacity(0.65).ignoresSafeArea()
+    .transition(.opacity.animation(.linear(duration: Motion.medium1)))
+SuccessPopup()
+    .transition(.popIn(from: 0.3, peak: 1.08, duration: Motion.long1))   // 공통 popIn
+ConfettiView(origin: CGPoint(x: 201, y: 372))                         // CAEmitterLayer</code></pre></article><article class="m" id="m33" data-impl="ca">
+<div class="desc"><div class="hd"><span class="no">33</span><h3>색종이</h3></div>
+<p class="trig">미션 성공 팝업이 뜰 때 한 번</p><ul><li>48개 · 노랑 #FFE45C #FFED76 · 하늘 #83C8F3 #9EE7F2 · 빨강 #F52828 #FF8A8B</li><li>8~15pt · 네모 / 길쭉 / 동그라미(30%)</li><li>사방으로 90~210pt 튀었다가 아래로 떨어지며 1.0~1.5초에 사라짐 · 최대 720° 회전</li><li>동작 줄이기 설정이면 생략</li></ul><div class="tags"><span class="tag ca">Core Animation</span></div></div>
+<pre class="code"><code>let e = CAEmitterLayer()
+e.emitterPosition = CGPoint(x: 201, y: 372); e.emitterShape = .point; e.birthRate = 1
+e.emitterCells = colors.map { c in
+    let cell = CAEmitterCell()
+    cell.contents = UIImage(named: &quot;confetti&quot;)?.cgImage; cell.color = c.cgColor
+    cell.birthRate = 48 / Float(colors.count) / 0.05; cell.lifetime = 1.25; cell.lifetimeRange = 0.25
+    cell.velocity = 150; cell.velocityRange = 60; cell.emissionRange = .pi * 2
+    cell.yAcceleration = 260; cell.spin = 4; cell.spinRange = 8
+    cell.scale = 0.5; cell.scaleRange = 0.2; cell.alphaSpeed = -0.7
+    return cell
+}
+DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { e.birthRate = 0 }   // 한 번만</code></pre></article><article class="m v7" id="m34" data-impl="sw rv">
+<div class="desc"><div class="hd"><span class="no">34</span><h3>팝업 확인 → 성공 홈</h3></div>
+<p class="trig">성공 팝업 ‘확인’</p><ul><li>버튼 눌림 · 딤 420ms 사라짐(120ms 늦게)</li><li>팝업 꼬끼가 작아지며 구석 꼬끼 자리로 (scale .22 → .18 · 520ms standard)</li><li>꼬끼 축하 자세(state 2) + cheer</li><li>v7: 하늘색 빛이 인증시간과 같은 방식으로 꼬끼에서 원형으로 퍼져요 · 빨강은 300ms 늦게 사라짐</li><li>v7: 다른 멤버 카드가 오늘 결과로 차례로 바뀌어요</li><li>배너 −10 → 190 · 620ms accelerate · 150ms 늦게 · ‘4일 → 5일 연속 성공’</li></ul><div class="tags"><span class="tag sw">SwiftUI</span><span class="tag rv">Rive</span><span class="scr">HOME-05-003 성공</span></div></div>
+<pre class="code"><code>withAnimation(Motion.standard(Motion.long1)) { popupScale = 0.18; popupAt = kkokkiCenter }
+await swapPose(.success); kkokki.cheer()
+withAnimation(Motion.standard(Motion.extraLong3)) { successBG = 1 }      // Spread(origin: kkokkiCenter)
+withAnimation(Motion.standard(Motion.extraLong3).delay(0.3)) { wakeBGOpacity = 0 }
+others.revealResults()                                                  // 멤버 카드 바뀜
+withAnimation(Motion.accelerate(Motion.long2).delay(0.15)) { bannerVisible = false }</code></pre></article><article class="m" id="m35" data-impl="sw">
+<div class="desc"><div class="hd"><span class="no">35</span><h3>시간 초과</h3></div>
+<p class="trig">10분이 지났을 때 (홈 · 미션 시작 · 미루기 · 안내 · 촬영 · 사진 확인 어디서든)</p><ul><li>남은 시간이 70ms씩 8단계로 00:00까지 줄어요</li><li>배너(또는 촬영·사진 확인 화면의 시간 막대)가 좌우로 떨려요 −6 · 6 · −4 · 3 · 0 (420ms)</li><li>꼬끼 ‘앗… 시간이 지나버렸다꼬’ · 500ms 뒤 팝업</li><li>촬영·사진 확인 중이면 그 화면 위에서 바로 팝업, 아래 화면은 눌리지 않아요</li></ul><div class="tags"><span class="tag sw">SwiftUI</span><span class="scr">HOME-05-002</span></div></div>
+<pre class="code"><code>for k in 1...8 { remaining = from * (1 - Double(k) / 8); try? await Task.sleep(for: .milliseconds(70)) }
+banner.keyframeAnimator(initialValue: 0.0, trigger: timeoutShake) { v, x in v.offset(x: x) } keyframes: { _ in
+    KeyframeTrack { for x in [-6.0, 6, -4, 3, 0] { CubicKeyframe(x, duration: 0.084) } } }</code></pre></article><article class="m" id="m36" data-impl="sw">
+<div class="desc"><div class="hd"><span class="no">36</span><h3>시간 초과 팝업</h3></div>
+<p class="trig">시간 초과 뒤 500ms</p><ul><li>딤 300ms · 팝업 .3 → 1.08 → 1 (520ms decelerate) · 색종이 없음</li><li>머리 위 김: 8pt 아래 · scaleY .7에서 피어올라 −10pt로 사라짐 · 2.2초 반복</li><li>‘확인’ 6 → 0 · 300ms · 100ms 늦게</li></ul><div class="tags"><span class="tag sw">SwiftUI</span><span class="scr">HOME-05-002</span></div></div>
+<pre class="code"><code>FailPopup().transition(.popIn(from: 0.3, peak: 1.08, duration: Motion.long1))
+Image(&quot;failpop-gloom&quot;)
+    .keyframeAnimator(initialValue: Gloom(), repeating: true) { v, k in
+        v.opacity(k.o).offset(y: k.y).scaleEffect(x: 1, y: k.sy, anchor: .bottom)
+    } keyframes: { _ in
+        KeyframeTrack(\.o)  { LinearKeyframe(1, duration: 0.77); LinearKeyframe(1, duration: 0.77); LinearKeyframe(0, duration: 0.66) }
+        KeyframeTrack(\.y)  { CubicKeyframe(0, duration: 0.77); CubicKeyframe(-4, duration: 0.77); CubicKeyframe(-10, duration: 0.66) }
+        KeyframeTrack(\.sy) { CubicKeyframe(1, duration: 0.77); CubicKeyframe(1.04, duration: 0.77); CubicKeyframe(1.1, duration: 0.66) }
+    }</code></pre></article><article class="m v7" id="m37" data-impl="sw rv">
+<div class="desc"><div class="hd"><span class="no">37</span><h3>실패 확인 → 실패 홈</h3></div>
+<p class="trig">시간 초과 팝업 ‘확인’</p><ul><li>팝업 꼬끼가 구석 꼬끼 자리로 (520ms standard) · 딤 사라짐</li><li>촬영 · 사진 확인 위였다면 그 화면도 딤과 함께 걷혀요</li><li>꼬끼 시무룩 자세(state 4)</li><li>v7: 주황 빛이 꼬끼에서 원형으로 번지고 빨강은 300ms 늦게 사라짐</li><li>내 카드 → 실패 얼굴 · 다른 멤버 카드 → 오늘 결과</li><li>배너 내려감 (620ms accelerate)</li></ul><div class="tags"><span class="tag sw">SwiftUI</span><span class="tag rv">Rive</span><span class="scr">HOME-05-003 실패</span></div></div>
+<pre class="code"><code>await swapPose(.fail)
+withAnimation(Motion.standard(Motion.extraLong3)) { failBG = 1 }         // Spread(origin: kkokkiCenter)
+withAnimation(Motion.standard(Motion.extraLong3).delay(0.3)) { wakeBGOpacity = 0 }
+myCard.status = .missed; others.revealResults()</code></pre></article><article class="m" id="m38" data-impl="sw rv">
+<div class="desc"><div class="hd"><span class="no">38</span><h3>자정 → 다음 날</h3></div>
+<p class="trig">24:00</p><ul><li>시계 23:59 → 0:00 · 그동안 꼬끼 속도 ×0.6</li><li>모든 카드 220ms 사라졌다가 기다리는 얼굴로 .96 → 1 (420ms overshoot)</li><li>노란 빛이 시계에서 퍼져요 (1800ms) · 결과 빛은 300ms 늦게 사라짐</li><li>꼬끼 대기 자세(state 0) · ‘다음 알람까지 7시간’</li></ul><div class="tags"><span class="tag sw">SwiftUI</span><span class="tag rv">Rive</span></div></div>
+<pre class="code"><code>kkokki.setSpeed(0.6)
+withAnimation(Motion.standard(Motion.extraLong3)) { homeBG = 1 }         // Spread(origin: clockCenter)
+cards.forEach { $0.status = .waiting }                                  // .transition(.scale(0.96)) overshoot
+await swapPose(.home); kkokki.setSpeed(1)</code></pre></article></section><section class="grp" id="g5"><div class="gh"><h2>갈래: 알람 꺼짐 · 권한</h2><p>HOME-01-001 알람 꺼짐 · 알림 권한 꺼짐 · 카메라 권한 없음</p></div><article class="m v7" id="m39" data-impl="sw rv">
+<div class="desc"><div class="hd"><span class="no">39</span><h3>알람 끄기 · 켜기</h3></div>
+<p class="trig">헤더 ‘갓생살기모임’ (GroupTitle)</p><ul><li>GroupTitle 눌림 240ms → 종 흔들림 → 꺼진 종(#949494)</li><li>v7: 제목 · 시각 · 요일 모두 fg/neutral/default/disabled #949494로 600ms (Figma GroupTitle Alarm=off)</li><li>회색 빛이 종 아이콘에서 퍼져요 1800ms · 노란 홈은 250ms 늦게 사라짐</li><li>500ms 뒤 꼬끼가 조는 자세(state 3) · ‘오늘은 알람 쉬는 날!’</li><li>켜기는 같은 순서로 반대</li></ul><div class="tags"><span class="tag sw">SwiftUI</span><span class="tag rv">Rive</span><span class="scr">HOME-01-001 꺼짐</span></div></div>
+<pre class="code"><code>Button { alarmOn.toggle(); ringCount += 1 } label: {
+    Label(&quot;갓생살기모임&quot;, image: alarmOn ? &quot;bell&quot; : &quot;bell-off-disabled&quot;)
+}
+.buttonStyle(GroupTitleStyle())
+.foregroundStyle(alarmOn ? Color(hex: 0x111111) : Color(hex: 0x949494))
+.animation(.easeInOut(duration: 0.6), value: alarmOn)
+// 배경: Spread(origin: bellCenter) · 꼬끼: swapPose(alarmOn ? .home : .off)</code></pre></article><article class="m" id="m40" data-impl="sw">
+<div class="desc"><div class="hd"><span class="no">40</span><h3>알림 권한 꺼짐</h3></div>
+<p class="trig">알림 권한 없이 앱을 열었을 때</p><ul><li>종 → 꺼진 종 · 회색 빛 1400ms · 말풍선 .86으로 사라짐 220ms · 꼬끼 조는 자세</li><li>빨간 느낌표 아이콘 0 → 1 (300ms overshoot)</li><li>처음 한 번 도움말: 꼭지 .2 → 1 (150ms decelerate) → 몸통 .12 → .6 → 1 (420ms overshoot · 80ms 늦게) → 글자 220ms</li><li>X로 닫으면 반대로 · 아이콘이 3.2초마다 .88로 톡 + 옅은 빨간 원 1 → 2배</li></ul><div class="tags"><span class="tag sw">SwiftUI</span><span class="scr">HOME-01-001 권한</span></div></div>
+<pre class="code"><code>PermIcon().transition(.scale(scale: 0).animation(Motion.overshoot(Motion.medium1)))
+    .phaseAnimator(nudging ? [1, 0.88, 1] : [1]) { v, s in v.scaleEffect(s) }
+        animation: { s in s == 0.88 ? Motion.decelerate(0.15) : Motion.overshoot(0.3) }
+HelpBubble()
+    .transition(.scale(scale: 0.12, anchor: .topTrailing)
+        .animation(Motion.overshoot(Motion.medium2).delay(0.08)))</code></pre></article><article class="m v7" id="m41" data-impl="sw">
+<div class="desc"><div class="hd"><span class="no">41</span><h3>권한 다이얼로그</h3></div>
+<p class="trig">카메라 권한 없음 · 알림 권한 안내</p><ul><li>딤 220ms · 카드 .92 → 1 (300ms overshoot · 60ms 늦게)</li><li>닫기 .96 · 150ms accelerate</li><li>v7: 카메라 권한 없음 화면에는 헤더(X · 알람 소리 끄기)가 없어요 (Figma 1451:15894)</li></ul><div class="tags"><span class="tag sw">SwiftUI</span><span class="scr">HOME-03-001 권한</span></div></div>
+<pre class="code"><code>AlertDialog(title: &quot;카메라 권한이 필요해요&quot;, ...)
+    .transition(.asymmetric(
+        insertion: .scale(scale: 0.92).combined(with: .opacity).animation(Motion.overshoot(Motion.medium1).delay(0.06)),
+        removal: .scale(scale: 0.96).combined(with: .opacity).animation(Motion.accelerate(Motion.short1))))</code></pre></article><article class="m" id="m42" data-impl="sw rv">
+<div class="desc"><div class="hd"><span class="no">42</span><h3>권한 허용 뒤 돌아옴</h3></div>
+<p class="trig">설정에서 허용하고 앱으로 돌아왔을 때</p><ul><li>종 흔들림 → 켜진 종 · 노란 빛이 종에서 1800ms</li><li>꼬끼 대기 자세 + 폴짝(tap) · ‘알림 켜졌다꼬!’</li><li>설정 앱 다녀오는 슬라이드는 프로토타입 표현이에요 (앱에서는 시스템 전환)</li></ul><div class="tags"><span class="tag sw">SwiftUI</span><span class="tag rv">Rive</span></div></div>
+<pre class="code"><code>.onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
+    Task { if await notificationsAuthorized() { await permGranted() } }   // ringBell → Spread → swapPose(.home) → kkokki.tap()
+}</code></pre></article></section>
+<footer>Figma 9kwpeurG8JcSC8bsRQrHOp · 2111:10367 · 1055:27633 · 1600:6510 기준. rive-ios 데이터 바인딩 API 이름은 사용하는 런타임 버전에서 한 번 확인해 주세요. 시스템 알람 화면과 설정 앱 다녀오기는 프로토타입 표현이에요.</footer>
+</div></main>
+<script>{
+const items=[...document.querySelectorAll('.m')],fl=document.getElementById('fl');
+document.querySelectorAll('.fb').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.fb').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  const f=b.dataset.f;let k=0;
+  items.forEach(m=>{const on=f==='all'||(f==='v7'?m.classList.contains('v7'):m.dataset.impl.split(' ').includes(f));m.hidden=!on;if(on)k++;});
+  document.querySelectorAll('.grp').forEach(g=>{g.hidden=!g.querySelector('.m:not([hidden])');});
+  fl.textContent=k+'개';
+}));
+}</script>
