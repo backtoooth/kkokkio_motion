@@ -1,0 +1,7 @@
+name: kk_splash_v01
+main: Splash
+logs:
+  file: build/rive.log
+  problems: build/problems.log
+exclude:
+  - src
