@@ -1,21 +1,21 @@
-# 스플래시 꼬끼 · Rive 버전 · v01
+# 미션 시작 꼬끼 · Rive 버전 · v01
 
-스플래시 화면에서 알람이 울리듯 몸을 흔드는 꼬끼예요. 웹 프로토타입 CSS(`ms-shake` + 부위별 흔들기)를 그대로 Rive 타임라인으로 옮겼어요. `scene.rml`이 원본이고, `.riv`는 여기서 빌드해요. 스크립트(Luau)는 쓰지 않았어요.
+미션 시작 화면(HOME-02-001)에서 알람이 울리듯 몸을 흔드는 꼬끼예요. 웹 프로토타입 CSS(`ms-shake` + 부위별 흔들기)를 그대로 Rive 타임라인으로 옮겼어요. `scene.rml`이 원본이고, `.riv`는 여기서 빌드해요. 스크립트(Luau)는 쓰지 않았어요.
 
-- 앱용 파일: `dist/kk_splash_v01.riv` (`--publish`로 빌드. 스크립트가 없어서 서명할 게 없고, 그대로 앱에서 써요)
-- 원본 그림: `src/splash-mascot-layers.svg` (Figma 1791:6158 ‘기상알림 1’, 283×398) → `rive svg`로 변환한 도형. 레이어 순서 그대로예요
+- 앱용 파일: `dist/kk_mission_start_v01.riv` (`--publish`로 빌드. 스크립트가 없어서 서명할 게 없고, 그대로 앱에서 써요)
+- 원본 그림: `src/mission-start-mascot-layers.svg` (Figma 1791:6158 ‘기상알림 1’, 283×398) → `rive svg`로 변환한 도형. 레이어 순서 그대로예요
 
 ## 파일
 
 | 경로 | 내용 |
 | --- | --- |
-| `scene.rml` | ViewModel `Splash` + 아트보드 2개 |
-| ├ 아트보드 `Splash` (331×446) | **앱이 쓰는 아트보드.** 배경 투명. `Mascot`을 품고, 재생 속도(`speed`)만 연결해요 |
+| `scene.rml` | ViewModel `MissionStart` + 아트보드 2개 |
+| ├ 아트보드 `MissionStart` (331×446) | **앱이 쓰는 아트보드.** 배경 투명. `Mascot`을 품고, 재생 속도(`speed`)만 연결해요 |
 | └ 아트보드 `Mascot` (331×446) | 그림과 모션. 283×398 그림을 (24, 24)에 둬서 회전해도 잘리지 않아요. 타임라인 `Loop`(2.2초 반복), `Rest`(모두 0°), State Machine 1 |
 | `src/` | Figma에서 뽑은 SVG (빌드에는 안 들어가요, `rive.yaml`의 `exclude`) |
-| `rive.yaml` | 프로젝트 이름 `kk_splash_v01`, 기본 아트보드 `Splash` |
+| `rive.yaml` | 프로젝트 이름 `kk_mission_start_v01`, 기본 아트보드 `MissionStart` |
 
-**앱 배치**: 아트보드 `Splash`(331×446)를 화면 **(36, 202)**에 놓으세요. 그림은 아트보드 안 (24, 24)에 있어서 화면 (60, 226)에 와요 — 프로토타입과 같은 자리예요. 크기를 바꾸지 말고 1:1로 그려 주세요.
+**앱 배치**: 아트보드 `MissionStart`(331×446)를 화면 **(36, 202)**에 놓으세요. 그림은 아트보드 안 (24, 24)에 있어서 화면 (60, 226)에 와요 — 프로토타입과 같은 자리예요. 크기를 바꾸지 말고 1:1로 그려 주세요.
 
 ## 동작
 
@@ -40,7 +40,7 @@
 | 다시 true | 쉬는 자세에서 `Loop`를 처음부터 다시 시작 |
 | `reduced` = true | 바로 쉬는 자세, 움직임 없음. `shaking`보다 우선 |
 
-## 앱과 주고받는 값 (ViewModel `Splash` · State Machine `State Machine 1`)
+## 앱과 주고받는 값 (ViewModel `MissionStart` · State Machine `State Machine 1`)
 
 | 이름 | 타입 | 기본값 | 쓰임 |
 | --- | --- | --- | --- |
@@ -48,7 +48,7 @@
 | `reduced` | boolean | false | 동작 줄이기(접근성) 설정이면 true → 쉬는 자세로 고정 |
 | `speed` | number | 1 | 재생 속도 배수. 2면 2배 빠르게. `shaking=false`일 때 220ms 복귀도 같은 배수로 빨라지거나 느려져요 |
 
-앱은 기본 인스턴스(`Default`)를 아트보드 `Splash`의 State Machine 1에 자동 바인딩하면 돼요. `Mascot`은 부모의 데이터를 그대로 이어받아요.
+앱은 기본 인스턴스(`Default`)를 아트보드 `MissionStart`의 State Machine 1에 자동 바인딩하면 돼요. `Mascot`은 부모의 데이터를 그대로 이어받아요.
 
 ## 작업 방법
 
@@ -60,7 +60,7 @@ rive inspect . --summary
 rive . --screenshot=build/on.png --advance=0.27s
 rive . --screenshot=build/off.png --data=shaking=false --advance=1s
 rive . --screenshot=build/reduced.png --data=reduced=true --advance=1s
-rive . --publish --output-dir=dist       # → dist/kk_splash_v01.riv
+rive . --publish --output-dir=dist       # → dist/kk_mission_start_v01.riv
 ```
 
 ## 주의할 점

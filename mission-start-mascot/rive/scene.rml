@@ -1,8 +1,8 @@
 <Rive version="1" kind="fragment">
-    <!-- 스플래시 꼬끼 (Figma 1791:6158 '기상알림 1', src/splash-mascot-layers.svg 283×398 → `rive svg`로 변환) -->
+    <!-- 미션 시작 꼬끼 (HOME-02-001 기상 미션 시작) (Figma 1791:6158 '기상알림 1', src/mission-start-mascot-layers.svg 283×398 → `rive svg`로 변환) -->
 
     <!-- 앱과 주고받는 값: shaking(흔들기), reduced(동작 줄이기), speed(재생 속도) -->
-    <ViewModel defaultInstanceId="0:44" name="Splash" id="0:40">
+    <ViewModel defaultInstanceId="0:44" name="MissionStart" id="0:40">
         <ViewModelPropertyBoolean name="shaking" id="0:41"/>
         <ViewModelPropertyBoolean name="reduced" id="0:42"/>
         <ViewModelPropertyNumber name="speed" id="0:43"/>
@@ -16,7 +16,7 @@
     <ComponentAsset artboardId="0:100" name="Mascot" id="0:99"/>
 
     <!-- 앱이 쓰는 아트보드. 화면 (36, 202)에 놓으면 그림이 (60, 226)에 와요. 배경 투명 -->
-    <Artboard defaultStateMachineId="0:7" viewModelId="0:40" viewModelInstanceId="0:44" styleId="0:5" width="331" height="446" name="Splash" id="0:2">
+    <Artboard defaultStateMachineId="0:7" viewModelId="0:40" viewModelInstanceId="0:44" styleId="0:5" width="331" height="446" name="MissionStart" id="0:2">
         <LayoutComponentStyle name="Artboard Style" id="0:5"/>
 
         <!-- 꼬끼 본체(Mascot 아트보드). 재생 속도 = speed -->
