@@ -123,6 +123,46 @@ pre.code{margin:0;background:var(--code-bg);color:var(--code-fg);border-radius:1
 
 .tag.fig{background:var(--accent);color:#161714}
 
+/* v7 패널: 한눈에 읽히도록 */
+.lead b{color:var(--fg)}
+.now-card{margin:0 0 14px;padding:12px 14px;border-radius:12px;background:var(--chip);font-size:14px;line-height:1.5}
+.now-card b{color:var(--fg)}
+.ctl{display:grid;gap:10px}
+.ctl-row{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:center}
+.ctl-row.seg{display:grid}
+.ctl-row.seg>.btn{justify-self:start}
+.ctl-row.seg{grid-template-columns:92px repeat(auto-fill,minmax(64px,max-content))}
+.ctl-label{font-size:12px;color:var(--muted);font-weight:600}
+.ctl-btns{display:flex;flex-wrap:wrap;gap:6px}
+.btn:disabled{opacity:.4;cursor:default}
+.sec-hint{margin:-4px 0 14px;color:var(--muted);font-size:13px}
+.sec-hint b{color:var(--fg);font-weight:600}
+.steps .tg{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.steps .tg .when{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--chip);color:var(--muted)}
+.steps .ch{font-size:14px;font-weight:500;line-height:1.5}
+.steps li.now .tg .when{background:var(--accent);color:#161714}
+details.more{margin-top:6px}
+details.more>summary{cursor:pointer;font-size:12px;color:var(--muted);font-weight:600;list-style:none;display:inline-flex;align-items:center;gap:4px}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:'▸';transition:transform .15s}
+details.more[open]>summary::before{transform:rotate(90deg)}
+details.more>p{margin:6px 0 0;font-size:13px;color:var(--muted);line-height:1.6}
+details.more>p b{color:var(--fg)}
+details.more>ul{margin-top:8px;font-size:13px}
+.dev-sec details.more{padding:10px 0;border-top:1px solid var(--line);margin:0}
+.dev-sec details.more:first-of-type{border-top:0;padding-top:0}
+.dev-sec details.more>summary{font-size:14px;color:var(--fg)}
+.dev-sec details.more>.note{margin-top:8px}
+ul.changes{list-style:none;margin:0;padding:0;display:grid;gap:0}
+ul.changes li{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+ul.changes li:first-child{border-top:0;padding-top:0}
+ul.changes li span{color:var(--muted)}
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.rules>div{background:var(--chip);border-radius:12px;padding:12px 14px;display:grid;gap:4px}
+.rules b{font-size:14px}
+.rules span{font-size:13px;color:var(--muted);line-height:1.5}
+@media (max-width:520px){.ctl-row{grid-template-columns:1fr}.ctl-row.seg{display:flex;flex-wrap:wrap}.ctl-row.seg .ctl-label{flex-basis:100%}ul.changes li{grid-template-columns:1fr;gap:2px}}
+
 /* v7 배경 그라데이션: Figma 2121:9288 Background Glow 1·2를 그대로 (그라데이션 #83C8F3 → #F9F2C2 · 레이어 블러 100)
    Glow 1: 281×228 @ (175, 38) · Glow 2: 592.7×400, relativeTransform [[-0.9134, 0.4071, 378.05], [0.4071, 0.9134, 422.87]] (좌우 반전 + 156° 회전)
    SVG는 블러 여백 100을 포함한 Figma 내보내기라 위치를 그만큼 당겨 놓았어요 */
@@ -641,28 +681,71 @@ pre.code{margin:0;background:var(--code-bg);color:var(--code-fg);border-radius:1
 
   <div class="panel">
     <header>
-      <div class="eyebrow">화면 전환 프로토타입 v7 (꼬끼 Rive v04 · Figma 화면 재검토 · 결과 배경은 꼬끼에서) · HOME-01 → 05 → 시스템 알람 → 02-001 → (02-002) → 02-003 → 03 → 04 → 05 팝업 → 05 → 01 · 갈래: 미루기 · 카메라 닫기 · 알람 꺼짐 · 권한 없음 · 시간 초과</div>
+      <div class="eyebrow">화면 전환 프로토타입 · v7</div>
       <h1>꼬끼오 하루 흐름</h1>
-      <p class="lead">알람을 기다리는 아침부터 인증에 성공하고 자정이 지나 다음 날이 되기까지, 홈을 하나의 장소로 두고 바뀌는 것만 바꿔요. 변화는 항상 그 원인이 된 곳에서 시작하고, 꼬끼가 먼저 반응한 뒤에 배경과 말풍선이 따라와요.</p>
+      <p class="lead">알람을 기다리는 아침부터 다음 날까지, 홈 한 화면에서 <b>바뀌는 것만</b> 바꿔요. 왼쪽 폰을 직접 눌러 보거나 아래 버튼으로 넘겨 보세요.</p>
     </header>
+
+    <section aria-labelledby="h-now" class="now-sec">
+      <h2 id="h-now">진행하기</h2>
+      <p class="now-card" id="nowText">지금: <b>대기 홈</b> — 알람까지 6분. ‘알람 시각으로’를 누르면 7시로 넘어가요.</p>
+      <div class="ctl">
+        <div class="ctl-row"><span class="ctl-label">다음으로</span><div class="ctl-btns"><button class="btn" id="goAlarm" type="button">⏰ 알람 시각으로 (07:00)</button><button class="btn" id="goMidnight" type="button" disabled>자정으로 (24:00)</button><button class="btn" id="goTimeout" type="button" disabled>⌛ 시간 초과 (10분 지남)</button><button class="btn" id="goSnzEnd" type="button" disabled>⏭ 미루기 타이머 끝내기</button><button class="btn" id="goReset" type="button">처음부터</button></div></div>
+        <div class="ctl-row"><span class="ctl-label">상황 바꾸기</span><div class="ctl-btns"><button class="btn" id="goPerm" type="button">알림 권한 없이 앱 열기</button><button class="btn" id="tglCam" type="button" aria-pressed="false">카메라 권한 없음</button><button class="btn" id="tglUp" type="button" aria-pressed="false">사진 업로드 실패</button></div></div>
+        <div class="seg ctl-row" role="group" aria-label="남은 미션 시간"><span class="ctl-label">남은 미션 시간</span>
+          <button class="btn on" data-left="400" type="button">6:40</button><button class="btn" data-left="240" type="button">4:00</button><button class="btn" data-left="180" type="button">3:00</button>
+        </div>
+        <div class="seg ctl-row" role="group" aria-label="미션 종류"><span class="ctl-label">미션 종류</span>
+          <button class="btn on" data-mission="brush" type="button">양치</button><button class="btn" data-mission="bed" type="button">이불 개기</button><button class="btn" data-mission="water" type="button">물 마시기</button><button class="btn" data-mission="face" type="button">세수</button>
+        </div>
+        <div class="seg ctl-row" role="group" aria-label="전환 속도"><span class="ctl-label">전환 속도</span>
+          <button class="btn on" data-speed="1" type="button">1×</button><button class="btn" data-speed="0.5" type="button">0.5×</button><button class="btn" data-speed="0.25" type="button">0.25×</button>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-steps">
+      <h2 id="h-steps">흐름 한눈에 보기</h2>
+      <p class="sec-hint">지금 보고 있는 단계가 노랗게 표시돼요. 단계마다 <b>무엇이 계기</b>이고 <b>어떤 순서로 바뀌는지</b> 한 줄로 적었어요.</p>
+      <ol class="steps" id="steps">
+        <li data-st="home"><span class="dot">1</span><div><div class="nm">대기 홈<small>HOME-01-001</small></div><div class="tg"><span class="when">계기</span>알람 전</div><div class="ch">노란 빛 · 꼬끼가 숨 쉬며 남은 시간을 알려 줘요</div><details class="more"><summary>자세히</summary><p><b>계기</b> 없음 (알람 전)</p><p>노란 빛, 꼬끼가 숨 쉬며 남은 시간을 알려 줘요.</p></details></div></li>
+        <li data-st="wake"><span class="dot">2</span><div><div class="nm">기상 홈 (인증시간)<small>HOME-05-001</small></div><div class="tg"><span class="when">계기</span>07:00</div><div class="ch">시계 7:00 → 꼬끼 외침 → 빨간 빛이 꼬끼에서 → 인증 배너 올라옴</div><details class="more"><summary>자세히</summary><p><b>계기</b> 시간 — 07:00 도달</p><p>말풍선 숫자가 3·2·1분으로 줄고 시계가 7:00이 되는 순간, 꼬끼가 ‘뿅’ 하고 외치는 자세로 바뀌어요 → 빨간 빛이 꼬끼에게서 퍼져요 → 인증 배너가 탭 바 뒤에서 올라와요.</p></details></div></li>
+        <li data-st="sysalarm"><span class="dot">3</span><div><div class="nm">시스템 알람<small>OS · 프로토타입 표현</small></div><div class="tg"><span class="when">계기</span>07:00 · 미루기 끝</div><div class="ch">OS 알람 → ‘끄기’를 누르면 미션 시작으로</div><details class="more"><summary>자세히</summary><p><b>계기</b> 07:00 (인증시간 홈이 된 직후) · 미루기 타이머가 끝났을 때</p><p>OS 알람이 울려요. ‘끄기’를 누르면 앱이 열리며 미션 시작 화면으로 가요(알람 소리는 미션을 마칠 때까지 계속 울려요).</p></details></div></li>
+        <li data-st="splash"><span class="dot">4</span><div><div class="nm">기상 미션 시작<small>HOME-02-001</small></div><div class="tg"><span class="when">계기</span>알람 ‘끄기’</div><div class="ch">하늘색 빛 → 꼬끼가 가운데로 → 버튼 두 개 올라옴</div><details class="more"><summary>자세히</summary><p><b>계기</b> 시스템 알람 ‘끄기’</p><p>하늘색이 ‘끄기’ 자리에서 퍼지고, 구석의 꼬끼가 가운데로 날아와 외쳐요 → 버튼 두 개가 아래에서 올라와요. 버튼을 누를 때까지 터짐 무늬가 숨 쉬고, 꼬끼가 네 번 흔들고 쉬기를 반복하고, 말풍선이 둥실거려요. ‘미션 시작하기’은 4.04초마다 살짝 커진 뒤 흰 빛줄기가 테두리를 1.33바퀴 돌아요(CTA 강조 E21 v2).</p></details></div></li>
+        <li data-st="guide"><span class="dot">5</span><div><div class="nm">미션 안내<small>HOME-02-003</small></div><div class="tg"><span class="when">계기</span>‘미션 시작하기’</div><div class="ch">꼬끼 → 미션 일러스트 → 3초 카운트다운 (누르면 바로 시작)</div><details class="more"><summary>자세히</summary><p><b>계기</b> ‘미션 시작하기’ 또는 미루기 타이머의 ‘미션 시작하기’</p><p>버튼이 내려가고, 큰 꼬끼가 작아지며 미션 일러스트(양치 · 이불 개기 · 물 마시기 · 세수, 패널에서 선택)가 돼요. 안내 문구 · 3초 카운트다운 · ‘화면을 누르면 바로 시작해요’가 올라와요. X는 없어졌고, 화면 아무 데나 누르면 3초를 기다리지 않고 바로 카메라로 가요.</p></details></div></li>
+        <li data-st="camera"><span class="dot">6</span><div><div class="nm">촬영<small>HOME-03-001</small></div><div class="tg"><span class="when">계기</span>카운트다운 0 · 화면 터치 · 배너 ‘사진 찍기’</div><div class="ch">일러스트가 커져 카메라 → X · 알람 소리 끄기 내려옴</div><details class="more"><summary>자세히</summary><p><b>계기</b> 카운트다운 0 · 화면 터치 · 홈 배너의 ‘사진 찍기’</p><p>일러스트 카드가 커져 카메라 화면이 되고(홈 배너에서 오면 버튼이 그대로 커져요), 위에 X와 ‘알람 소리 끄기’가 내려와요. ‘알람 소리 끄기’는 홈 헤더의 알람 끄기와 똑같이 움직여요: 누르면 작아지며 회색 바탕(pressed), 떼면 종이 흔들리다 꺼진 종으로 톡 바뀌고, 그 순간 글자가 ‘알람 소리켜기’로 바뀌며 아이콘 · 글자 모두 비활성 회색(#949494)이 돼요(Figma 2013:47609). 알람을 끄는 게 아니라 미션 동안 소리만 잠깐 멈춰요.</p></details></div></li>
+        <li data-st="upload"><span class="dot">7</span><div><div class="nm">사진 확인<small>HOME-04-001</small></div><div class="tg"><span class="when">계기</span>셔터</div><div class="ch">찰칵 → 화면이 줄어 사진 카드 → 남은 시간은 위 가로 막대로</div><details class="more"><summary>자세히</summary><p><b>계기</b> 셔터 탭</p><p>찰칵 뒤 화면이 그대로 줄어 사진 카드가 되고, 남은 시간은 위쪽 가로 막대로 옮겨 가요.</p></details></div></li>
+        <li data-st="popup"><span class="dot">8</span><div><div class="nm">미션 성공 팝업<small>HOME-05-001 · 1410:19779</small></div><div class="tg"><span class="when">계기</span>‘인증하기’</div><div class="ch">사진이 내 카드로 → 화면 어두워짐 → 꼬끼 팝업 + 색종이</div><details class="more"><summary>자세히</summary><p><b>계기</b> ‘인증하기’ 탭</p><p>사진 카드가 홈으로 날아가 내 카드(왼쪽 위)에 꽂혀요 → 화면이 어두워지고(bg/overlay 65%) 꼬끼가 ‘오늘 미션 성공!’ 팝업으로 튀어나와요(0.3 → 1.08 → 1, 0.5초) → 같은 순간 노랑·하늘·빨강 색종이가 캐릭터 뒤에서 한 번 터져 1.5초 안에 사라져요 → 0.6초 뒤 확인 버튼.</p></details></div></li>
+        <li data-st="success"><span class="dot">9</span><div><div class="nm">인증 완료 홈 (성공)<small>HOME-05-001</small></div><div class="tg"><span class="when">계기</span>팝업 ‘확인’</div><div class="ch">꼬끼 축하 자세 → 하늘색 빛이 꼬끼에서 → 배너 내려감</div><details class="more"><summary>자세히</summary><p><b>계기</b> 팝업의 ‘확인’</p><p>팝업 꼬끼가 작아지며 구석 제자리로 돌아가 축하 자세가 돼요 → 인증시간과 같은 방식으로 꼬끼에게서 하늘색 빛이 원형으로 퍼져 빨강을 밀어내요 → 배너가 내려가요 → ‘4일 → 5일 연속 성공’.</p></details></div></li>
+        <li data-st="midnight"><span class="dot">10</span><div><div class="nm">다음 날 대기 홈<small>HOME-01-001</small></div><div class="tg"><span class="when">계기</span>24:00</div><div class="ch">시계 0:00 → 노란 빛이 시계에서 → 내 카드 · 꼬끼 대기로</div><details class="more"><summary>자세히</summary><p><b>계기</b> 시간 — 24:00 도달</p><p>그날은 계속 성공(또는 실패) 화면이에요. 상태바 시계가 23:59 → 0:00으로 먼저 넘어가고, 노란 빛이 시계 쪽에서 화면 전체로 번지며 결과 빛이 걷혀요. 내 카드는 다시 기다리는 얼굴이 되고, 꼬끼는 웅크렸다 펴지며 대기 자세로 돌아와요.</p></details></div></li>
+      </ol>
+      <div class="sub-h">갈래</div>
+      <ol class="steps branch">
+        <li data-st="snooze"><span class="dot">M</span><div><div class="nm">미루기 타이머<small>HOME-02-002 · 3가지</small></div><div class="tg"><span class="when">계기</span>‘3분 미루기’</div><div class="ch">흐림 막 → 남은 시간에 따라 문구 3종 → 끝나면 다시 알람</div><details class="more"><summary>자세히</summary><p><b>계기</b> 미션 시작의 ‘3분 미루기’</p><p>미션 화면 위로 흐림(7px)과 어두운 막이 깔리고, 꼬끼의 반복 동작이 멈춰요. 문구는 위에서부터 차례로 올라와요. 남은 미션 시간에 따라 ① 4분 넘게: ‘다음 알람까지 03:00’이 줄고 ‘미션까지 ○ 남았어요’ ② 4분 이하: 경고 아이콘이 톡 튀고 빨간 ‘미루면 미션까지 ○ 남아요!’ · ‘더 이상 미룰 수 없어요’ ③ 3분 이하: 빨간 ‘미션까지 03:00’이 줄고 ‘지금 미루면 오늘 미션은 건너가요’ — 0이 되면 시간 초과예요. ①②는 타이머가 끝나면 시스템 알람이 다시 울려요. ‘미션 시작하기’는 언제든 미션 안내로 가요.</p></details></div></li>
+        <li data-st="camclose"><span class="dot">X</span><div><div class="nm">카메라 닫기<small>HOME-03-001 → HOME-05-001</small></div><div class="tg"><span class="when">계기</span>카메라 X</div><div class="ch">카메라가 ‘사진 찍기’ 버튼으로 줄어 인증시간 홈으로</div><details class="more"><summary>자세히</summary><p><b>계기</b> 카메라의 X</p><p>카메라가 배너의 ‘사진 찍기’ 버튼으로 줄어들어 인증시간 홈으로 가요. 홈은 계속 미션을 안내해요(빨간 빛 · 꼬끼 · 배너 버튼 강조). 배너 버튼을 누르면 바로 촬영으로 가요.</p></details></div></li>
+        <li data-st="off"><span class="dot">A</span><div><div class="nm">알람 꺼짐<small>HOME-01-001 (알람 꺼짐) · 1451:14587</small></div><div class="tg"><span class="when">계기</span>헤더 ‘갓생살기모임’</div><div class="ch">종 · 글자 함께 회색 → 회색 빛이 종에서 → 꼬끼 졸기</div><details class="more"><summary>자세히</summary><p><b>계기</b> 헤더 ‘갓생살기모임’(GroupTitle) 누르기 — 누르는 동안 pressed 상태</p><p>종 아이콘이 흔들리다 꺼진 종으로 바뀌는 순간 제목·시각·요일도 함께 회색이 돼요. 회색 빛이 종 아이콘에서 번지고, 꼬끼는 웅크렸다 앉은 채 조는 자세로 바뀌어요. 이 상태에서 ‘알람 시각으로’를 눌러도 꼬끼는 계속 자요. ‘알람 켜기’를 누르면 반대로 돌아와요.</p></details></div></li>
+        <li data-st="perm"><span class="dot">B</span><div><div class="nm">알림 권한 꺼짐<small>HOME-01-001 (알림 권한 꺼짐) · 1503:16277</small></div><div class="tg"><span class="when">계기</span>알림 권한 끈 채 앱 열기</div><div class="ch">헤더 회색 → 꼬끼 잠 → 느낌표 · 도움말</div><details class="more"><summary>자세히</summary><p><b>계기</b> 알림 권한이 꺼진 채 앱 열기</p><p>헤더가 회색이 되고 종에서 회색 빛이 번진 뒤, 말풍선이 걷히고 꼬끼가 조는 꼬끼로 바뀌어요. 이어서 느낌표 아이콘이 톡 튀어나오고, 처음 한 번은 그 아이콘에서 도움말(HelpBubble)이 꼭지부터 부풀어 나와요. X로 닫으면 아이콘이 3.2초마다 눌렸다 튀어 오르며 눌러 보라고 신호하고, 아이콘을 누르면 도움말이 다시 열려요. ‘설정에서 알림 켜기’는 설정에 다녀와 종이 울리며 꼬끼가 깨어 대기 홈으로 돌아와요.</p></details></div></li>
+        <li data-st="camperm"><span class="dot">C</span><div><div class="nm">카메라 권한 없음<small>HOME-03-001 (카메라 권한 없음) · 1451:15894</small></div><div class="tg"><span class="when">계기</span>카메라 권한 없음 + 카운트다운 끝</div><div class="ch">회색 틀 + 알림창 → 닫기 / 설정으로 이동</div><details class="more"><summary>자세히</summary><p><b>계기</b> ‘카메라 권한 없음’을 켜고 미션 안내 카운트다운이 끝남</p><p>카메라 화면은 열리지만 미리보기 대신 회색 틀이 되고 알림창이 떠요. ‘닫기’는 카메라가 사진 찍기 버튼으로 줄어들어 인증시간 홈으로, ‘설정으로 이동’은 카메라를 허용하고 돌아오면 미리보기가 켜져요.</p></details></div></li>
+        <li data-st="timeout"><span class="dot">D</span><div><div class="nm">시간 초과 팝업<small>HOME-05-002 · 1410:19796</small></div><div class="tg"><span class="when">계기</span>인증 10분 지남</div><div class="ch">타이머 00:00 떨림 → 어두워짐 → 시무룩 팝업 (색종이 없음)</div><details class="more"><summary>자세히</summary><p><b>계기</b> 인증 시간 10분이 지남 (인증시간 홈 · 미션 안내 · 촬영 · 사진 확인 어디서든)</p><p><b>촬영 · 사진 확인 중이면</b> 그 화면 그대로 타이머가 00:00으로 줄며 떨리고, 그 위에 바로 팝업이 떠요. 확인을 누르면 팝업 꼬끼가 구석으로 들어가며 미션 화면도 함께 걷히고 홈(실패)이 돼요. 그 밖의 단계에서는 미션 화면이 걷히고 배너 시간이 00:00으로 줄며 떨려요. 꼬끼 깨우기가 멈추고 → 화면이 어두워지며(bg/overlay 65%) 팝업 꼬끼가 튀어나와요(성공 팝업과 같은 등장 값). 색종이는 없고, 머리 위 김(|||)만 천천히 피어올라요. 확인 버튼은 0.6초 뒤.</p></details></div></li>
+        <li data-st="fail"><span class="dot">E</span><div><div class="nm">인증 완료 홈 (실패)<small>HOME-05-001 (실패) · 1428:5366</small></div><div class="tg"><span class="when">계기</span>팝업 ‘확인’</div><div class="ch">꼬끼 시무룩 · 내 카드 실패 얼굴 → 주황 빛이 꼬끼에서</div><details class="more"><summary>자세히</summary><p><b>계기</b> 팝업의 ‘확인’</p><p>팝업 꼬끼가 작아지며 구석 제자리로 돌아가 시무룩한 자세가 되고, 내 카드는 실패 얼굴로 바뀌어요. 인증시간과 같은 방식으로 주황 빛이 꼬끼에게서 원형으로 번지고 빨간 빛은 걷혀요. 배너는 내려가요. 이날도 자정까지 이 화면이에요.</p></details></div></li>
+      </ol>
+    </section>
 
     <section aria-labelledby="h-v7">
       <h2 id="h-v7">v7에서 바뀐 것</h2>
-      <ul class="plain">
-        <li><b>알람 꺼짐 헤더</b>: Figma GroupTitle Alarm=off 그대로 — 꺼진 종 아이콘 · 제목 · 시각 · 요일 모두 #949494 (fg/neutral/default/disabled). 그룹 이름은 Figma대로 ‘갓생살기모임’.</li>
-        <li><b>성공 · 실패 배경 전환</b>: 인증시간과 같은 방식으로 꼬끼가 먼저 자세를 바꾸고, 하늘색(성공) · 주황(실패) 빛이 꼬끼에게서 원형으로 퍼져요.</li>
-        <li><b>성공 배경</b>: Figma 2121:9288 Background Glow 1·2를 위치 · 회전 · 그라데이션 · 블러 그대로 (흐르는 모션은 v5 값 그대로).</li>
-        <li><b>멤버 카드</b>: 미션 성공 · 실패로 바뀔 때는 내 카드만 바뀌어요. 다른 멤버 카드는 움직이거나 바뀌지 않아요.</li>
-        <li><b>문구</b>: 미션 시작 · 미루기 버튼 ‘미션 시작하기’, 미루기 문구 3종, ‘알람 소리 끄기 · 켜기’ 띄어쓰기를 Figma대로.</li>
-        <li><b>사진 업로드 실패</b>: ‘다시 인증하기’ 버튼에 업로드 아이콘 (Figma ActionButton · 업로드).</li>
-        <li><b>카메라 권한 없음</b>: Figma 1451:15894처럼 헤더(X · 알람 소리 끄기) 없이 알림창만.</li>
-        <li><b>모션 목록</b>: 이 흐름의 모션 · 화면 전환 42개와 항목별 iOS 코드는 <a href="https://claude.ai/artifact/VHMB7bCE9aNw25TYajg26N">꼬끼오 모션 목록</a>에 있어요.</li>
-        <li><b>버그</b>: 미션 안내가 다 나타나기 전에 화면을 누르면 ‘시작까지 3초’ · 안내 문구가 카메라 위에 남던 문제를 고쳤어요.</li>
+      <ul class="changes">
+        <li><b>알람 꺼짐 헤더</b><span>종 · 제목 · 시각 · 요일 모두 회색 (Figma 그대로)</span></li>
+        <li><b>종 · 글자 함께 전환</b><span>종이 바뀌는 순간 글자 색도 같이 바뀌어요</span></li>
+        <li><b>성공 · 실패 배경</b><span>인증시간처럼 꼬끼에게서 원형으로 퍼져요</span></li>
+        <li><b>성공 배경 빛</b><span>Figma 빛 2개의 위치 · 회전 · 블러 그대로</span></li>
+        <li><b>멤버 카드</b><span>결과로 바뀔 때 내 카드만 바뀌어요</span></li>
+        <li><b>문구</b><span>버튼 · 미루기 문구 · 띄어쓰기를 Figma대로</span></li>
+        <li><b>업로드 실패</b><span>‘다시 인증하기’에 업로드 아이콘</span></li>
+        <li><b>카메라 권한 없음</b><span>헤더 없이 알림창만</span></li>
+        <li><b>버그 수정</b><span>미션 안내 문구가 카메라 위에 남던 문제</span></li>
       </ul>
-    </section>
-
-    <section aria-labelledby="h-v6">
-      <h2 id="h-v6">v6에서 바뀐 것</h2>
+      <p class="note">모든 모션 42개와 iOS 코드는 <a href="https://claude.ai/artifact/VHMB7bCE9aNw25TYajg26N">꼬끼오 모션 목록</a>에 있어요.</p>
+      <details class="more"><summary>v6에서 바뀐 것</summary>
       <ul class="plain">
         <li><b>꼬끼</b>: 홈 꼬끼 다섯 상태를 <code>kk_kkokki_v04.riv</code> 하나로 바꿨어요. 상태 전환 · 탭 · 외침 · 눈물이 Rive 그대로예요.</li>
         <li><b>위치</b>: 꼬끼 (311, 62), 말풍선 오른쪽 끝 305 · 위 73 — Figma 2111:10367.</li>
@@ -674,74 +757,24 @@ pre.code{margin:0;background:var(--code-bg);color:var(--code-fg);border-radius:1
         <li><b>DQA-49</b>: 꼬끼를 눌러도 어두워지지 않고, 전환 중 배경도 어두워지지 않아요(딤은 팝업·알림창에서만).</li>
         <li><b>DQA-74</b>: 색종이는 v5 그대로 팝업과 함께 캐릭터 뒤 가운데에서 퍼져요. DQA-95 · 97 · 99 · 102 · 56 · 72는 v5 모션이 기준이에요.</li>
       </ul>
-    </section>
-
-    <section aria-labelledby="h-now">
-      <h2 id="h-now">진행하기</h2>
-      <div class="controls">
-        <div class="flowctl">
-          <button class="btn" id="goAlarm" type="button">⏰ 알람 시각으로 (07:00)</button>
-          <button class="btn" id="goMidnight" type="button" disabled>자정으로 (24:00)</button>
-          <button class="btn" id="goPerm" type="button">알림 권한 없이 앱 열기</button>
-          <button class="btn" id="goTimeout" type="button" disabled>⌛ 시간 초과 (10분 지남)</button>
-          <button class="btn" id="goSnzEnd" type="button" disabled>⏭ 미루기 타이머 끝내기</button>
-          <button class="btn" id="tglCam" type="button" aria-pressed="false">카메라 권한 없음</button>
-          <button class="btn" id="tglUp" type="button" aria-pressed="false">사진 업로드 실패</button>
-          <button class="btn" id="goReset" type="button">처음부터</button>
-        </div>
-        <div class="seg" role="group" aria-label="남은 미션 시간"><span class="seg-label">미룰 때 남은 미션 시간</span>
-          <button class="btn on" data-left="400" type="button">6:40</button><button class="btn" data-left="240" type="button">4:00</button><button class="btn" data-left="180" type="button">3:00</button>
-        </div>
-        <div class="seg" role="group" aria-label="미션 종류"><span class="seg-label">미션 종류 (HOME-02-003)</span>
-          <button class="btn on" data-mission="brush" type="button">양치</button><button class="btn" data-mission="bed" type="button">이불 개기</button><button class="btn" data-mission="water" type="button">물 마시기</button><button class="btn" data-mission="face" type="button">세수</button>
-        </div>
-        <div class="seg" role="group" aria-label="전환 속도"><span class="seg-label">전환 속도</span>
-          <button class="btn on" data-speed="1" type="button">1×</button><button class="btn" data-speed="0.5" type="button">0.5×</button><button class="btn" data-speed="0.25" type="button">0.25×</button>
-        </div>
-      </div>
-      <p class="note" id="nowText">지금: <b>대기 홈</b> — 알람까지 6분. ‘알람 시각으로’를 누르면 7시로 넘어가요.</p>
-    </section>
-
-    <section aria-labelledby="h-steps">
-      <h2 id="h-steps">흐름과 전환</h2>
-      <ol class="steps" id="steps">
-        <li data-st="home"><span class="dot">1</span><div><div class="nm">대기 홈<small>HOME-01-001</small></div><div class="tg">계기: 없음 (알람 전)</div><div class="ch">노란 빛, 꼬끼가 숨 쉬며 남은 시간을 알려 줘요.</div></div></li>
-        <li data-st="wake"><span class="dot">2</span><div><div class="nm">기상 홈 (인증시간)<small>HOME-05-001</small></div><div class="tg">계기: 시간 — 07:00 도달</div><div class="ch">말풍선 숫자가 3·2·1분으로 줄고 시계가 7:00이 되는 순간, 꼬끼가 ‘뿅’ 하고 외치는 자세로 바뀌어요 → 빨간 빛이 꼬끼에게서 퍼져요 → 인증 배너가 탭 바 뒤에서 올라와요.</div></div></li>
-        <li data-st="sysalarm"><span class="dot">3</span><div><div class="nm">시스템 알람<small>OS · 프로토타입 표현</small></div><div class="tg">계기: 07:00 (인증시간 홈이 된 직후) · 미루기 타이머가 끝났을 때</div><div class="ch">OS 알람이 울려요. ‘끄기’를 누르면 앱이 열리며 미션 시작 화면으로 가요(알람 소리는 미션을 마칠 때까지 계속 울려요).</div></div></li>
-        <li data-st="splash"><span class="dot">4</span><div><div class="nm">기상 미션 시작<small>HOME-02-001</small></div><div class="tg">계기: 시스템 알람 ‘끄기’</div><div class="ch">하늘색이 ‘끄기’ 자리에서 퍼지고, 구석의 꼬끼가 가운데로 날아와 외쳐요 → 버튼 두 개가 아래에서 올라와요. 버튼을 누를 때까지 터짐 무늬가 숨 쉬고, 꼬끼가 네 번 흔들고 쉬기를 반복하고, 말풍선이 둥실거려요. ‘미션 시작하기’은 4.04초마다 살짝 커진 뒤 흰 빛줄기가 테두리를 1.33바퀴 돌아요(CTA 강조 E21 v2).</div></div></li>
-        <li data-st="guide"><span class="dot">5</span><div><div class="nm">미션 안내<small>HOME-02-003</small></div><div class="tg">계기: ‘미션 시작하기’ 또는 미루기 타이머의 ‘미션 시작하기’</div><div class="ch">버튼이 내려가고, 큰 꼬끼가 작아지며 미션 일러스트(양치 · 이불 개기 · 물 마시기 · 세수, 패널에서 선택)가 돼요. 안내 문구 · 3초 카운트다운 · ‘화면을 누르면 바로 시작해요’가 올라와요. X는 없어졌고, 화면 아무 데나 누르면 3초를 기다리지 않고 바로 카메라로 가요.</div></div></li>
-        <li data-st="camera"><span class="dot">6</span><div><div class="nm">촬영<small>HOME-03-001</small></div><div class="tg">계기: 카운트다운 0 · 화면 터치 · 홈 배너의 ‘사진 찍기’</div><div class="ch">일러스트 카드가 커져 카메라 화면이 되고(홈 배너에서 오면 버튼이 그대로 커져요), 위에 X와 ‘알람 소리 끄기’가 내려와요. ‘알람 소리 끄기’는 홈 헤더의 알람 끄기와 똑같이 움직여요: 누르면 작아지며 회색 바탕(pressed), 떼면 종이 흔들리다 꺼진 종으로 톡 바뀌고, 그 순간 글자가 ‘알람 소리켜기’로 바뀌며 아이콘 · 글자 모두 비활성 회색(#949494)이 돼요(Figma 2013:47609). 알람을 끄는 게 아니라 미션 동안 소리만 잠깐 멈춰요.</div></div></li>
-        <li data-st="upload"><span class="dot">7</span><div><div class="nm">사진 확인<small>HOME-04-001</small></div><div class="tg">계기: 셔터 탭</div><div class="ch">찰칵 뒤 화면이 그대로 줄어 사진 카드가 되고, 남은 시간은 위쪽 가로 막대로 옮겨 가요.</div></div></li>
-        <li data-st="popup"><span class="dot">8</span><div><div class="nm">미션 성공 팝업<small>HOME-05-001 · 1410:19779</small></div><div class="tg">계기: ‘인증하기’ 탭</div><div class="ch">사진 카드가 홈으로 날아가 내 카드(왼쪽 위)에 꽂혀요 → 화면이 어두워지고(bg/overlay 65%) 꼬끼가 ‘오늘 미션 성공!’ 팝업으로 튀어나와요(0.3 → 1.08 → 1, 0.5초) → 같은 순간 노랑·하늘·빨강 색종이가 캐릭터 뒤에서 한 번 터져 1.5초 안에 사라져요 → 0.6초 뒤 확인 버튼.</div></div></li>
-        <li data-st="success"><span class="dot">9</span><div><div class="nm">인증 완료 홈 (성공)<small>HOME-05-001</small></div><div class="tg">계기: 팝업의 ‘확인’</div><div class="ch">팝업 꼬끼가 작아지며 구석 제자리로 돌아가 축하 자세가 돼요 → 인증시간과 같은 방식으로 꼬끼에게서 하늘색 빛이 원형으로 퍼져 빨강을 밀어내요 → 배너가 내려가요 → ‘4일 → 5일 연속 성공’.</div></div></li>
-        <li data-st="midnight"><span class="dot">10</span><div><div class="nm">다음 날 대기 홈<small>HOME-01-001</small></div><div class="tg">계기: 시간 — 24:00 도달</div><div class="ch">그날은 계속 성공(또는 실패) 화면이에요. 상태바 시계가 23:59 → 0:00으로 먼저 넘어가고, 노란 빛이 시계 쪽에서 화면 전체로 번지며 결과 빛이 걷혀요. 내 카드는 다시 기다리는 얼굴이 되고, 꼬끼는 웅크렸다 펴지며 대기 자세로 돌아와요.</div></div></li>
-      </ol>
-      <div class="sub-h">갈래</div>
-      <ol class="steps branch">
-        <li data-st="snooze"><span class="dot">M</span><div><div class="nm">미루기 타이머<small>HOME-02-002 · 3가지</small></div><div class="tg">계기: 미션 시작의 ‘3분 미루기’</div><div class="ch">미션 화면 위로 흐림(7px)과 어두운 막이 깔리고, 꼬끼의 반복 동작이 멈춰요. 문구는 위에서부터 차례로 올라와요. 남은 미션 시간에 따라 ① 4분 넘게: ‘다음 알람까지 03:00’이 줄고 ‘미션까지 ○ 남았어요’ ② 4분 이하: 경고 아이콘이 톡 튀고 빨간 ‘미루면 미션까지 ○ 남아요!’ · ‘더 이상 미룰 수 없어요’ ③ 3분 이하: 빨간 ‘미션까지 03:00’이 줄고 ‘지금 미루면 오늘 미션은 건너가요’ — 0이 되면 시간 초과예요. ①②는 타이머가 끝나면 시스템 알람이 다시 울려요. ‘미션 시작하기’는 언제든 미션 안내로 가요.</div></div></li>
-        <li data-st="camclose"><span class="dot">X</span><div><div class="nm">카메라 닫기<small>HOME-03-001 → HOME-05-001</small></div><div class="tg">계기: 카메라의 X</div><div class="ch">카메라가 배너의 ‘사진 찍기’ 버튼으로 줄어들어 인증시간 홈으로 가요. 홈은 계속 미션을 안내해요(빨간 빛 · 꼬끼 · 배너 버튼 강조). 배너 버튼을 누르면 바로 촬영으로 가요.</div></div></li>
-        <li data-st="off"><span class="dot">A</span><div><div class="nm">알람 꺼짐<small>HOME-01-001 (알람 꺼짐) · 1451:14587</small></div><div class="tg">계기: 헤더 ‘갓생살기모임’(GroupTitle) 누르기 — 누르는 동안 pressed 상태</div><div class="ch">종 아이콘이 흔들리다 꺼진 종으로 바뀌고, 시각·요일이 회색으로 바래요. 회색 빛이 종 아이콘에서 번지고, 꼬끼는 웅크렸다 앉은 채 조는 자세로 바뀌어요. 이 상태에서 ‘알람 시각으로’를 눌러도 꼬끼는 계속 자요. ‘알람 켜기’를 누르면 반대로 돌아와요.</div></div></li>
-        <li data-st="perm"><span class="dot">B</span><div><div class="nm">알림 권한 꺼짐<small>HOME-01-001 (알림 권한 꺼짐) · 1503:16277</small></div><div class="tg">계기: 알림 권한이 꺼진 채 앱 열기</div><div class="ch">헤더가 회색이 되고 종에서 회색 빛이 번진 뒤, 말풍선이 걷히고 꼬끼가 조는 꼬끼로 바뀌어요. 이어서 느낌표 아이콘이 톡 튀어나오고, 처음 한 번은 그 아이콘에서 도움말(HelpBubble)이 꼭지부터 부풀어 나와요. X로 닫으면 아이콘이 3.2초마다 눌렸다 튀어 오르며 눌러 보라고 신호하고, 아이콘을 누르면 도움말이 다시 열려요. ‘설정에서 알림 켜기’는 설정에 다녀와 종이 울리며 꼬끼가 깨어 대기 홈으로 돌아와요.</div></div></li>
-        <li data-st="camperm"><span class="dot">C</span><div><div class="nm">카메라 권한 없음<small>HOME-03-001 (카메라 권한 없음) · 1451:15894</small></div><div class="tg">계기: ‘카메라 권한 없음’을 켜고 미션 안내 카운트다운이 끝남</div><div class="ch">카메라 화면은 열리지만 미리보기 대신 회색 틀이 되고 알림창이 떠요. ‘닫기’는 카메라가 사진 찍기 버튼으로 줄어들어 인증시간 홈으로, ‘설정으로 이동’은 카메라를 허용하고 돌아오면 미리보기가 켜져요.</div></div></li>
-        <li data-st="timeout"><span class="dot">D</span><div><div class="nm">시간 초과 팝업<small>HOME-05-002 · 1410:19796</small></div><div class="tg">계기: 인증 시간 10분이 지남 (인증시간 홈 · 미션 안내 · 촬영 · 사진 확인 어디서든)</div><div class="ch"><b>촬영 · 사진 확인 중이면</b> 그 화면 그대로 타이머가 00:00으로 줄며 떨리고, 그 위에 바로 팝업이 떠요. 확인을 누르면 팝업 꼬끼가 구석으로 들어가며 미션 화면도 함께 걷히고 홈(실패)이 돼요. 그 밖의 단계에서는 미션 화면이 걷히고 배너 시간이 00:00으로 줄며 떨려요. 꼬끼 깨우기가 멈추고 → 화면이 어두워지며(bg/overlay 65%) 팝업 꼬끼가 튀어나와요(성공 팝업과 같은 등장 값). 색종이는 없고, 머리 위 김(|||)만 천천히 피어올라요. 확인 버튼은 0.6초 뒤.</div></div></li>
-        <li data-st="fail"><span class="dot">E</span><div><div class="nm">인증 완료 홈 (실패)<small>HOME-05-001 (실패) · 1428:5366</small></div><div class="tg">계기: 팝업의 ‘확인’</div><div class="ch">팝업 꼬끼가 작아지며 구석 제자리로 돌아가 시무룩한 자세가 되고, 내 카드는 실패 얼굴로 바뀌어요. 인증시간과 같은 방식으로 주황 빛이 꼬끼에게서 원형으로 번지고 빨간 빛은 걷혀요. 배너는 내려가요. 이날도 자정까지 이 화면이에요.</div></div></li>
-      </ol>
+      </details>
     </section>
 
     <section aria-labelledby="h-rule">
       <h2 id="h-rule">전환 원칙</h2>
-      <ul class="plain">
-        <li><b>장소는 그대로</b>: 상태바, 알람 정보, 카드 그리드, 하단 탭은 홈 단계 내내 움직이지 않아요. 바뀌는 건 배경 빛, 꼬끼, 말풍선, 배너, 내 카드뿐이에요.</li>
-        <li><b>원인에서 시작</b>: 빨간 빛 · 하늘색 빛 · 주황 빛은 모두 꼬끼에게서, 회색 빛은 종 아이콘에서, 노란 빛은 시계에서, 카메라는 사진 찍기 버튼에서 퍼져요.</li>
-        <li><b>꼬끼가 먼저</b>: 버튼 쪽을 보며 날개를 들고, 놀라고, 그다음에 화면이 바뀌어요.</li>
-        <li><b>이어지는 것</b>: 남은 시간(배너 → 세로 막대 → 가로 막대), 사진(카메라 → 확인 카드 → 내 카드), 꼬끼(구석 → 가운데 → 일러스트)는 사라졌다 나타나지 않고 자리를 옮겨요.</li>
-        <li><b>시간 변화는 하늘로</b>: 시간이 계기인 전환(07:00, 24:00)은 상태바 시계가 먼저 바뀌고 배경 빛이 따라와요. 동물의 숲의 하늘처럼요.</li>
-        <li><b>짧게</b>: 매일 보는 장면이라 전환 하나는 0.6~1.6초예요. 전환 속도를 낮춰 순서를 확인할 수 있어요.</li>
-      </ul>
+      <div class="rules">
+        <div><b>장소는 그대로</b><span>바뀌는 건 배경 빛 · 꼬끼 · 말풍선 · 배너 · 내 카드뿐</span></div>
+        <div><b>원인에서 시작</b><span>빛은 꼬끼 · 종 · 시계에서, 카메라는 버튼에서 퍼져요</span></div>
+        <div><b>꼬끼가 먼저</b><span>꼬끼가 반응한 다음에 화면이 바뀌어요</span></div>
+        <div><b>사라지지 않고 이동</b><span>남은 시간 · 사진 · 꼬끼는 자리를 옮겨 이어져요</span></div>
+        <div><b>시간은 하늘로</b><span>07:00 · 24:00은 시계가 먼저, 빛이 뒤따라요</span></div>
+        <div><b>짧게</b><span>전환 하나에 0.6~1.6초. 속도를 낮춰 순서를 볼 수 있어요</span></div>
+      </div>
     </section>
 
-    <section aria-labelledby="h-dev">
-      <h2 id="h-dev">개발 메모</h2>
+    <section aria-labelledby="h-devs" class="dev-sec">
+      <h2 id="h-devs">개발자용</h2>
+      <details class="more"><summary>개발 메모</summary>
       <ul class="plain">
         <li><b>상태</b>: <code>home → wake → sysalarm → splash → guide → camera → upload → popup → success → (24:00) → home</code>, 미루기 <code>splash → snooze → sysalarm → splash</code> · <code>snooze → guide</code> · <code>snooze(3분 이하) → timeout</code>, 카메라 닫기 <code>camera → wake → camera</code>, 갈래 <code>home ⇄ off</code>, <code>home → perm → home</code>, <code>guide → camperm → camera | wake</code>, <code>wake…upload → timeout → fail → (24:00) → home</code>. 각 전환은 하나의 async 함수예요. 아래 코드의 <code>FLOW</code>에 순서가 그대로 있어요.</li>
         <li><b>캐릭터 (v6)</b>: 홈 꼬끼는 <code>kk_kkokki_v04.riv</code> 하나예요(아트보드 <code>Kkokki</code> 140×170, State Machine 1). 앱은 ViewModel의 <code>state</code>만 바꿔요 — 0 대기 · 1 깨우기 · 2 축하 · 3 조는 · 4 시무룩. 웅크림 → 먼지 → 펴짐 전환, 탭하면 폴짝, 누른 채 끌 때 시선, 시무룩의 눈물은 Rive 안에서 돌아요. 앱이 받는 신호: <code>tapped</code>(다음 탭 대사로) · <code>crowed</code> · <code>cheered</code>(말풍선 톡). 앱이 보내는 신호: <code>talk</code>(대사 바뀔 때) · <code>cheer</code>(깨우기·축하 외침) · <code>speed</code>. 위치는 Figma 2111:10367 그대로 — 꼬끼 (311, 62) 72×110이고 Rive 캔버스는 (277, 12) 140×170, 말풍선은 오른쪽 끝 305 · 위 73(꼬끼와 6pt 간격). 웹 런타임 <code>@rive-app/canvas 2.55.1</code>(2.52 이하는 Rive 스크립트가 돌지 않아요). iOS: <code>RiveViewModel(fileName: "kk_kkokki_v04", artboardName: "Kkokki")</code>에 data binding으로 같은 이름을 써요.</li>
@@ -757,10 +790,8 @@ pre.code{margin:0;background:var(--code-bg);color:var(--code-fg);border-radius:1
         <li><b>미션 안내 4종 (1892:10246)</b>: 일러스트와 둘째 줄만 바뀌고 위치·모션은 같아요. Figma에 맞춰 일러스트 위 112 · 문구 457 · 카운트다운 629 · 안내 765로 옮겼어요.</li>
         <li><b>프로토타입 단순화</b>: 친구 카드는 바꾸지 않았어요(내 행동이 원인인 변화만 보여 주기 위해). 카메라는 Figma 사진을 미리보기로 써요.</li>
       </ul>
-    </section>
-
-    <section aria-labelledby="h-ios">
-      <h2 id="h-ios">iOS 구현 대응</h2>
+      </details>
+      <details class="more"><summary>iOS 구현 대응</summary>
       <p class="note">이 프로토타입의 모든 모션은 iOS에서 코드로 만들 수 있는 것만 썼어요. 값(시간 · 이징 · 크기)은 그대로 옮기면 돼요.</p>
       <ul class="plain">
         <li><b>이동 · 크기 · 투명도 키프레임</b> (<code>Element.animate</code>): SwiftUI <code>withAnimation(.timingCurve(…, duration:))</code> + <code>keyframeAnimator</code>(iOS 17) 또는 Core Animation <code>CAKeyframeAnimation</code>. 이징은 standard (.65,0,.35,1) · decelerate (.2,.8,.2,1) · accelerate (.5,0,.75,0) · overshoot (.3,1.45,.5,1) 그대로 <code>timingCurve</code>에 넣어요.</li>
@@ -773,11 +804,11 @@ pre.code{margin:0;background:var(--code-bg);color:var(--code-fg);border-radius:1
         <li><b>CTA 빛줄기</b>: <code>cta-border-sweep/ios/BorderSweep.swift</code> 그대로.</li>
         <li><b>동작 줄이기</b>: <code>@Environment(\.accessibilityReduceMotion)</code>이 켜지면 반복 모션 · 색종이 · 빛줄기를 끄고 전환은 0.12초 이하로.</li>
       </ul>
-    </section>
-
-    <section aria-labelledby="h-code">
-      <div class="code-head"><h2 id="h-code">전환 코드</h2><div class="tabs"><button class="btn" id="copyBtn" type="button">복사</button></div></div>
-      <pre class="code" id="codeView" tabindex="0"></pre>
+      </details>
+      <details class="more" id="codeDetails"><summary>전환 코드</summary>
+        <div class="code-head"><span></span><div class="tabs"><button class="btn" id="copyBtn" type="button">복사</button></div></div>
+        <pre class="code" id="codeView" tabindex="0"></pre>
+      </details>
     </section>
   </div>
 </div>
