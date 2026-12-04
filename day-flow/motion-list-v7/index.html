@@ -466,7 +466,7 @@ withAnimation(Motion.standard(Motion.extraLong3)) { homeBG = 1 }         // Spre
 cards.forEach { $0.status = .waiting }                                  // .transition(.scale(0.96)) overshoot
 await swapPose(.home); kkokki.setSpeed(1)</code></pre></article></section><section class="grp" id="g5"><div class="gh"><h2>갈래: 알람 꺼짐 · 권한</h2><p>HOME-01-001 알람 꺼짐 · 알림 권한 꺼짐 · 카메라 권한 없음</p></div><article class="m v7" id="m39" data-impl="sw rv">
 <div class="desc"><div class="hd"><span class="no">39</span><h3>알람 끄기 · 켜기</h3></div>
-<p class="trig">헤더 ‘갓생살기모임’ (GroupTitle)</p><ul><li>GroupTitle 눌림 240ms → 종 흔들림 → 꺼진 종(#949494)</li><li>v7: 제목 · 시각 · 요일 모두 fg/neutral/default/disabled #949494로 600ms (Figma GroupTitle Alarm=off)</li><li>회색 빛이 종 아이콘에서 퍼져요 1800ms · 노란 홈은 250ms 늦게 사라짐</li><li>500ms 뒤 꼬끼가 조는 자세(state 3) · ‘오늘은 알람 쉬는 날!’</li><li>켜기는 같은 순서로 반대</li></ul><div class="tags"><span class="tag sw">SwiftUI</span><span class="tag rv">Rive</span><span class="scr">HOME-01-001 꺼짐</span></div></div>
+<p class="trig">헤더 ‘갓생살기모임’ (GroupTitle)</p><ul><li>GroupTitle 눌림 240ms → 종 흔들림 → 꺼진 종(#949494)</li><li>v7: 제목 · 시각 · 요일 모두 fg/neutral/default/disabled #949494로 300ms decelerate, 종이 바뀌는 순간 함께 (Figma GroupTitle Alarm=off)</li><li>회색 빛이 종 아이콘에서 퍼져요 1800ms · 노란 홈은 250ms 늦게 사라짐</li><li>500ms 뒤 꼬끼가 조는 자세(state 3) · ‘오늘은 알람 쉬는 날!’</li><li>켜기는 같은 순서로 반대</li></ul><div class="tags"><span class="tag sw">SwiftUI</span><span class="tag rv">Rive</span><span class="scr">HOME-01-001 꺼짐</span></div></div>
 <pre class="code"><code>Button { alarmOn.toggle(); ringCount += 1 } label: {
     Label(&quot;갓생살기모임&quot;, image: alarmOn ? &quot;bell&quot; : &quot;bell-off-disabled&quot;)
 }
