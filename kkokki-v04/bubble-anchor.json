@@ -1,0 +1,22 @@
+{
+  "file": "kk_kkokki_v04.riv",
+  "artboard": "Kkokki",
+  "artboardSize": { "width": 140, "height": 170 },
+  "unit": "아트보드 좌표(pt). 왼쪽 위가 (0, 0). ratio는 아트보드 크기로 나눈 값이라 Rive 뷰를 키우거나 줄여도 그대로 곱해서 써요",
+  "sameForAllStates": true,
+  "mascot": {
+    "box": { "x": 34, "y": 50, "width": 72, "height": 110 },
+    "footCenter": { "x": 70, "y": 160, "ratioX": 0.5, "ratioY": 0.9412 }
+  },
+  "bubble": {
+    "topRight": {
+      "x": 30, "y": 50, "ratioX": 0.2143, "ratioY": 0.2941,
+      "note": "말풍선(몸통) 오른쪽 위 모서리를 여기에 맞춰요. 꼬끼 상자 왼쪽 위에서 왼쪽으로 4pt (v03과 같은 자리). 말풍선은 이 점에서 왼쪽·아래로 그려져요"
+    },
+    "tailTip": {
+      "x": -2.5, "y": 103, "ratioX": -0.0179, "ratioY": 0.6059,
+      "note": "v03 말풍선(두 줄, 12pt/16)의 꼬리 끝. 몸통 오른쪽 끝에서 왼쪽으로 32.5pt, 몸통 아래 5pt. Rive 뷰 바로 왼쪽 바깥이에요"
+    },
+    "popOrigin": { "x": 0.85, "y": 1.0, "note": "말풍선이 톡 튈 때 크기 기준점 (말풍선 자기 크기의 비율)" }
+  }
+}

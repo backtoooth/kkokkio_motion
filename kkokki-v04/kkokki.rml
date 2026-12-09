@@ -1,0 +1,95 @@
+<Rive version="1" kind="fragment">
+    <!-- kk_kkokki_v04 · 꼬끼 한 파일: 상태 5개(home·wake·success·sleep·sad)를 state 하나로 바꿔요.
+         말풍선은 없어요(앱이 그려요). 배경도 없어요(투명) -->
+    <ScriptAsset file="director.luau" name="director" id="9:80" codeFileId="0:24386"/>
+
+    <!-- 앱과 주고받는 값 (모든 상태가 같이 써요) -->
+    <ViewModel defaultInstanceId="9:41" name="Kkokki" id="9:40">
+        <!-- 상태: 0 home(대기) · 1 wake(기상/인증시간) · 2 success(성공) · 3 sleep(알람 꺼짐·알림 권한 꺼짐) · 4 sad(실패) -->
+        <ViewModelPropertyNumber name="state" id="9:61"/>
+        <!-- 지금 보이는 상태. 감독 스크립트가 씀(웅크림이 끝나 바꿔 끼우는 순간 state와 같아져요). 앱은 읽기만 -->
+        <ViewModelPropertyNumber name="shown" id="9:62"/>
+        <ViewModelPropertyTrigger name="tapped" id="9:9001"/>
+        <ViewModelPropertyTrigger name="tap" id="9:9002"/>
+        <ViewModelPropertyNumber name="hopScale" id="9:9003"/>
+        <ViewModelPropertyTrigger name="talk" id="9:63"/>
+        <ViewModelPropertyTrigger name="cheer" id="9:51"/>
+        <ViewModelPropertyTrigger name="crowed" id="9:52"/>
+        <ViewModelPropertyTrigger name="cheered" id="9:53"/>
+        <ViewModelPropertyNumber name="blush" id="9:44"/>
+        <ViewModelPropertyNumber name="lookX" id="9:45"/>
+        <ViewModelPropertyNumber name="lookY" id="9:46"/>
+        <ViewModelPropertyBoolean name="lookActive" id="9:47"/>
+        <ViewModelPropertyNumber name="idle" id="9:48"/>
+        <ViewModelPropertyNumber name="speed" id="9:49"/>
+        <!-- 스크립트가 쓰는 투명도: Zzz(sleep), 눈물(sad). 앱은 건드리지 않아요 -->
+        <ViewModelPropertyNumber name="z1" id="9:57"/>
+        <ViewModelPropertyNumber name="z2" id="9:58"/>
+        <ViewModelPropertyNumber name="z3" id="9:59"/>
+        <ViewModelPropertyNumber name="tear" id="9:60"/>
+        <!-- 자세 바꾸기 중 크기 (감독 스크립트가 씀, 기준점 발밑 가운데 70, 160). 앱은 건드리지 않아요 -->
+        <ViewModelPropertyNumber name="poseSX" id="9:66"/>
+        <ViewModelPropertyNumber name="poseSY" id="9:67"/>
+        <ViewModelInstance exports="true" name="Default" id="9:41">
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="9:61" id="9:101"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="9:62" id="9:102"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="9:9001" id="9:103"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="9:9002" id="9:104"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="9:9003" id="9:105"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="9:63" id="9:106"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="9:51" id="9:107"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="9:52" id="9:108"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="9:53" id="9:109"/>
+            <ViewModelInstanceNumber propertyValue="0.5" viewModelPropertyId="9:44" id="9:110"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="9:45" id="9:111"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="9:46" id="9:112"/>
+            <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="9:47" id="9:113"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="9:48" id="9:114"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="9:49" id="9:115"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="9:57" id="9:116"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="9:58" id="9:117"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="9:59" id="9:118"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="9:60" id="9:119"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="9:66" id="9:120"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="9:67" id="9:121"/>
+        </ViewModelInstance>
+    </ViewModel>
+
+    <!-- 앱이 쓰는 아트보드. 140×170, 배경 없음(투명). 꼬끼(72×110)는 x 34~106, y 50~160 -->
+    <Artboard defaultStateMachineId="9:7" viewModelId="9:40" viewModelInstanceId="9:41" styleId="9:5" width="140" height="170" name="Kkokki" id="9:2">
+        <LayoutComponentStyle name="Artboard Style" id="9:5"/>
+        <!-- 상태별 꼬끼 5개가 같은 자리(0, 0)에 겹쳐 있어요. 보이는 하나만 제자리(꼬끼 x 34~106, y 50~160)에 있고
+             나머지는 각자 스크립트가 멀리 치워 둬요. 웅크렸다 펴지는 크기도 각 꼬끼가 poseSX·poseSY를 읽어 스스로 해요 -->
+        <NestedArtboard artboardId="1:2" exportName="true" name="home" id="9:21">
+            <NestedStateMachine animationId="1:7" name="SM" id="9:31"/>
+        </NestedArtboard>
+        <NestedArtboard artboardId="2:2" x="10000" exportName="true" name="wake" id="9:22">
+            <NestedStateMachine animationId="2:7" name="SM" id="9:32"/>
+        </NestedArtboard>
+        <NestedArtboard artboardId="3:2" x="10000" exportName="true" name="success" id="9:23">
+            <NestedStateMachine animationId="3:7" name="SM" id="9:33"/>
+        </NestedArtboard>
+        <NestedArtboard artboardId="4:2" x="10000" exportName="true" name="sleep" id="9:24">
+            <NestedStateMachine animationId="4:7" name="SM" id="9:34"/>
+        </NestedArtboard>
+        <NestedArtboard artboardId="5:2" x="10000" exportName="true" name="sad" id="9:25">
+            <NestedStateMachine animationId="5:7" name="SM" id="9:35"/>
+        </NestedArtboard>
+
+        <!-- 감독: state를 보고 꼬끼를 바꿔 끼우고, 먼지를 그려요 (꼬끼 위에 그려요) -->
+        <ScriptedDrawable scriptAssetId="9:80" name="Director" id="9:90"/>
+
+        <StateMachine name="State Machine 1" id="9:7">
+            <StateMachineLayer name="Layer 1" id="9:8">
+                <AnyState x="0" y="-120" id="9:9"/>
+                <ExitState x="120" y="-120" id="9:10"/>
+                <EntryState id="9:11">
+                    <StateTransition stateToId="9:12" id="9:13"/>
+                </EntryState>
+                <AnimationState x="200" y="0" animationId="9:6" id="9:12"/>
+            </StateMachineLayer>
+        </StateMachine>
+
+        <LinearAnimation loopValue="loop" duration="60" name="Hold" id="9:6"/>
+    </Artboard>
+</Rive>

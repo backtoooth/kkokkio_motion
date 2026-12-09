@@ -1,0 +1,8 @@
+name: kk_kkokki_v04
+main: Kkokki
+logs:
+  file: build/rive.log
+  problems: build/problems.log
+push:
+  fileId: 2769971
+  projectId: 2064652
