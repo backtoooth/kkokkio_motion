@@ -4,7 +4,7 @@
 
 - 적용 버튼: HOME-02-001 ‘미션인증’ · HOME-02-002 ‘미션하기’ · HOME-05-001 배너 ‘사진 찍기’ (모두 흰 빛줄기)
 - 버튼 위에 얹는 장식 층이라 버튼의 크기 · 색 · 글자 · 누르는 영역은 바뀌지 않아요.
-- 시안: https://claude.ai/artifact/5ZgzorkBcFezeDKwFEK6wR · 하루 흐름 v5: https://claude.ai/artifact/CaSB3ESaQzLmrXU33sMGye (`day-flow/prototype-v5`) · 값 조절 슬라이더는 v4: https://claude.ai/artifact/TWzye4Bjc1HCvxrqUCE2FE
+- 시안: https://claude.ai/artifact/5ZgzorkBcFezeDKwFEK6wR · 하루 흐름 v5: https://claude.ai/artifact/CaSB3ESaQzLmrXU33sMGye · 값 조절 슬라이더는 v4: https://claude.ai/artifact/TWzye4Bjc1HCvxrqUCE2FE
 - 예전 E21(2.4초마다 부풀기 + 노란 고리)을 대신해요.
 
 ## 값

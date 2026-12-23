@@ -1,7 +1,7 @@
 const { chromium } = require('playwright');
 const fs = require('fs');
 const R = '/tmp/claude-0/-home-user/22beeccb-4b2b-5cc3-80ef-d8a6512a608c/scratchpad/rec7';
-const D = '/home/user/kkokkio_motion/day-flow/prototype-v7/';
+const D = '/home/user/kkokkio_motion/ui/day-flow/prototype/';
 const only = process.argv[2];
 const VW = 1300, VH = 960;
 const MT = { svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', js: 'text/javascript', wasm: 'application/wasm', ttf: 'font/ttf', otf: 'font/otf' };

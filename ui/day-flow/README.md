@@ -2,12 +2,32 @@
 
 대기 홈 → 인증시간 → 미션 안내 → 촬영 → 사진 확인 → 미션 성공 팝업 → 성공 홈 → 자정 → 다음 날 대기 홈까지, 지금까지 만든 화면을 하나로 이은 프로토타입이에요. 동물의 숲·치이카와 게임처럼 **바뀌는 원인에서 다음 화면이 자라나는** 방식으로 이었어요 (눌린 버튼이 커져 화면이 되고, 꼬끼가 날아가 다음 화면의 꼬끼가 되고, 배경 빛은 원인 좌표에서 원형으로 퍼져요).
 
-- 프로토타입(아티팩트): https://claude.ai/artifact/HG1uWFnd56k7q2G4ssoKBu
+- **최신: v7** — 프로토타입 [아티팩트](https://claude.ai/artifact/BWjqV85ut2kfgy6FooaUYM) · [모션 목록](https://claude.ai/artifact/VHMB7bCE9aNw25TYajg26N)
+- 처음 버전(v1) 아티팩트: https://claude.ai/artifact/HG1uWFnd56k7q2G4ssoKBu
 - Figma: [대기 홈 1406:18474](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio_01_Exploration?node-id=1406-18474) · [인증시간 1428:4030](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio_01_Exploration?node-id=1428-4030) · [미션 안내 1892:10246](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio_01_Exploration?node-id=1892-10246) · [카메라 1451:15583](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio_01_Exploration?node-id=1451-15583) · [성공 팝업 1410:19779](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio_01_Exploration?node-id=1410-19779) · [성공 홈 1422:23605](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio_01_Exploration?node-id=1422-23605)
+
+## v7 (지금 기준)
+
+이 폴더의 파일은 모두 v7이에요. v1·v4·v5·v6 파일은 정리하면서 지웠고, 커밋 `9deca94`에 그대로 있어요.
+
+| 경로 | 내용 |
+| --- | --- |
+| `prototype/index.html` | v7 하루 흐름. 꼬끼는 `kk_kkokki_v04.riv`, 미션 시작 꼬끼는 `kk_mission_start_v01.riv`(Rive)로 돌아가요. 아티팩트에서 열리도록 riv를 `.riv.js`로 감싼 파일과 `rive.js`·`rive.wasm`이 함께 있어요 |
+| `prototype/*.svg, *.png, *.jpg` | Figma에서 내려받은 화면 요소 |
+| `motion-list/index.html` | 모션 목록. 화면별 모션 값과 구현 방식 |
+| `ios/ConfettiView.swift` | 성공 팝업 색종이 SwiftUI 코드 |
+| `tools/record7.js`, `tools/cut7.py` | v7 데모 녹화·자르기 스크립트 |
+
+| 버전 | 바뀐 것 |
+| --- | --- |
+| v6 | 꼬끼를 Rive v04로 · Figma 대사·위치 · 팝업 딤 · 촬영 중 시간 초과 · 미션 안내 4종 · 업로드 실패 |
+| v7 | 알람 꺼짐 헤더 · 성공/실패 배경이 꼬끼에서 퍼짐 · 결과 화면에서 내 카드만 바뀜(실패는 뒤집기 0.37초) · 홈 탭 2 대사는 남은 시간 1시간 미만일 때만 |
+
+아래 v5·v4와 **전환·갈래 표는 예전 버전 설명이에요.** v7에서 바뀐 값은 모션 목록이 기준이에요.
 
 ## v5 (빛줄기 값 확정 · 알람 소리끄기 정리)
 
-`prototype-v5/index.html` · 아티팩트 https://claude.ai/artifact/CaSB3ESaQzLmrXU33sMGye — v4(슬라이더 있음)는 그대로 두고 따로 둔 최신 버전이에요.
+v5 아티팩트 https://claude.ai/artifact/CaSB3ESaQzLmrXU33sMGye
 
 | 바뀐 곳 | 내용 |
 | --- | --- |
@@ -17,7 +37,7 @@
 
 ## v4 (새 알람 미션 안내 + 미션 버튼 빛줄기)
 
-`prototype-v4/index.html` · 아티팩트 https://claude.ai/artifact/TWzye4Bjc1HCvxrqUCE2FE — 위 프로토타입(`prototype/`)은 그대로 두고 따로 둔 최신 버전이에요.
+v4 아티팩트 https://claude.ai/artifact/TWzye4Bjc1HCvxrqUCE2FE
 
 | 바뀐 곳 | 내용 |
 | --- | --- |
@@ -28,14 +48,7 @@
 | HOME-03-001 카메라 | 위에 X(→ 인증시간 홈, 카메라가 배너 버튼으로 줄어듦)와 ‘알람 소리끄기’(홈 헤더와 같은 눌림 · 종 흔들림 · 소리켜기로 글자 바뀜). 홈 배너 ‘사진 찍기’는 바로 카메라 |
 | E21 v2 미션 버튼 빛줄기 | ‘미션인증’ · ‘미션하기’ · ‘사진 찍기’에 4.8초마다 흰 테두리 빛줄기. 값과 iOS 코드는 `../cta-border-sweep` |
 
-## 파일
-
-| 경로 | 내용 |
-| --- | --- |
-| `prototype/index.html` | 전체 흐름. 다섯 캐릭터 엔진(`home-mascot`, `home-alarm-off-mascot`, `home-wake-mascot`, `home-success-mascot`, `home-fail-mascot`의 `src/`와 같은 코드)과 OkDanDan 폰트가 들어 있어요. 브라우저로 바로 열면 돼요 |
-| `prototype/*.svg, *.png, *.jpg` | Figma에서 내려받은 화면 요소 (미션 안내·카메라·팝업 그림, 아이콘, 예시 사진) |
-
-## 전환
+## 전환 (v1 기준)
 
 | 단계 | 계기 | 전환 |
 | --- | --- | --- |
@@ -48,7 +61,7 @@
 | 성공 팝업 → 성공 홈 | ‘확인’ | 팝업 꼬끼가 작아지며 구석 제자리로 → 축하 자세로 교체 → 하늘색 빛이 내 카드에서 퍼짐 (1.3s), 배너는 내려감 |
 | 성공·실패 홈 → 다음 날 대기 홈 | 24:00 (‘자정으로’ 버튼으로 건너뛰기) | 그날은 계속 결과 화면 → 상태바 시계가 23:59 → 0:00으로 먼저 바뀌고, 노란 빛이 시계 쪽에서 번지며 결과 빛(하늘색·주황)이 걷힘 → 내 카드는 기다리는 얼굴로, 꼬끼는 웅크렸다 펴지며 대기 자세로 |
 
-## 갈래
+## 갈래 (v1 기준)
 
 | 갈래 | 계기 | 전환 |
 | --- | --- | --- |
