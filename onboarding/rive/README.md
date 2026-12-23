@@ -4,6 +4,7 @@ Lottie 두 개(`kkokki_background`, `kkokki_character`)와 SwiftUI 제목·말�
 
 - Rive 에디터: https://editor.rive.app/file/kk-kkokki-onboarding-v02/2764923 (backtooth 워크스페이스 · Personal Files)
 - 앱용 파일: `dist/kk_kkokki_onboarding_v02.riv` — 서명됨. 유료 플랜으로 다시 `--publish`해서 Rive 워터마크가 없어요(2026-12-02).
+- **최종본**: [구글 드라이브](https://drive.google.com/drive/folders/1uHt8ekh3S8qHEOxNDe168Myn2qtPHL0Z) `rive 파일 › v02 › kk_kkokki_onboarding_v02.zip` 안의 파일(2026-12-01 11:41)이에요. `dist/`의 파일을 이 파일로 바꿨어요(2026-12-23). 레이어 이름이 빠진 내보내기 파일이라 `scene.rml`로 다시 빌드한 파일과 크기가 달라요. 앱과 주고받는 값(`Onboarding`, `tap`, `skip`, `finished`)은 같아요.
 - 앱에서는 `lottie-ios`가 필요 없어져요. 꼬끼 홈 캐릭터들과 같은 Rive 런타임 하나로 돌아가요.
 
 ## 무엇이 어디로 갔나
